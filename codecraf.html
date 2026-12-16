@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Crafter | Build. Learn. Innovate.</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0f;
+  --card:#13131a;
+  --accent:#7c5cff;
+  --accent2:#00ffc6;
+  --text:#f1f1f5;
+  --muted:#9a9ab0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Space Grotesk',sans-serif;
+  overflow-x:hidden;
+}
+header{
+  padding:30px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #1e1e2a;
+}
+.logo{
+  font-weight:700;
+  font-size:22px;
+  letter-spacing:1px;
+}
+.logo span{color:var(--accent)}
+nav a{
+  margin-left:25px;
+  text-decoration:none;
+  color:var(--muted);
+  font-size:14px;
+  transition:0.3s;
+}
+nav a:hover{color:var(--text)}
+.hero{
+  padding:90px 6% 60px;
+  text-align:center;
+}
+.hero h1{
+  font-size:clamp(36px,6vw,72px);
+  line-height:0.95;
+  font-weight:700;
+}
+.hero h1 i{
+  color:var(--accent2);
+  font-style:normal;
+  text-shadow:0 0 20px rgba(0,255,198,0.4);
+}
+.hero p{
+  max-width:600px;
+  margin:20px auto;
+  color:var(--muted);
+  font-size:16px;
+}
+.cta{
+  margin-top:30px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border:none;
+  padding:14px 32px;
+  border-radius:30px;
+  color:#000;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.3s;
+}
+.cta:hover{transform:scale(1.05);box-shadow:0 0 30px rgba(124,92,255,0.5)}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:22px;
+  padding:40px 6% 80px;
+}
+.card{
+  background:var(--card);
+  border:1px solid #1e1e2a;
+  border-radius:18px;
+  padding:28px;
+  position:relative;
+  overflow:hidden;
+  transition:0.4s;
+}
+.card:hover{
+  transform:translateY(-6px);
+  border-color:var(--accent);
+}
+.card .tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  letter-spacing:1.5px;
+  color:var(--accent2);
+  margin-bottom:12px;
+  display:block;
+}
+.card h3{font-size:20px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:14px;line-height:1.6}
+.card .icon{font-size:32px;margin-bottom:16px}
+.card::after{
+  content:'';
+  position:absolute;
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(124,92,255,0.15),transparent);
+  right:-50px;top:-50px;
+}
+footer{
+  text-align:center;
+  padding:40px;
+  border-top:1px solid #1e1e2a;
+  color:var(--muted);
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;
+}
+footer span{color:var(--text);font-weight:600}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CODE <span>CRAFTER</span></div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#departments">Departments</a>
+    <a href="#">Join Us</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>We Don't Just Code.<br><i>We Craft Future.</i></h1>
+  <p>Code Crafter is a coding sanctuary for builders, breakers, and thinkers. Choose your department, master your stack, build the future.</p>
+  <button class="cta" onclick="scrollToDept()">Explore Departments →</button>
+</section>
+
+<section id="departments" class="grid">
+  <div class="card">
+    <div class="icon">🎨</div>
+    <span class="tag">DEPT. 01 // FRONT-END</span>
+    <h3>Front-End Engineering</h3>
+    <p>Craft beautiful, fast, and responsive interfaces. React, Vue, Tailwind, animations, and everything that users see and feel.</p>
+  </div>
+  <div class="card">
+    <div class="icon">⚙️</div>
+    <span class="tag">DEPT. 02 // BACK-END</span>
+    <h3>Back-End Engineering</h3>
+    <p>The brain behind the product. Node.js, Python, Go, databases, APIs, and scalable architectures that never sleep.</p>
+  </div>
+  <div class="card">
+    <div class="icon">🤖</div>
+    <span class="tag">DEPT. 03 // ARTIFICIAL INTELLIGENCE</span>
+    <h3>AI & Generative Systems</h3>
+    <p>Build intelligent systems. LLMs, agents, automation, and AI products that think, create, and solve real problems.</p>
+  </div>
+  <div class="card">
+    <div class="icon">🧠</div>
+    <span class="tag">DEPT. 04 // MACHINE LEARNING</span>
+    <h3>Machine Learning</h3>
+    <p>Data is the new oil. Train models, work with TensorFlow, PyTorch, datasets, and turn predictions into power.</p>
+  </div>
+  <div class="card">
+    <div class="icon">🛡️</div>
+    <span class="tag">DEPT. 05 // CYBER SECURITY</span>
+    <h3>Cyber Security</h3>
+    <p>We break to protect. Ethical hacking, pentesting, network security, encryption - become the shield of the web.</p>
+  </div>
+  <div class="card" style="border-style:dashed;">
+    <div class="icon">🚀</div>
+    <span class="tag">JOIN US</span>
+    <h3>Ready to Craft?</h3>
+    <p>No matter your level, there is a space for you at Code Crafter. Learn, build projects, collaborate, and ship.</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Code Crafter. All systems operational.<br><br>
+  Made by <span>Cypher</span> with 💜 + Code
+</footer>
+
+<script>
+function scrollToDept(){
+  document.getElementById('departments').scrollIntoView({behavior:'smooth'});
+}
+// Small animation on cards
+document.querySelectorAll('.card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    card.style.transform='scale(0.97)';
+    setTimeout(()=>card.style.transform='',150)
+  })
+})
+console.log("Code Crafter initialized - Made by Cypher");
+</script>
+
+</body>
+</html>

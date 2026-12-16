@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../python_clas_002"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "my_html_codes"
+	}
+}

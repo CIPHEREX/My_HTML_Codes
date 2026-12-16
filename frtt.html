@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Don't Waste Your Youth</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial;background:#0f0f1a;color:white;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:15px}
+.deck{width:100%;max-width:650px;background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:20px;padding:25px;box-shadow:0 20px 50px rgba(0,0,0,0.6);border:1px solid #2a2a4a;min-height:600px}
+.slide{display:none;animation:fade 0.4s}
+.slide.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:32px;text-align:center;color:#ffcc00;margin:10px 0}
+h2{color:#ffcc00;font-size:26px;margin:15px 0 10px}
+.text{font-size:18px;line-height:1.6;opacity:0.9;margin:10px 0}
+.verse{background:#ffcc00;color:#111;padding:12px;border-radius:10px;font-weight:bold;text-align:center;margin:15px 0;font-size:18px}
+.btn{width:100%;padding:14px;background:#ffcc00;color:#111;border:none;border-radius:12px;font-size:18px;font-weight:bold;margin-top:20px;cursor:pointer}
+.btn2{background:transparent;border:2px solid #ffcc00;color:#ffcc00}
+.card{background:rgba(255,255,255,0.07);padding:15px;border-radius:12px;margin:10px 0}
+.poll button{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;background:rgba(255,255,255,0.1);border:1px solid #444;border-radius:10px;color:white;font-size:16px}
+.poll button:hover{background:#ffcc00;color:#111}
+.progress{display:flex;gap:6px;justify-content:center;margin-bottom:15px}
+.dot{width:30px;height:6px;background:#333;border-radius:10px}
+.dot.active{background:#ffcc00}
+.big-emoji{font-size:60px;text-align:center;margin:10px}
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="progress"><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="s1">
+<div class="big-emoji">🔥</div>
+<h1>DON'T WASTE YOUR YOUTH</h1>
+<p class="text" style="text-align:center">Ecclesiastes 12:1 - "Remember your Creator in the days of your youth"</p>
+<div class="verse">Youth is not for playing, it's for planting.</div>
+<p class="text" style="text-align:center">Tap NEXT to start 👇</p>
+<button class="btn" onclick="go(2)">START SERMON →</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="s2">
+<h2>Intro: The Farmer Story 👨‍🌾</h2>
+<p class="text">One young man slept during planting season, saying "I go plant next year." When next year came, there was no seed again.</p>
+<div class="card">❌ Facebook started at 19<br>❌ David killed Goliath at 17<br>❌ Joseph became PM at 30 but started at 17</div>
+<p class="text"><b>Devil's biggest lie:</b> "You still have time"</p>
+<button class="btn" onclick="go(3)">POINT 1 →</button>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" id="s3">
+<h2>1. REMEMBER GOD NOW 📱🔋</h2>
+<div class="verse">Ecclesiastes 12:1</div>
+<p class="text">Don't keep God as spare tyre, make Him steering!</p>
+<div class="card">📱 <b>Phone Battery Illustration:</b><br>If you charge your phone only at 1%, e go spoil. Charge am from morning, e go last. Your spiritual battery needs charging NOW.</div>
+<p class="text">✅ 15 mins Word + 15 mins prayer BEFORE Instagram<br>✅ Join a unit - no be visitor<br>✅ Tithe from your small 1k now</p>
+<button class="btn" onclick="go(4)">POINT 2 →</button>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide" id="s4">
+<h2>2. RUN FROM LUSTS 🏃‍♂️</h2>
+<div class="verse">2 Timothy 2:22 - FLEE youthful lusts!</div>
+<p class="text">Bible no say "manage am", e say RUN!</p>
+<div class="card">
+👀 <b>Lust of eyes:</b> Porn, TikTok lust - e dey steal your mind<br><br>
+💸 <b>Quick money:</b> Yahoo, hookup, betting - Joseph ran from Potiphar's wife, if not he for remain houseboy<br><br>
+👥 <b>Peer pressure:</b> Drugs, cult, party - If your friends no dey challenge you, they dey cage you
+</div>
+<div class="poll" id="poll">
+<p class="text"><b>Interactive: Which trap is common now?</b></p>
+<button onclick="vote(this)">Porn / Lust</button>
+<button onclick="vote(this)">Yahoo / Quick Money</button>
+<button onclick="vote(this)">Peer Pressure / Drugs</button>
+</div>
+<button class="btn" onclick="go(5)">POINT 3 →</button>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide" id="s5">
+<h2>3. USE YOUR STRENGTH FOR GOD 💪</h2>
+<div class="verse">Proverbs 20:29 - Glory of young men is their strength</div>
+<p class="text">Your strength = Your energy, talent, phone, time</p>
+<div class="card">🎤 Sabi sing? Join choir<br>🎨 Sabi edit? Edit for church<br>📱 Use your phone to do Jesus content, not only skits</div>
+<p class="text">Stop sitting in church like CUSTOMER. Serve!</p>
+<div class="verse">1 Tim 4:12 - Let no man despise your youth!</div>
+<button class="btn" onclick="go(6)">ALTAR CALL →</button>
+</div>
+
+<!-- SLIDE 6 -->
+<div class="slide" id="s6">
+<div class="big-emoji">🙏</div>
+<h2>Altar Call</h2>
+<p class="text" style="text-align:center;font-size:20px"><b>Ask yourself:</b></p>
+<div class="card">1. If Jesus comes at 25, wetin you go show am? Your FYP or your prayer life?<br><br>2. Are you planting or playing?<br><br>3. What is that ONE thing you need to flee from today?</div>
+<p class="text" style="text-align:center;margin-top:15px">Say after me:<br><i>"Father, I give You my youth. I refuse to waste it. From today, I will remember You, run from sin, and use my strength for You."</i></p>
+<button class="btn" onclick="go(1)">RESTART 🔁</button>
+<button class="btn btn2" onclick="alert('Prayer Points:\n1. Deliver me from youthful lust\n2. Anoint my youth\n3. Make me an example')">SHOW PRAYER POINTS</button>
+</div>
+
+</div>
+<script>
+let cur=1;
+function go(n){
+ document.getElementById('s'+cur).classList.remove('active');
+ document.querySelectorAll('.dot')[cur-1].classList.remove('active');
+ cur=n;
+ document.getElementById('s'+cur).classList.add('active');
+ document.querySelectorAll('.dot')[cur-1].classList.add('active');
+}
+function vote(el){
+ el.style.background='#ffcc00';
+ el.style.color='#111';
+ el.innerText='✓ '+el.innerText+' - We go pray about am!';
+}
+</script>
+</div>
+</body>
+</html>

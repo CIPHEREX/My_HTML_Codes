@@ -1,0 +1,1121 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CYPHER-SECOPS | Code • Build • Protect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background:
+                linear-gradient(rgba(0, 191, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 191, 255, 0.05) 1px, transparent 1px),
+                #050505;
+            background-size: 40px 40px;
+            color: white;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            padding: 25px 20px;
+            border-bottom: 1px solid #00bfff;
+            background: rgba(5, 5, 5, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        header h1 {
+            color: #00bfff;
+            font-size: 42px;
+            margin: 0;
+            letter-spacing: 5px;
+            text-shadow:
+                0 0 10px #00bfff,
+                0 0 20px #00bfff;
+        }
+
+        header p {
+            color: #aaa;
+            letter-spacing: 3px;
+            margin: 8px 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #aaa;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #00bfff;
+            text-shadow: 0 0 10px #00bfff;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero h2 {
+            font-size: clamp(40px, 7vw, 75px);
+            margin: 0;
+            color: white;
+        }
+
+        .hero h2 span {
+            color: #00bfff;
+            text-shadow: 0 0 20px #00bfff;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 25px auto;
+            color: #aaa;
+            font-size: 20px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #00bfff;
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: white;
+            box-shadow: 0 0 25px #00bfff;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            border: 1px solid #00bfff;
+            color: #00bfff;
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            background: #00bfff;
+            color: #000;
+        }
+
+        /* ================= GENERAL ================= */
+
+        section {
+            padding: 90px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #00bfff;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #aaa;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            line-height: 1.7;
+            font-size: 17px;
+        }
+
+        /* ================= LEARNING ================= */
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 250px;
+            padding: 30px;
+            background: #0d0d0d;
+            border: 1px solid #00bfff;
+            border-radius: 12px;
+            transition: 0.3s;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 25px #00bfff;
+        }
+
+        .card .icon {
+            font-size: 45px;
+        }
+
+        .card h3 {
+            color: #00bfff;
+            font-size: 22px;
+        }
+
+        .card p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* ================= LESSONS ================= */
+
+        .lesson {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 40px;
+            background: #0d0d0d;
+            border: 1px solid #00bfff;
+            border-radius: 12px;
+        }
+
+        .lesson h2 {
+            color: #00bfff;
+            font-size: 32px;
+        }
+
+        .lesson h3 {
+            margin-top: 30px;
+            color: white;
+        }
+
+        .lesson p {
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        .lesson pre {
+            text-align: left;
+            background: #000;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            color: #00bfff;
+            border-left: 3px solid #00bfff;
+        }
+
+        /* ================= SERVICES ================= */
+
+        .services-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .service-card {
+            width: 260px;
+            padding: 30px;
+            background: #0d0d0d;
+            border: 1px solid #00bfff;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 25px #00bfff;
+        }
+
+        .service-card h3 {
+            color: #00bfff;
+        }
+
+        .service-card p {
+            color: #aaa;
+            line-height: 1.7;
+        }
+
+        .service-card .service-icon {
+            font-size: 40px;
+        }
+
+        /* ================= BOOKING ================= */
+
+        .booking {
+            background: rgba(0, 191, 255, 0.02);
+        }
+
+        .booking-box {
+            max-width: 750px;
+            margin: auto;
+            padding: 40px;
+            background: #0d0d0d;
+            border: 1px solid #00bfff;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 191, 255, 0.08);
+        }
+
+        .booking-box h3 {
+            color: #00bfff;
+            font-size: 25px;
+        }
+
+        .booking-box p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .booking-form {
+            display: grid;
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .booking-form input,
+        .booking-form select,
+        .booking-form textarea {
+            width: 100%;
+            padding: 15px;
+            background: #050505;
+            color: white;
+            border: 1px solid #333;
+            border-radius: 6px;
+            outline: none;
+            font-family: Arial, sans-serif;
+        }
+
+        .booking-form input:focus,
+        .booking-form select:focus,
+        .booking-form textarea:focus {
+            border-color: #00bfff;
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.3);
+        }
+
+        .booking-form textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .booking-form button {
+            padding: 15px;
+            background: #00bfff;
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .booking-form button:hover {
+            background: white;
+            box-shadow: 0 0 20px #00bfff;
+        }
+
+        /* ================= WHY US ================= */
+
+        .feature-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            width: 260px;
+            padding: 30px;
+            background: #0d0d0d;
+            border: 1px solid #00bfff;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .feature h3 {
+            color: #00bfff;
+        }
+
+        .feature p {
+            color: #aaa;
+            line-height: 1.7;
+        }
+
+        /* ================= ABOUT ================= */
+
+        .about-box {
+            max-width: 850px;
+            margin: auto;
+            padding: 50px 30px;
+            border: 1px solid #00bfff;
+            border-radius: 15px;
+            background: rgba(13, 13, 13, 0.9);
+            text-align: center;
+        }
+
+        .about-box h2 {
+            color: #00bfff;
+            font-size: 32px;
+        }
+
+        .about-box p {
+            color: #aaa;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .motto {
+            color: #00bfff !important;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-top: 30px;
+        }
+
+        /* ================= CONTACT ================= */
+
+        .contact-box {
+            max-width: 650px;
+            margin: auto;
+            padding: 40px;
+            text-align: center;
+            background: #0d0d0d;
+            border: 1px solid #00bfff;
+            border-radius: 12px;
+        }
+
+        .contact-box h3 {
+            color: #00bfff;
+        }
+
+        .contact-box p {
+            color: #aaa;
+            line-height: 1.7;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            padding: 30px 20px;
+            border-top: 1px solid #222;
+            text-align: center;
+            color: #666;
+        }
+
+        footer strong {
+            color: #00bfff;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 600px) {
+
+            header h1 {
+                font-size: 30px;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .hero {
+                min-height: 75vh;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .lesson {
+                padding: 25px;
+            }
+
+            .booking-box {
+                padding: 25px;
+            }
+
+            section {
+                padding: 70px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <h1>CYPHER-SECOPS</h1>
+
+        <p>CODE • CRYPTO • CHRIST</p>
+
+        <nav>
+            <a href="#home">HOME</a>
+            <a href="#learn">LEARN</a>
+            <a href="#services">SERVICES</a>
+            <a href="#booking">BOOK ME</a>
+            <a href="#about">ABOUT</a>
+            <a href="#contact">CONTACT</a>
+        </nav>
+
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h2>
+                LEARN.
+                <span>BUILD.</span>
+                GROW.
+            </h2>
+
+            <p>
+                Welcome to CYPHER-SECOPS — a technology platform
+                where you can learn coding, explore cybersecurity,
+                build websites and get help bringing your digital
+                ideas to life.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#learn" class="btn btn-primary">
+                    START LEARNING
+                </a>
+
+                <a href="#booking" class="btn btn-secondary">
+                    BOOK A SESSION
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= LEARNING ================= -->
+
+    <section id="learn">
+
+        <h2 class="section-title">
+            💻 LEARN WITH CYPHER
+        </h2>
+
+        <p class="section-subtitle">
+            Beginner-friendly coding and technology sessions
+            designed to help you understand, practice and build.
+        </p>
+
+
+        <div class="cards">
+
+            <div class="card" onclick="openLesson('html-lesson')">
+
+                <div class="icon">🌐</div>
+
+                <h3>HTML</h3>
+
+                <p>
+                    Learn how websites are structured and
+                    start creating your own web pages.
+                </p>
+
+            </div>
+
+
+            <div class="card" onclick="openLesson('python-lesson')">
+
+                <div class="icon">🐍</div>
+
+                <h3>PYTHON</h3>
+
+                <p>
+                    Start programming with Python through
+                    simple beginner-friendly examples.
+                </p>
+
+            </div>
+
+
+            <div class="card" onclick="openLesson('cyber-lesson')">
+
+                <div class="icon">🔐</div>
+
+                <h3>CYBERSECURITY</h3>
+
+                <p>
+                    Understand online safety, security
+                    concepts and responsible cybersecurity.
+                </p>
+
+            </div>
+
+
+            <div class="card" onclick="openLesson('crypto-lesson')">
+
+                <div class="icon">₿</div>
+
+                <h3>CRYPTO</h3>
+
+                <p>
+                    Explore blockchain, wallets, tokens
+                    and the basics of Web3.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= HTML LESSON ================= -->
+
+    <section id="html-lesson" class="lesson">
+
+        <h2>🌐 Introduction to HTML</h2>
+
+        <p>
+            HTML stands for HyperText Markup Language.
+            It is used to create the structure of websites.
+        </p>
+
+        <h3>Basic HTML Example</h3>
+
+        <pre>
+&lt;h1&gt;Hello World&lt;/h1&gt;
+
+&lt;p&gt;Welcome to my website!&lt;/p&gt;
+        </pre>
+
+        <h3>What can you build?</h3>
+
+        <p>
+            You can use HTML to create personal websites,
+            portfolios, landing pages, business websites
+            and much more.
+        </p>
+
+    </section>
+
+
+    <!-- ================= PYTHON LESSON ================= -->
+
+    <section id="python-lesson" class="lesson">
+
+        <h2>🐍 Introduction to Python</h2>
+
+        <p>
+            Python is a beginner-friendly programming language
+            used in automation, websites, data, artificial
+            intelligence and cybersecurity.
+        </p>
+
+        <h3>Your First Python Code</h3>
+
+        <pre>
+print("Hello, CYPHER-SECOPS!")
+        </pre>
+
+        <h3>What does print() do?</h3>
+
+        <p>
+            The print() function displays information on
+            the screen.
+        </p>
+
+    </section>
+
+
+    <!-- ================= CYBER LESSON ================= -->
+
+    <section id="cyber-lesson" class="lesson">
+
+        <h2>🔐 Introduction to Cybersecurity</h2>
+
+        <p>
+            Cybersecurity is the practice of protecting
+            computers, networks, applications and information
+            from digital threats.
+        </p>
+
+        <h3>Beginner Topics</h3>
+
+        <p>
+            🔹 Strong passwords<br>
+            🔹 Online privacy<br>
+            🔹 Phishing awareness<br>
+            🔹 Network security<br>
+            🔹 Safe browsing<br>
+            🔹 Account protection
+        </p>
+
+    </section>
+
+
+    <!-- ================= CRYPTO LESSON ================= -->
+
+    <section id="crypto-lesson" class="lesson">
+
+        <h2>₿ Introduction to Crypto</h2>
+
+        <p>
+            Cryptocurrency is a type of digital asset that
+            uses cryptography and blockchain technology.
+        </p>
+
+        <h3>Beginner Topics</h3>
+
+        <p>
+            🔹 Bitcoin<br>
+            🔹 Blockchain<br>
+            🔹 Digital wallets<br>
+            🔹 Tokens<br>
+            🔹 Web3
+        </p>
+
+    </section>
+
+
+    <!-- ================= SERVICES ================= -->
+
+    <section id="services">
+
+        <h2 class="section-title">
+            🚀 WHAT I CAN HELP YOU BUILD
+        </h2>
+
+        <p class="section-subtitle">
+            Need a website, coding help or assistance with
+            a digital project? You can book a session with me.
+        </p>
+
+
+        <div class="services-container">
+
+            <div class="service-card">
+
+                <div class="service-icon">🌐</div>
+
+                <h3>Website Development</h3>
+
+                <p>
+                    I can help create modern websites for
+                    personal brands, businesses, portfolios
+                    and projects.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">💻</div>
+
+                <h3>Coding Sessions</h3>
+
+                <p>
+                    Book a session to learn HTML, CSS,
+                    JavaScript, Python and other beginner
+                    programming concepts.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">🛠️</div>
+
+                <h3>Website Fixes</h3>
+
+                <p>
+                    Having problems with your website or
+                    code? I can help you identify and fix
+                    common issues.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">🚀</div>
+
+                <h3>Project Assistance</h3>
+
+                <p>
+                    Get help planning, improving and building
+                    your school, personal or business technology
+                    projects.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= BOOKING ================= -->
+
+    <section class="booking" id="booking">
+
+        <h2 class="section-title">
+            📅 BOOK A SESSION
+        </h2>
+
+        <p class="section-subtitle">
+            Tell me what you want to build or learn.
+            Send your request and I'll get back to you.
+        </p>
+
+
+        <div class="booking-box">
+
+            <h3>💻 CYPHER-SECOPS PROJECT REQUEST</h3>
+
+            <p>
+                Fill in the form below with the details of
+                your project or the type of coding session
+                you want.
+            </p>
+
+
+            <form
+                class="booking-form"
+                onsubmit="sendBooking(event)"
+            >
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Your Name"
+                    required
+                >
+
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Your Email"
+                    required
+                >
+
+
+                <select id="service" required>
+
+                    <option value="">
+                        Select a service
+                    </option>
+
+                    <option>
+                        Website Development
+                    </option>
+
+                    <option>
+                        Coding Session
+                    </option>
+
+                    <option>
+                        Website Fix
+                    </option>
+
+                    <option>
+                        Project Assistance
+                    </option>
+
+                    <option>
+                        Cybersecurity Learning
+                    </option>
+
+                </select>
+
+
+                <textarea
+                    id="message"
+                    placeholder="Tell me what you want to build or learn..."
+                    required
+                ></textarea>
+
+
+                <button type="submit">
+                    SEND BOOKING REQUEST
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= WHY CYPHER ================= -->
+
+    <section>
+
+        <h2 class="section-title">
+            ⚡ WHY CYPHER-SECOPS?
+        </h2>
+
+        <p class="section-subtitle">
+            Technology should be understandable, practical
+            and accessible to everyone who wants to learn.
+        </p>
+
+
+        <div class="feature-container">
+
+            <div class="feature">
+
+                <h3>📚 LEARN</h3>
+
+                <p>
+                    Learn coding and technology from the
+                    basics without unnecessary complexity.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>💻 BUILD</h3>
+
+                <p>
+                    Turn your ideas into real websites,
+                    projects and digital experiences.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>🧠 UNDERSTAND</h3>
+
+                <p>
+                    Understand how technology works instead
+                    of simply copying code.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>🚀 GROW</h3>
+
+                <p>
+                    Keep learning, keep building and
+                    continue developing your digital skills.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ABOUT ================= -->
+
+    <section id="about">
+
+        <div class="about-box">
+
+            <h2>
+                ⚡ ABOUT CYPHER-SECOPS
+            </h2>
+
+            <p>
+                CYPHER-SECOPS is a technology learning and
+                development platform focused on coding,
+                cybersecurity, web development and the
+                digital world.
+            </p>
+
+            <p>
+                Whether you are just starting to code,
+                working on a project or looking for help
+                building a website, CYPHER-SECOPS is here
+                to help you move from idea to execution.
+            </p>
+
+            <p class="motto">
+                CODE • CRYPTO • CHRIST
+            </p>
+
+            <p>
+                Powered by <strong>CYPHER-X</strong>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CONTACT ================= -->
+
+    <section id="contact">
+
+        <h2 class="section-title">
+            📩 CONTACT CYPHER-SECOPS
+        </h2>
+
+        <div class="contact-box">
+
+            <h3>
+                Ready to build something?
+            </h3>
+
+            <p>
+                Contact me about coding sessions,
+                websites, project assistance or other
+                technology-related work.
+            </p>
+
+            <a
+                class="btn btn-primary"
+                href="mailto:xcypxherx@gmail.com"
+            >
+                EMAIL ME
+            </a>
+
+            <p>
+                Email: xcypxherx@gmail.com
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            © 2026 <strong>CYPHER-SECOPS</strong>
+        </p>
+
+        <p>
+            CODE • CRYPTO • CHRIST
+        </p>
+
+        <p>
+            Powered by CYPHER-X
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        function openLesson(id) {
+
+            document
+                .getElementById(id)
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+        }
+
+
+        function sendBooking(event) {
+
+            event.preventDefault();
+
+            const name =
+                document.getElementById("name").value;
+
+            const email =
+                document.getElementById("email").value;
+
+            const service =
+                document.getElementById("service").value;
+
+            const message =
+                document.getElementById("message").value;
+
+
+            const subject =
+                encodeURIComponent(
+                    "CYPHER-SECOPS Booking Request - " + service
+                );
+
+
+            const body =
+                encodeURIComponent(
+                    "Hello CYPHER-SECOPS,%0D%0A%0D%0A" +
+                    "My name is: " + name + "%0D%0A" +
+                    "My email is: " + email + "%0D%0A" +
+                    "Service: " + service + "%0D%0A%0D%0A" +
+                    "Project / Session Details:%0D%0A" +
+                    message + "%0D%0A%0D%0A" +
+                    "Thank you."
+                );
+
+
+            window.location.href =
+                "mailto:xcypxherx@gmail.com?subject=" +
+                subject +
+                "&body=" +
+                body;
+
+        }
+
+    </script>
+
+</body>
+</html>
+```

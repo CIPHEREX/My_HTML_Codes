@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAPA / UNDP Barbing School | Master The Craft</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --gray:#1a1a1a;
+  --light-gray:#f5f5f5;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--black);overflow-x:hidden}
+h1,h2{font-family:'Anton',sans-serif;letter-spacing:1px;text-transform:uppercase}
+
+/* NAV */
+nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 5%; background:var(--black); color:var(--white);
+  position:sticky;top:0;z-index:100; border-bottom:2px solid var(--white);
+}
+nav .logo{font-family:'Anton';font-size:28px;letter-spacing:2px}
+nav .logo span{color:var(--black);background:var(--white);padding:0 8px;margin-left:4px}
+nav ul{display:flex;gap:30px;list-style:none}
+nav ul li{cursor:pointer;font-weight:600;font-size:14px;letter-spacing:1px;opacity:0.8;transition:0.3s}
+nav ul li:hover{opacity:1;transform:translateY(-2px)}
+
+/* HERO */
+.hero{
+  min-height:90vh;display:grid;grid-template-columns:1.1fr 0.9fr;
+  background:var(--black);color:var(--white);
+}
+.hero-text{padding:10% 8%;display:flex;flex-direction:column;justify-content:center}
+.hero-text h1{font-size:75px;line-height:0.9;margin-bottom:20px}
+.hero-text h1 .outline{color:transparent;-webkit-text-stroke:1.5px white}
+.hero-text p{opacity:0.7;max-width:450px;line-height:1.6;margin-bottom:30px}
+.btn{
+  display:inline-block;padding:15px 32px;border:2px solid var(--white);
+  background:var(--white);color:var(--black);font-weight:800;
+  text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:0.3s;
+}
+.btn:hover{background:transparent;color:var(--white)}
+.btn-black{background:var(--black);color:var(--white);border-color:var(--black)}
+.btn-black:hover{background:var(--white);color:var(--black)}
+.hero-img{background:url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1000') center/cover;position:relative;filter:grayscale(100%) contrast(1.1)}
+.hero-img::after{content:"EST. 2024";position:absolute;bottom:20px;right:20px;background:var(--white);color:var(--black);padding:10px 15px;font-family:'Anton';font-size:20px}
+
+/* COURSES */
+.section{padding:80px 5%}
+.section-title{font-size:50px;margin-bottom:40px;display:flex;align-items:center;gap:15px}
+.section-title::after{content:'';flex:1;height:2px;background:var(--black)}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
+.card{border:2px solid var(--black);padding:30px;transition:0.4s;cursor:pointer;background:var(--white);position:relative}
+.card:hover{background:var(--black);color:var(--white);transform:translateY(-8px)}
+.card h3{font-family:'Anton';font-size:28px;margin-bottom:10px}
+.card .price{font-weight:800;font-size:22px;margin:15px 0}
+.card ul{list-style:none;opacity:0.7;font-size:14px;line-height:2}
+
+/* INTERACTIVE BOOKING */
+.booking-wrap{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;
+  background:var(--light-gray);border:2px solid var(--black);padding:40px;
+}
+.input-group{margin-bottom:20px}
+.input-group label{display:block;font-weight:800;font-size:12px;letter-spacing:1px;margin-bottom:8px;text-transform:uppercase}
+.input-group input, .input-group select{
+  width:100%;padding:14px;border:2px solid var(--black);background:var(--white);
+  font-family:'Inter';font-weight:600;outline:none;
+}
+#priceResult{font-family:'Anton';font-size:40px;margin-top:15px}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gallery div{height:200px;background:#ddd;filter:grayscale(100%);transition:0.4s;cursor:pointer;background-size:cover;background-position:center}
+.gallery div:hover{filter:grayscale(0%);transform:scale(1.02)}
+
+/* FOOTER */
+footer{background:var(--black);color:var(--white);text-align:center;padding:40px 5%;margin-top:50px}
+footer h2{font-size:40px}
+.cypher{margin-top:20px;letter-spacing:5px;font-size:12px;opacity:0.6;border-top:1px solid #333;padding-top:20px}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-text h1{font-size:55px}
+  .booking-wrap{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  nav ul{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">WAPA<span>UNDP</span></div>
+  <ul>
+    <li onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">COURSES</li>
+    <li onclick="document.getElementById('enroll').scrollIntoView({behavior:'smooth'})">ENROLL</li>
+    <li onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">GALLERY</li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>MASTER THE <span class="outline">CRAFT</span><br>NOT JUST THE CUT</h1>
+    <p>WAPA / UNDP Certified Barbing School. We don't just teach you how to barb, we build you into a 6-figure grooming brand. White. Black. Precision.</p>
+    <div style="display:flex;gap:15px">
+      <button class="btn" onclick="document.getElementById('enroll').scrollIntoView({behavior:'smooth'})">JOIN NOW</button>
+      <button class="btn" style="background:transparent;color:white" onclick="alert('Call: 0800-WAPA-UNDP')">TOUR SCHOOL</button>
+    </div>
+  </div>
+  <div class="hero-img"></div>
+</section>
+
+<section class="section" id="courses">
+  <h2 class="section-title">Our Courses</h2>
+  <div class="courses">
+    <div class="card" onclick="selectCourse('Beginner', 50000)">
+      <h3>BEGINNER</h3>
+      <p>4 Weeks - Foundation</p>
+      <div class="price">₦50,000</div>
+      <ul><li>+ Clippers Handling</li><li>+ Basic Fades</li><li>+ Sanitation & Safety</li><li>+ Certificate (WAPA/UNDP)</li></ul>
+    </div>
+    <div class="card" style="background:var(--black);color:var(--white)" onclick="selectCourse('Professional', 120000)">
+      <h3 style="color:var(--white)">PROFESSIONAL ★</h3>
+      <p>12 Weeks - Most Popular</p>
+      <div class="price">₦120,000</div>
+      <ul><li>+ All Beginner Features</li><li>+ Advanced Fades & Dye</li><li>+ Beard Sculpting</li><li>+ Business & Branding</li></ul>
+    </div>
+    <div class="card" onclick="selectCourse('Master', 200000)">
+      <h3>MASTERCLASS</h3>
+      <p>24 Weeks - Business Setup</p>
+      <div class="price">₦200,000</div>
+      <ul><li>+ All Professional Features</li><li>+ Shop Setup Support</li><li>+ WAPA/UNDP Grant Access</li><li>+ 1 Year Mentorship</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="enroll">
+  <h2 class="section-title">Interactive Enrollment</h2>
+  <div class="booking-wrap">
+    <div>
+      <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="CYPHER X">
+      </div>
+      <div class="input-group">
+        <label>Phone / WhatsApp</label>
+        <input type="text" id="phone" placeholder="080...">
+      </div>
+      <div class="input-group">
+        <label>Select Course</label>
+        <select id="course" onchange="calculate()">
+          <option value="50000">Beginner - ₦50,000</option>
+          <option value="120000" selected>Professional - ₦120,000</option>
+          <option value="200000">Masterclass - ₦200,000</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Optional: Hostel Needed?</label>
+        <select id="hostel" onchange="calculate()">
+          <option value="0">No Hostel</option>
+          <option value="30000">Yes (+₦30,000)</option>
+        </select>
+      </div>
+      <button class="btn btn-black" onclick="enroll()">Confirm Enrollment</button>
+    </div>
+    <div>
+      <h3 style="font-family:'Anton';font-size:30px">YOUR ESTIMATE</h3>
+      <p style="opacity:0.6;margin-top:10px">Click any course above to auto-fill.</p>
+      <div id="priceResult">₦120,000</div>
+      <p id="summary" style="margin-top:20px;line-height:1.6;opacity:0.7">Professional Course + Certificate from WAPA/UNDP.<br>Pay 60% to lock your slot.</p>
+      <div style="margin-top:30px;border:2px dashed black;padding:15px;font-size:13px;font-weight:600">
+        PAY TO: WAPA/UNDP Barbing School<br>Bank: **** **** | After payment, WhatsApp receipt.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <h2 class="section-title">Cuts Gallery</h2>
+  <div class="gallery">
+    <div style="background-image:url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=500')"></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=500')"></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=500')"></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=500')"></div>
+  </div>
+</section>
+
+<footer>
+  <h2>WAPA / UNDP</h2>
+  <p style="opacity:0.6;max-width:600px;margin:10px auto">Empowering Youth Through Skill. Lagos State Women Affairs & Poverty Alleviation x UNDP Initiative.</p>
+  <p style="margin-top:15px">📍 Ikeja, Lagos | 📞 0800-WAPA-UNDP</p>
+  <div class="cypher">MADE BY CYPHER X</div>
+</footer>
+
+<script>
+function calculate(){
+  let coursePrice = parseInt(document.getElementById('course').value);
+  let hostelPrice = parseInt(document.getElementById('hostel').value);
+  let total = coursePrice + hostelPrice;
+  document.getElementById('priceResult').innerText = "₦" + total.toLocaleString();
+}
+
+function selectCourse(name, price){
+  let select = document.getElementById('course');
+  for(let opt of select.options){ if(opt.value==price){ opt.selected=true; } }
+  calculate();
+  document.getElementById('summary').innerHTML = name + " Course selected.<br>WAPA/UNDP Certified. Pay 60% to lock slot.";
+  document.getElementById('enroll').scrollIntoView({behavior:'smooth'});
+}
+
+function enroll(){
+  let name = document.getElementById('name').value || "Boss";
+  let total = document.getElementById('priceResult').innerText;
+  if(document.getElementById('phone').value.length < 5){
+    alert("Please enter your WhatsApp number"); return;
+  }
+  alert("🔥 Nice one " + name + "!\nTotal: " + total + "\n\nWe will message you on WhatsApp to confirm your slot for WAPA/UNDP Barbing School.\n\n- Made by CYPHER X");
+}
+calculate();
+</script>
+
+</body>
+</html>

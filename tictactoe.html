@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TicTacToe Vs Mode</title>
+<style>
+  *{box-sizing:border-box;font-family:system-ui,sans-serif}
+  body{margin:0;min-height:100vh;background:#0f172a;display:flex;align-items:center;justify-content:center;color:white;padding:15px}
+ .box{background:#1e293b;width:100%;max-width:420px;border-radius:24px;padding:20px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+  h1{text-align:center;margin:0;font-size:24px}
+ .tabs{display:flex;gap:8px;margin:14px 0}
+ .tabs button{flex:1;padding:12px;border-radius:12px;border:2px solid #334155;background:#0f172a;color:white;font-weight:800;cursor:pointer}
+ .tabs button.active{background:#38bdf8;color:#0f172a;border-color:#38bdf8}
+ .levels{display:flex;gap:8px;margin-bottom:12px;transition:.2s}
+ .levels.disabled{opacity:.3;pointer-events:none}
+ .levels button{flex:1;padding:9px;border-radius:10px;border:2px solid #334155;background:#0f172a;color:white;font-weight:700;cursor:pointer}
+ .levels button.active{background:white;color:#0f172a}
+ .top{display:flex;justify-content:space-between;background:#0f172a;border-radius:12px;padding:10px 14px;font-size:13px}
+ .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+ .cell{aspect-ratio:1;background:#0f172a;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;cursor:pointer}
+ .cell.x{color:#38bdf8}.cell.o{color:#fb7185}.cell.win{background:#38bdf8!important;color:#0f172a}
+ .status{text-align:center;font-weight:700;min-height:22px;margin:4px 0}
+ .btn{width:100%;padding:14px;border:none;border-radius:12px;background:#38bdf8;color:#0f172a;font-weight:900;font-size:16px;cursor:pointer;margin-top:8px}
+ .btn.sec{background:#0f172a;color:white;border:1px solid #334155}
+ .bar{height:6px;background:#0f172a;border-radius:10px;overflow:hidden;margin-top:10px}
+ .bar div{height:100%;background:#38bdf8;width:10%;transition:.3s}
+ .turn{display:flex;gap:8px;margin:8px 0}
+ .turn div{flex:1;text-align:center;padding:8px;border-radius:10px;background:#0f172a;font-weight:800;opacity:.5}
+ .turn div.on{opacity:1;border:2px solid #38bdf8}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>❌⭕ TicTacToe</h1>
+
+  <div class="tabs">
+    <button id="mode-computer" class="active" onclick="setMode('computer')">🤖 Vs Computer</button>
+    <button id="mode-friend" onclick="setMode('friend')">👥 Vs Friend</button>
+  </div>
+
+  <div class="levels" id="levelsBox">
+    <button id="easy" class="active" onclick="setLevel('easy')">Easy</button>
+    <button id="medium" onclick="setLevel('medium')">Med</button>
+    <button id="hard" onclick="setLevel('hard')">Hard</button>
+  </div>
+
+  <div class="turn">
+    <div id="turnX" class="on">X Turn</div>
+    <div id="turnO">O Turn</div>
+  </div>
+
+  <div class="top">
+    <span>Round <b id="round">1/10</b></span>
+    <span>X:<b id="scoreX">0</b> | D:<b id="scoreD">0</b> | O:<b id="scoreO">0</b></span>
+  </div>
+  <div class="bar"><div id="progress"></div></div>
+
+  <div class="status" id="status">You are X</div>
+  <div class="grid" id="grid"></div>
+  <button class="btn" id="nextBtn" onclick="nextRound()" disabled>Next Round</button>
+  <button class="btn sec" onclick="resetAll()">Restart 10 Rounds</button>
+</div>
+
+<script>
+let board, current, gameOver, level='easy', mode='computer', roundNum=1, stats={x:0,d:0,o:0};
+const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+function init(){
+  board=Array(9).fill(''); current='X'; gameOver=false;
+  document.getElementById('grid').innerHTML='';
+  for(let i=0;i<9;i++){
+    let c=document.createElement('div'); c.className='cell'; c.id='c'+i;
+    c.onclick=()=>playerMove(i); document.getElementById('grid').appendChild(c);
+  }
+  render(); updateUI(); setStatus(mode==='computer'? 'You are X - Your turn' : "X's turn - Friend 1");
+  if(mode==='computer' && current==='O') ai();
+}
+
+function setMode(m){
+  mode=m;
+  document.getElementById('mode-computer').classList.toggle('active', m==='computer');
+  document.getElementById('mode-friend').classList.toggle('active', m==='friend');
+  document.getElementById('levelsBox').classList.toggle('disabled', m==='friend');
+  resetAll();
+}
+function setLevel(l){
+  level=l; document.querySelectorAll('.levels button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(l).classList.add('active'); init();
+}
+function playerMove(i){
+  if(board[i]!=='' || gameOver) return;
+  if(mode==='computer' && current==='O') return;
+  board[i]=current; render();
+  if(checkEnd()) return;
+  current=current==='X'?'O':'X'; updateTurn();
+  if(mode==='computer' && current==='O'){
+    setStatus('AI thinking...'); setTimeout(ai, 450);
+  } else {
+    setStatus(mode==='computer'? "Your turn" : `${current}'s turn`);
+  }
+}
+function ai(){
+  if(gameOver) return;
+  let idx = level==='easy'? rand() : level==='medium'? med() : best();
+  board[idx]='O'; render(); checkEnd(); current='X'; updateTurn(); setStatus('Your turn - You are X');
+}
+function rand(){ let e=emp(); return e[Math.floor(Math.random()*e.length)]; }
+function med(){
+  for(let i of emp()){ board[i]='O'; if(win('O')){board[i]='';return i;} board[i]=''; }
+  for(let i of emp()){ board[i]='X'; if(win('X')){board[i]='';return i;} board[i]=''; }
+  return rand();
+}
+function best(){
+  let b=-Infinity,m=null; for(let i of emp()){ board[i]='O'; let s=minimax(board,0,false); board[i]=''; if(s>b){b=s;m=i;} } return m;
+}
+function minimax(b,d,isMax){
+  if(win('O')) return 10-d; if(win('X')) return d-10; if(emp().length===0) return 0;
+  if(isMax){ let best=-Infinity; for(let i of emp()){b[i]='O'; best=Math.max(best,minimax(b,d+1,false)); b[i]='';} return best; }
+  else{ let best=Infinity; for(let i of emp()){b[i]='X'; best=Math.min(best,minimax(b,d+1,true)); b[i]='';} return best; }
+}
+function emp(){ return board.map((v,i)=>v===''?i:null).filter(v=>v!==null); }
+function win(p){ return lines.some(([a,b,c])=>board[a]===p && board[b]===p && board[c]===p); }
+function getWinLine(p){ return lines.find(([a,b,c])=>board[a]===p && board[b]===p && board[c]===p); }
+
+function checkEnd(){
+  if(win('X') || win('O')){
+    let winner = win('X')? 'X' : 'O';
+    let line = getWinLine(winner);
+    line.forEach(i=>document.getElementById('c'+i).classList.add('win'));
+    if(winner==='X'){ stats.x++; end(`X wins Round ${roundNum}! 🎉`); }
+    else{ stats.o++; end(mode==='computer'? `AI wins Round ${roundNum} 🤖` : `O wins Round ${roundNum}! 🎉`); }
+    return true;
+  }
+  if(emp().length===0){ stats.d++; end(`Draw!`); return true; }
+  return false;
+}
+function end(msg){
+  gameOver=true; setStatus(msg); updateUI();
+  document.getElementById('nextBtn').disabled=false;
+  if(roundNum===10){
+    setTimeout(()=>{
+      let final = mode==='computer'? `FINAL 10 Rounds\nYou(X):${stats.x} Draw:${stats.d} AI(O):${stats.o}` : `FINAL 10 Rounds\nX:${stats.x} Draw:${stats.d} O:${stats.o}`;
+      let champ = stats.x>stats.o? 'X CHAMPION 🏆' : stats.o>stats.x? 'O CHAMPION 🏆' : 'DRAW!';
+      alert(final+'\n\n'+champ);
+    },350);
+  }
+}
+function nextRound(){ if(roundNum>=10){ resetAll(); return; } roundNum++; init(); document.getElementById('nextBtn').disabled=true; }
+function resetAll(){ roundNum=1; stats={x:0,d:0,o:0}; init(); document.getElementById('nextBtn').disabled=true; }
+function render(){ board.forEach((v,i)=>{ let el=document.getElementById('c'+i); el.textContent=v; el.className='cell '+(v==='X'?'x':v==='O'?'o':''); }); }
+function updateUI(){
+  document.getElementById('round').textContent=roundNum+'/10';
+  document.getElementById('scoreX').textContent=stats.x;
+  document.getElementById('scoreD').textContent=stats.d;
+  document.getElementById('scoreO').textContent=stats.o;
+  document.getElementById('progress').style.width=(roundNum*10)+'%';
+  document.getElementById('nextBtn').textContent= roundNum===10? 'Restart' : 'Next Round';
+  updateTurn();
+}
+function updateTurn(){
+  document.getElementById('turnX').classList.toggle('on', current==='X');
+  document.getElementById('turnO').classList.toggle('on', current==='O');
+}
+function setStatus(t){ document.getElementById('status').textContent=t; }
+init();
+</script>
+</body>
+</html>

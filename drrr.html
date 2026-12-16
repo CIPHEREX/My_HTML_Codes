@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYPHER-X | Neon Collector</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #070914;
+  color: #eafaff;
+  font-family: Consolas, monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px 12px;
+}
+
+h1 {
+  color: #38eaff;
+  text-shadow: 0 0 15px #008cff;
+  margin-bottom: 5px;
+}
+
+p { color: #9eaccb; text-align: center; }
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  width: min(600px, 100%);
+  padding: 12px;
+  border: 1px solid #244a73;
+  background: #101629;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+
+.hud span { color: #43f7ff; font-weight: bold; }
+
+canvas {
+  width: min(600px, 100%);
+  height: auto;
+  border: 2px solid #167ba9;
+  border-radius: 10px;
+  box-shadow: 0 0 24px #0877aa55;
+  background: #080d1b;
+  touch-action: none;
+}
+
+button {
+  color: #07111d;
+  background: #3cecff;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:hover { background: white; }
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 52px);
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.controls button {
+  margin: 0;
+  padding: 12px;
+  font-size: 18px;
+}
+
+.controls .empty { visibility: hidden; }
+
+small { color: #8394b7; margin-top: 15px; }
+</style>
+</head>
+<body>
+
+<h1>CYPHER-X</h1>
+<p>NEON COIN COLLECTOR //</p>
+
+<div class="hud">
+  <div>SCORE: <span id="score">0</span></div>
+  <div>LIVES: <span id="lives">3</span></div>
+  <div>TIME: <span id="time">45</span></div>
+</div>
+
+<canvas id="game" width="600" height="420"></canvas>
+
+<div class="controls">
+  <button class="empty"> </button>
+  <button data-dir="up">▲</button>
+  <button class="empty"> </button>
+  <button data-dir="left">◀</button>
+  <button data-dir="down">▼</button>
+  <button data-dir="right">▶</button>
+</div>
+
+<button id="restart">START / RESTART GAME</button>
+<small>MOVEMENT KEYS NA: WASD / ARROW KEYS • COLLECT GOLD • YOU GO TRY AVOID RED ENEMIES</small>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const scoreEl = document.getElementById("score");
+const livesEl = document.getElementById("lives");
+const timeEl = document.getElementById("time");
+
+const W = canvas.width;
+const H = canvas.height;
+const keys = {};
+const directions = {
+  up: [0, -1],
+  down: [0, 1],
+  left: [-1, 0],
+  right: [1, 0]
+};
+
+let player, coins, enemies, score, lives;
+let playing = false;
+let endMessage = "READY?";
+let startTime = 0;
+let lastTime = 0;
+let elapsed = 0;
+let animationId = 0;
+let invincible = 0;
+
+function randomCoin() {
+  return {
+    x: 22 + Math.random() * (W - 44),
+    y: 22 + Math.random() * (H - 44),
+    r: 7
+  };
+}
+
+function resetGame() {
+  cancelAnimationFrame(animationId);
+
+  player = { x: 300, y: 210, r: 11, speed: 205 };
+  coins = Array.from({ length: 7 }, randomCoin);
+  enemies = [
+    { x: 70, y: 70, r: 13, speed: 75 },
+    { x: 530, y: 350, r: 13, speed: 90 }
+  ];
+
+  score = 0;
+  lives = 3;
+  elapsed = 0;
+  invincible = 0;
+  endMessage = "";
+  playing = true;
+  startTime = performance.now();
+  lastTime = startTime;
+
+  updateHUD();
+  animationId = requestAnimationFrame(loop);
+}
+
+function updateHUD() {
+  scoreEl.textContent = score;
+  livesEl.textContent = lives;
+  timeEl.textContent = Math.max(0, 45 - Math.floor(elapsed));
+}
+
+function circle(x, y, r, color, glow = 0) {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.shadowColor = color;
+  ctx.shadowBlur = glow;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawArena() {
+  ctx.fillStyle = "#080d1b";
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = "#12243b";
+  ctx.lineWidth = 1;
+
+  for (let x = 0; x <= W; x += 30) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, H);
+    ctx.stroke();
+  }
+
+  for (let y = 0; y <= H; y += 30) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(W, y);
+    ctx.stroke();
+  }
+}
+
+function draw() {
+  drawArena();
+
+  coins.forEach(coin => {
+    circle(coin.x, coin.y, coin.r + 3, "#ff9d00", 14);
+    circle(coin.x, coin.y, coin.r, "#ffe75c", 8);
+  });
+
+  enemies.forEach(enemy => {
+    circle(enemy.x, enemy.y, enemy.r, "#ff315b", 16);
+    circle(enemy.x, enemy.y, 4, "#ffffff", 5);
+  });
+
+  if (!invincible || Math.floor(performance.now() / 100) % 2 === 0) {
+    circle(player.x, player.y, player.r, "#42edff", 20);
+    circle(player.x, player.y, 4, "#ffffff", 5);
+  }
+
+  if (!playing) {
+    ctx.fillStyle = "#050817cc";
+    ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#45efff";
+    ctx.font = "bold 32px Consolas";
+    ctx.fillText(endMessage, W / 2, H / 2 - 12);
+    ctx.fillStyle = "#eafaff";
+    ctx.font = "16px Consolas";
+    ctx.fillText(
+      endMessage === "READY?"
+        ? "Press START / RESTART to play"
+        : `Final score: ${score} — Press restart to try again`,
+      W / 2, H / 2 + 25
+    );
+  }
+}
+
+function finish(message) {
+  playing = false;
+  endMessage = message;
+  updateHUD();
+  draw();
+}
+
+function loop(now) {
+  if (!playing) return;
+
+  const dt = Math.min((now - lastTime) / 1000, 0.04);
+  lastTime = now;
+  elapsed = (now - startTime) / 1000;
+  invincible = Math.max(0, invincible - dt);
+
+  let dx = 0, dy = 0;
+  if (keys.ArrowUp || keys.w || keys.W) dy--;
+  if (keys.ArrowDown || keys.s || keys.S) dy++;
+  if (keys.ArrowLeft || keys.a || keys.A) dx--;
+  if (keys.ArrowRight || keys.d || keys.D) dx++;
+
+  const length = Math.hypot(dx, dy) || 1;
+  player.x += (dx / length) * player.speed * dt;
+  player.y += (dy / length) * player.speed * dt;
+
+  player.x = Math.max(player.r, Math.min(W - player.r, player.x));
+  player.y = Math.max(player.r, Math.min(H - player.r, player.y));
+
+  enemies.forEach(enemy => {
+    const ex = player.x - enemy.x;
+    const ey = player.y - enemy.y;
+    const distance = Math.hypot(ex, ey) || 1;
+
+    enemy.x += (ex / distance) * enemy.speed * dt;
+    enemy.y += (ey / distance) * enemy.speed * dt;
+
+    if (distance < player.r + enemy.r && invincible <= 0) {
+      lives--;
+      invincible = 1.3;
+      updateHUD();
+
+      if (lives <= 0) finish("GAME OVER");
+    }
+  });
+
+  if (!playing) return;
+ 
+  coins = coins.filter(coin => {
+    if (Math.hypot(player.x - coin.x, player.y - coin.y)
+        < player.r + coin.r) {
+      score += 10;
+      return false;
+    }
+    return true;
+  });
+
+  while (coins.length < 7) coins.push(randomCoin());
+  updateHUD();
+
+  if (score >= 200) {
+    finish("YOU WIN!");
+    return;
+  }
+
+  if (elapsed >= 45) {
+    finish("TIME UP!");
+    return;
+  }
+
+  draw();
+  animationId = requestAnimationFrame(loop);
+}
+
+window.addEventListener("keydown", event => {
+  if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "]
+      .includes(event.key)) event.preventDefault();
+  keys[event.key] = true;
+});
+
+window.addEventListener("keyup", event => {
+  keys[event.key] = false;
+});
+
+document.querySelectorAll("[data-dir]").forEach(button => {
+  const dir = directions[button.dataset.dir];
+
+  const press = event => {
+    event.preventDefault();
+    keys["touch" + button.dataset.dir] = true;
+    if (dir[0] < 0) keys.a = true;
+    if (dir[0] > 0) keys.d = true;
+    if (dir[1] < 0) keys.w = true;
+    if (dir[1] > 0) keys.s = true;
+  };
+
+  const release = event => {
+    event.preventDefault();
+    keys["touch" + button.dataset.dir] = false;
+    if (dir[0] < 0) keys.a = false;
+    if (dir[0] > 0) keys.d = false;
+    if (dir[1] < 0) keys.w = false;
+    if (dir[1] > 0) keys.s = false;
+  };
+
+  button.addEventListener("pointerdown", press);
+  button.addEventListener("pointerup", release);
+  button.addEventListener("pointerleave", release);
+  button.addEventListener("pointercancel", release);
+});
+
+document.getElementById("restart").addEventListener("click", resetGame);
+
+player = { x: 300, y: 210, r: 11 };
+coins = [];
+enemies = [];
+score = 0;
+lives = 3;
+draw();
+</script>
+
+</body>
+</html>

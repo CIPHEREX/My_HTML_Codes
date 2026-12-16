@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAPA/UNDP Barbing Class — CYPHER X</title>
+<style>
+  :root {
+    --pink: #ff2e63;
+    --cyan: #08d9d6;
+    --purple: #a239ea;
+    --yellow: #ffd93d;
+    --dark: #0d0d1a;
+    --card: #1a1a2e;
+    --text: #ffffff;
+    --muted: #b8b8d1;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+  }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(255,46,99,0.18), transparent 45%),
+      radial-gradient(circle at 85% 70%, rgba(8,217,214,0.18), transparent 45%),
+      radial-gradient(circle at 50% 100%, rgba(162,57,234,0.18), transparent 45%);
+    background-attachment: fixed;
+  }
+
+  /* HEADER */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    position: sticky;
+    top: 0;
+    background: rgba(13,13,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid transparent;
+    border-image: linear-gradient(90deg, var(--pink), var(--cyan), var(--purple)) 1;
+    z-index: 100;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, var(--pink), var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    position: relative;
+    padding-bottom: 4px;
+  }
+
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    transition: width 0.3s;
+  }
+
+  nav a:hover::after { width: 100%; }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 100px 20px 80px;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    line-height: 1.1;
+    background: linear-gradient(90deg, var(--pink), var(--yellow), var(--cyan), var(--purple));
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 6s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .hero h1 .highlight {
+    display: block;
+    font-size: 0.55em;
+    letter-spacing: 8px;
+    margin-top: 10px;
+  }
+
+  .hero p {
+    max-width: 640px;
+    margin: 25px auto 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .cta {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 15px 42px;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 50px;
+    box-shadow: 0 8px 25px rgba(255,46,99,0.4);
+  }
+
+  .cta:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 14px 35px rgba(162,57,234,0.6);
+  }
+
+  /* SECTION TITLES */
+  .section-title {
+    text-align: center;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, var(--cyan), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-sub {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 50px;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+  }
+
+  section { padding: 70px 40px; max-width: 1250px; margin: 0 auto; }
+
+  /* STYLES GALLERY */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+  }
+
+  .style-card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 30px 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    background-image:
+      linear-gradient(var(--card), var(--card)),
+      linear-gradient(135deg, var(--pink), var(--cyan), var(--purple));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
+
+  .style-card:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    box-shadow: 0 20px 45px rgba(8,217,214,0.35);
+  }
+
+  .style-card .emoji {
+    font-size: 3.2rem;
+    margin-bottom: 15px;
+    display: block;
+    filter: drop-shadow(0 0 12px rgba(255,46,99,0.5));
+  }
+
+  .style-card h3 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    color: var(--yellow);
+  }
+
+  .style-card p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .style-card .tag {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 5px 14px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 20px;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    color: #fff;
+    font-weight: 700;
+  }
+
+  /* COURSES */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 35px 25px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    border-left: 5px solid var(--pink);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  }
+
+  .card:nth-child(2n) { border-left-color: var(--cyan); }
+  .card:nth-child(3n) { border-left-color: var(--purple); }
+  .card:nth-child(4n) { border-left-color: var(--yellow); }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(255,46,99,0.3);
+  }
+
+  .card .icon { font-size: 2.5rem; margin-bottom: 15px; }
+
+  .card h3 {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    color: var(--cyan);
+  }
+
+  .card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+  .card .badge {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 5px 12px;
+    border: 1px solid var(--pink);
+    color: var(--pink);
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 20px;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    padding: 20px;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: var(--card);
+    border-radius: 18px;
+    max-width: 480px;
+    width: 100%;
+    padding: 40px 30px;
+    text-align: center;
+    animation: pop 0.3s ease;
+    border: 2px solid transparent;
+    background-image:
+      linear-gradient(var(--card), var(--card)),
+      linear-gradient(135deg, var(--pink), var(--cyan));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .modal h2 {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    color: var(--yellow);
+  }
+
+  .modal p { color: var(--muted); line-height: 1.7; margin-bottom: 25px; }
+
+  .modal .close-btn {
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    color: #fff;
+    border: none;
+    padding: 12px 35px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 50px;
+    cursor: pointer;
+  }
+
+  /* ENROLL FORM */
+  .enroll form { display: flex; flex-direction: column; gap: 18px; }
+
+  .enroll input,
+  .enroll select {
+    padding: 14px 18px;
+    background: var(--card);
+    border: 2px solid rgba(255,255,255,0.15);
+    color: var(--text);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    outline: none;
+    font-family: inherit;
+  }
+
+  .enroll input:focus,
+  .enroll select:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 15px rgba(8,217,214,0.4);
+  }
+
+  .enroll button {
+    padding: 15px;
+    background: linear-gradient(90deg, var(--pink), var(--cyan), var(--purple));
+    background-size: 200% 200%;
+    color: #fff;
+    border: none;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    animation: gradientShift 4s ease infinite;
+  }
+
+  .enroll button:hover { transform: scale(1.02); }
+
+  .form-msg {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: 700;
+    color: var(--cyan);
+    display: none;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    border-top: 2px solid transparent;
+    border-image: linear-gradient(90deg, var(--pink), var(--cyan), var(--purple)) 1;
+  }
+
+  footer strong { color: var(--pink); }
+
+  /* CYPHER X BADGE */
+  .cypher-badge {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 22px;
+    border-radius: 50px;
+    background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan));
+    background-size: 200% 200%;
+    animation: gradientShift 4s ease infinite;
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    box-shadow: 0 8px 25px rgba(162,57,234,0.5);
+    z-index: 150;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .cypher-badge:hover {
+    transform: scale(1.08) rotate(-2deg);
+  }
+
+  /* FOOTER CREDIT */
+  .credit {
+    margin-top: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, var(--cyan), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* MOBILE */
+  @media (max-width: 700px) {
+    header { flex-direction: column; gap: 15px; padding: 15px 20px; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    nav a { margin: 0 8px; }
+    section { padding: 50px 20px; }
+    .cypher-badge { bottom: 12px; right: 12px; padding: 10px 16px; font-size: 0.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">WAPA / UNDP</div>
+  <nav>
+    <a href="#styles">Styles</a>
+    <a href="#courses">Courses</a>
+    <a href="#enroll">Enroll</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>
+    Barbing Class
+    <span class="highlight">WAPA / UNDP</span>
+  </h1>
+  <p>Learn professional barbing from expert tutors. Master clippers, fades, designs, beard grooming and build a career you'll be proud of — powered by WAPA and UNDP.</p>
+  <a href="#enroll" class="cta">Join the Class</a>
+</section>
+
+<!-- HAIRSTYLE GALLERY -->
+<section id="styles">
+  <h2 class="section-title">Signature Hairstyles</h2>
+  <p class="section-sub">Click any style to learn more</p>
+  <div class="gallery">
+    <div class="style-card" data-title="Low Fade" data-info="A clean, sharp fade starting low around the ears and neckline. Perfect for professionals who want a neat, timeless look.">
+      <span class="emoji">💈</span>
+      <h3>Low Fade</h3>
+      <p>Classic clean cut with a subtle blend.</p>
+      <span class="tag">Clean</span>
+    </div>
+
+    <div class="style-card" data-title="High Top Fade" data-info="Bold height on top with tight faded sides. A statement style that commands attention and shows off your skill.">
+      <span class="emoji">🎤</span>
+      <h3>High Top Fade</h3>
+      <p>Bold volume with tight faded sides.</p>
+      <span class="tag">Bold</span>
+    </div>
+
+    <div class="style-card" data-title="Afro Taper" data-info="Natural afro shaped with tapered sides for a balanced, rounded silhouette. Great for textured hair.">
+      <span class="emoji">🌳</span>
+      <h3>Afro Taper</h3>
+      <p>Natural texture, shaped to perfection.</p>
+      <span class="tag">Natural</span>
+    </div>
+
+    <div class="style-card" data-title="Beard Fade" data-info="Seamless blend from hairline into a sculpted beard. The ultimate grooming combo for modern men.">
+      <span class="emoji">🧔</span>
+      <h3>Beard Fade</h3>
+      <p>Hair-to-beard seamless blend.</p>
+      <span class="tag">Sharp</span>
+    </div>
+
+    <div class="style-card" data-title="Line Up / Edge Up" data-info="Crisp, precise hairline using clippers or razor. The finishing touch that makes any cut look professional.">
+      <span class="emoji">📏</span>
+      <h3>Line Up</h3>
+      <p>Razor-sharp hairline precision.</p>
+      <span class="tag">Precision</span>
+    </div>
+
+    <div class="style-card" data-title="Hair Designs" data-info="Custom patterns, parts, and artistic clipper designs. Turn a simple cut into a personal masterpiece.">
+      <span class="emoji">🎨</span>
+      <h3>Hair Designs</h3>
+      <p>Artistic patterns and custom parts.</p>
+      <span class="tag">Creative</span>
+    </div>
+
+    <div class="style-card" data-title="Buzz Cut" data-info="Uniform short cut using a single guard. Fast, low-maintenance, and always sharp.">
+      <span class="emoji">⚡</span>
+      <h3>Buzz Cut</h3>
+      <p>Short, uniform, low-maintenance.</p>
+      <span class="tag">Simple</span>
+    </div>
+
+    <div class="style-card" data-title="Mohawk Fade" data-info="Striking strip of hair down the center with faded sides. For the confident, bold client.">
+      <span class="emoji">🔥</span>
+      <h3>Mohawk Fade</h3>
+      <p>Bold center strip, faded sides.</p>
+      <span class="tag">Edgy</span>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <h2 class="section-title">What You'll Learn</h2>
+  <p class="section-sub">Click any card to see details</p>
+  <div class="grid">
+    <div class="card" data-title="Clipper Mastery" data-info="Learn to handle all clipper types, blade guards, and techniques for clean, even cuts. Understand maintenance and safety for professional use.">
+      <div class="icon">✂️</div>
+      <h3>Clipper Mastery</h3>
+      <p>Blades, guards, and flawless cutting techniques.</p>
+      <span class="badge">Beginner</span>
+    </div>
+
+    <div class="card" data-title="Fades & Tapers" data-info="Master low, mid, and high fades plus tapers. Learn blending, gradients, and how to keep lines sharp from start to finish.">
+      <div class="icon">💈</div>
+      <h3>Fades & Tapers</h3>
+      <p>Blend like a pro with smooth gradients.</p>
+      <span class="badge">Intermediate</span>
+    </div>
+
+    <div class="card" data-title="Beard Grooming" data-info="Shape, trim, and line up beards of all styles. Learn razor work, hot towel prep, and aftercare for client satisfaction.">
+      <div class="icon">🧔</div>
+      <h3>Beard Grooming</h3>
+      <p>Shaping, lining, and razor detailing.</p>
+      <span class="badge">All Levels</span>
+    </div>
+
+    <div class="card" data-title="Hair Designs" data-info="Create patterns, parts, and artistic designs using clippers and razors. Turn simple cuts into signature styles that wow clients.">
+      <div class="icon">🎨</div>
+      <h3>Hair Designs</h3>
+      <p>Creative patterns and signature styles.</p>
+      <span class="badge">Advanced</span>
+    </div>
+
+    <div class="card" data-title="Hygiene & Safety" data-info="Learn proper sanitization, tool care, and safety standards required in a professional barbershop environment.">
+      <div class="icon">🧼</div>
+      <h3>Hygiene & Safety</h3>
+      <p>Clean tools, clean cuts, safe shop.</p>
+      <span class="badge">Essential</span>
+    </div>
+
+    <div class="card" data-title="Business of Barbing" data-info="Pricing, customer service, marketing, and managing your own barbershop. Turn your skill into steady income.">
+      <div class="icon">💼</div>
+      <h3>Business Skills</h3>
+      <p>Turn your craft into a real business.</p>
+      <span class="badge">Pro</span>
+    </div>
+  </div>
+</section>
+
+<!-- ENROLL -->
+<section class="enroll" id="enroll">
+  <h2 class="section-title">Enroll Now</h2>
+  <p class="section-sub">Limited slots available</p>
+  <form id="enrollForm">
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="email" id="email" placeholder="Email Address" required>
+    <input type="tel" id="phone" placeholder="Phone Number" required>
+    <select id="level" required>
+      <option value="">Select Your Level</option>
+      <option>Beginner</option>
+      <option>Intermediate</option>
+      <option>Advanced</option>
+    </select>
+    <button type="submit">Submit Application</button>
+  </form>
+  <p class="form-msg" id="formMsg">✅ Application received! We'll contact you soon.</p>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h2 id="modalTitle">Title</h2>
+    <p id="modalInfo">Info</p>
+    <button class="close-btn" id="closeModal">Got it</button>
+  </div>
+</div>
+
+<!-- CYPHER X FLOATING BADGE -->
+<a href="#" class="cypher-badge" onclick="event.preventDefault(); alert('Made by CYPHER X 🔥');">Made by CYPHER X</a>
+
+<footer>
+  &copy; 2025 <strong>WAPA / UNDP Barbing Class</strong> — Skill. Style. Success.
+  <div class="credit">Made by CYPHER X</div>
+</footer>
+
+<script>
+  // MODAL FOR STYLE CARDS + COURSE CARDS
+  const overlay = document.getElementById('modalOverlay');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalInfo = document.getElementById('modalInfo');
+  const closeModal = document.getElementById('closeModal');
+
+  document.querySelectorAll('.card, .style-card').forEach(el => {
+    el.addEventListener('click', () => {
+      modalTitle.textContent = el.dataset.title;
+      modalInfo.textContent = el.dataset.info;
+      overlay.classList.add('active');
+    });
+  });
+
+  closeModal.addEventListener('click', () => overlay.classList.remove('active'));
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) overlay.classList.remove('active');
+  });
+
+  // FORM SUBMIT
+  const form = document.getElementById('enrollForm');
+  const formMsg = document.getElementById('formMsg');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    formMsg.style.display = 'block';
+    form.reset();
+    setTimeout(() => formMsg.style.display = 'none', 5000);
+  });
+
+  // SMOOTH SCROLL
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const href = link.getAttribute('href');
+      if (href === '#') return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>

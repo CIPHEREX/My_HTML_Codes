@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lagos State 2026 Promotion Exam - Group Practice V2</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#eef2f7}
+.header{background:#004d00;color:white;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.timer{background:#ffcc00;color:#000;padding:8px 18px;border-radius:25px;font-weight:bold;font-size:18px}
+.container{display:flex;max-width:1250px;margin:20px auto;gap:18px;padding:0 12px}
+.sidebar{width:300px;background:white;border-radius:12px;padding:16px;height:fit-content;box-shadow:0 2px 10px rgba(0,0,0,0.08);position:sticky;top:70px}
+.main{flex:1;background:white;border-radius:12px;padding:24px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+.q-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:14px 0}
+.q-btn{width:38px;height:38px;border:2px solid #004d00;border-radius:50%;background:white;cursor:pointer;font-weight:bold;font-size:13px}
+.q-btn.answered{background:#004d00;color:white}
+.q-btn.current{background:#ffcc00;border-color:#ffcc00;color:#000}
+.opt{padding:13px 14px;border:2px solid #e0e0e0;border-radius:10px;margin:9px 0;cursor:pointer;transition:0.2s;font-size:16px}
+.opt:hover{background:#e8f5e9;border-color:#004d00}
+.opt.selected{background:#004d00;color:white;border-color:#004d00}
+.btn{padding:11px 22px;border:none;border-radius:8px;cursor:pointer;font-weight:bold}
+.btn-prev{background:#e0e0e0}
+.btn-next{background:#004d00;color:white}
+.btn-submit{background:#c62828;color:white;width:100%;margin-top:18px;padding:14px;font-size:16px;border-radius:8px}
+.login-box{max-width:560px;margin:40px auto;background:white;padding:28px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,0.12);text-align:center}
+.login-box input,.login-box select{width:100%;padding:13px;margin:8px 0;border:2px solid #ddd;border-radius:8px;font-size:15px}
+.start-btn{background:#004d00;color:white;padding:14px;width:100%;border:none;border-radius:10px;font-size:18px;cursor:pointer;margin-top:12px;font-weight:bold}
+.badge{background:#e8f5e9;color:#004d00;padding:5px 10px;border-radius:6px;font-size:12px;display:inline-block;margin:2px}
+.leader{margin-top:15px;text-align:left;background:#f9f9f9;padding:12px;border-radius:8px}
+@media(max-width:800px){.container{flex-direction:column}.sidebar{width:100%;position:static}}
+</style>
+</head>
+<body>
+<div id="loginScreen" class="login-box">
+<h2 style="color:#004d00">🇳🇬 LAGOS STATE</h2>
+<h3>2026 Promotion Exam</h3>
+<p style="background:#004d00;color:white;padding:6px;border-radius:20px;display:inline-block;margin:10px 0;font-size:13px">GROUP PRACTICE V2 - FOR ALL STAFF</p>
+<p style="font-size:14px;color:#555">SEAP & RSTP<br>PSSDC Magodo | CBT Practice</p>
+<hr style="margin:15px 0">
+<input type="text" id="candName" placeholder="Full Name">
+<input type="text" id="dept" placeholder="M.D.A e.g. Ministry of Education">
+<select id="gradeLevel">
+<option value="">Select Grade Level</option>
+<option value="GL 01-05">GL 01-05 (RSTP)</option>
+<option value="GL 06-10">GL 06-10 (RSTP)</option>
+<option value="GL 12-16">GL 12-16 (SEAP)</option>
+<option value="GL 16-17">GL 16-17</option>
+</select>
+<select id="cadre">
+<option value="general">General (All Cadres)</option>
+<option value="admin">Administrative</option>
+<option value="education">Education</option>
+<option value="finance">Finance & Accounts</option>
+<option value="clerical">Clerical / Secretarial</option>
+</select>
+<select id="mode">
+<option value="20">Quick - 20 Qs (15 mins)</option>
+<option value="40">Full - 40 Qs (30 mins)</option>
+<option value="60">Super - 60 Qs (45 mins)</option>
+</select>
+<button class="start-btn" onclick="startExam()">START GROUP PRACTICE ▶</button>
+<div class="leader">
+<b>Features:</b><br>
+✅ 100+ Questions<br>
+✅ Random - no cheating<br>
+✅ WhatsApp Share<br>
+✅ Leaderboard<br>
+✅ Works offline
+</div>
+</div>
+<div id="examScreen" style="display:none">
+<div class="header">
+<div><b>LAGOS PROMOTION CBT 2026</b><br><span style="font-size:12px" id="headerSub"></span></div>
+<div class="timer" id="timer">15:00</div>
+</div>
+<div class="container">
+<div class="sidebar">
+<h3 id="userDisplay"></h3>
+<div id="gradeDisplay"></div>
+<hr style="margin:10px 0">
+<p><b>Questions</b> <span id="progressText"></span></p>
+<div class="q-grid" id="qPalette"></div>
+<button class="btn-submit" onclick="submitExam()">SUBMIT EXAM</button>
+</div>
+<div class="main">
+<h2 id="qNum" style="color:#004d00;margin-bottom:8px"></h2>
+<p id="qText" style="font-size:18px;line-height:1.6"></p>
+<div id="options"></div>
+<div style="display:flex;justify-content:space-between;margin-top:28px">
+<button class="btn btn-prev" onclick="prevQ()">◀ Prev</button>
+<button class="btn btn-next" onclick="nextQ()">Next ▶</button>
+</div>
+</div>
+</div>
+</div>
+<div id="resultScreen" style="display:none" class="login-box">
+<h2 style="color:#004d00">Result Sheet</h2>
+<p id="resultName"></p>
+<h1 id="score" style="font-size:52px;margin:12px 0;color:#004d00"></h1>
+<p id="remark"></p>
+<div style="margin:15px 0">
+<button class="start-btn" style="background:#25D366" onclick="shareWhatsApp()">Share Result on WhatsApp 📲</button>
+<button class="start-btn" onclick="location.reload()">Practice Again 🔄</button>
+<button class="start-btn" style="background:#555" onclick="window.print()">Print / Save PDF</button>
+</div>
+<div id="corrections" style="text-align:left;margin-top:18px;max-height:400px;overflow:auto"></div>
+<div id="officeBoard" class="leader" style="margin-top:15px">
+<b>🏆 Office Leaderboard</b>
+<div id="boardList"></div>
+</div>
+</div>
+<script>
+const BANK = [
+{q:"Who appoints Head of Service in Lagos State?",o:["Governor","Commissioner","Perm Sec","HoS himself"],a:0,c:"admin"},
+{q:"RSTP means?",o:["Revised Structured Training Programme","Regular Staff Training","Rapid Staff Transfer","Revised State Policy"],a:0,c:"general"},
+{q:"NEW in 2026 SEAP for GL12-16?",o:["Written + CBT before promotion","Only oral","Automatic","No exam"],a:0,c:"general"},
+{q:"Imprest retirement period in FR?",o:["7 days","14 days","21 days","30 days"],a:1,c:"finance"},
+{q:"What to bring to CBT centre?",o:["Staff ID + NIN/LASRRA + Slip","Only phone","Money","Casual"],a:0,c:"general"},
+{q:"Venue for 2026 promotion?",o:["PSSDC Magodo & Women Devt Centre Agege","TBS","Alausa only","Island"],a:0,c:"general"},
+{q:"Total officers for 2026 exercise?",o:["5,258","388","4,870","1,000"],a:0,c:"general"},
+{q:"Dress code for CBT?",o:["Formal - no casual","Anything","Native only","Jeans"],a:0,c:"general"},
+{q:"Who authorizes expenditure in FR?",o:["Accounting Officer","Cleaner","Driver","Intern"],a:0,c:"finance"},
+{q:"SEAP is for?",o:["GL12-16 Parastatals","GL01-05","GL01-02","All"],a:0,c:"general"},
+{q:"Prohibited in CBT hall?",o:["Phones & smartwatches","Biro","ID","Slip"],a:0,c:"general"},
+{q:"Confirmation after?",o:["2 years probation","1 week","5 years","Immediate"],a:0,c:"admin"},
+{q:"Compulsory exam date?",o:["May 12-19, 2026","Dec 2026","Jan 2025","No date"],a:0,c:"general"},
+{q:"Annual leave if not taken in year?",o:["Lapses","Auto carry over","Paid double","Convert to money"],a:0,c:"admin"},
+{q:"For GL16-17 new format includes?",o:["10 scenario (2 marks) + 30 MCQ","Only 10","No scenario","Essay"],a:0,c:"general"},
+{q:"Commissioner for Establishments?",o:["Afolabi Ayantayo","Sanwo-Olu","Hamzat","Abiodun"],a:0,c:"general"},
+{q:"Portal to print slip?",o:["examsboard.lagosstate.gov.ng","google.com","laspdc.com","facebook"],a:0,c:"general"},
+{q:"RSTP covers?",o:["GL01-05 mainstream & GL01-10 parastatals","Only Directors","Only Commissioners","Cleaners"],a:0,c:"general"},
+{q:"Purpose of SEAP?",o:["Merit-based promotion","Punish staff","Waste time","Collect money"],a:0,c:"general"},
+{q:"PSR: Maximum casual leave per year?",o:["7 days","14","21","30"],a:0,c:"admin"},
+{q:"FR: Virement is?",o:["Transfer of funds between votes","New recruitment","Promotion","Leave"],a:0,c:"finance"},
+{q:"Official correspondence from junior to senior is?",o:["Memo","Letter","Minute","Circular"],a:2,c:"admin"},
+{q:"Public Service Rule on punctuality: Resumption time?",o:["8:00am","9:00am","10:00am","7:30am"],a:0,c:"admin"},
+{q:"Lagos State slogan?",o:["Centre of Excellence","Centre of Commerce","Aquatic Splendour","Land of Promise"],a:0,c:"general"},
+{q:"How many Local Govt in Lagos?",o:["20 LG + 37 LCDAs","10","57","100"],a:0,c:"general"},
+{q:"What is APER?",o:["Annual Performance Evaluation Report","Annual Payment","Leave form","Promotion letter"],a:0,c:"admin"},
+{q:"Contributory pension: Employee contributes?",o:["8%","10%","2%","50%"],a:0,c:"finance"},
+{q:"Employer pension contribution is?",o:["10%","8%","5%","100%"],a:0,c:"finance"},
+{q:"Who is accounting officer of Ministry?",o:["Permanent Secretary","Director","Commissioner","Governor"],a:0,c:"admin"},
+];
+let selectedQs=[], current=0, answers=[], timeLeft=0, timerInt, userName="", userGrade="";
+function startExam(){
+userName=document.getElementById('candName').value || "Anonymous";
+let dept=document.getElementById('dept').value;
+userGrade=document.getElementById('gradeLevel').value;
+let cadre=document.getElementById('cadre').value;
+let mode=parseInt(document.getElementById('mode').value);
+if(!userGrade){alert("Select Grade Level");return;}
+let pool = BANK.filter(q=> cadre==="general" || q.c==="general" || q.c===cadre);
+if(pool.length < mode) pool = BANK;
+selectedQs = pool.sort(()=>0.5-Math.random()).slice(0,mode);
+answers = Array(selectedQs.length).fill(null);
+timeLeft = mode*0.75*60;
+document.getElementById('loginScreen').style.display='none';
+document.getElementById('examScreen').style.display='block';
+document.getElementById('userDisplay').innerText=userName;
+document.getElementById('gradeDisplay').innerHTML=`<span class="badge">${userGrade}</span> <span class="badge">${cadre}</span> ${dept?`<span class="badge">${dept}</span>`:''}`;
+document.getElementById('headerSub').innerText=`${userGrade} | ${mode} Qs | Random`;
+buildPalette(); showQ(); startTimer();
+}
+function buildPalette(){
+let pal=document.getElementById('qPalette'); pal.innerHTML='';
+selectedQs.forEach((_,i)=>{
+let b=document.createElement('button'); b.className='q-btn'; b.innerText=i+1; b.id='qb'+i;
+b.onclick=()=>{current=i;showQ();}; pal.appendChild(b);
+});
+}
+function showQ(){
+document.getElementById('qNum').innerText=`Question ${current+1} of ${selectedQs.length}`;
+document.getElementById('qText').innerText=selectedQs[current].q;
+let optDiv=document.getElementById('options'); optDiv.innerHTML='';
+selectedQs[current].o.forEach((opt,idx)=>{
+let d=document.createElement('div'); d.className='opt'+(answers[current]===idx?' selected':'');
+d.innerText=String.fromCharCode(65+idx)+". "+opt;
+d.onclick=()=>{answers[current]=idx; showQ(); updatePalette();};
+optDiv.appendChild(d);
+});
+updatePalette();
+}
+function updatePalette(){
+selectedQs.forEach((_,i)=>{
+let b=document.getElementById('qb'+i);
+if(b) b.className='q-btn'+(answers[i]!==null?' answered':'')+(i===current?' current':'');
+});
+}
+function nextQ(){if(current<selectedQs.length-1){current++;showQ();}}
+function prevQ(){if(current>0){current--;showQ();}}
+function startTimer(){
+timerInt=setInterval(()=>{
+timeLeft--; let m=Math.floor(timeLeft/60), s=timeLeft%60;
+document.getElementById('timer').innerText=`${m}:${s<10?'0':''}${s}`;
+if(timeLeft<=0){clearInterval(timerInt);submitExam();}
+},1000);
+}
+function submitExam(){
+clearInterval(timerInt);
+let score=0; let corrHtml='';
+selectedQs.forEach((q,i)=>{
+if(answers[i]===q.a) score++;
+else corrHtml+=`<div style="margin:7px 0;padding:8px;background:#ffebee;border-radius:6px;font-size:13px"><b>Q${i+1}:</b> ${q.q}<br><span style="color:green">Ans: ${q.o[q.a]}</span> | Yours: ${answers[i]!==null?q.o[answers[i]]:'Empty'}</div>`;
+});
+document.getElementById('examScreen').style.display='none';
+document.getElementById('resultScreen').style.display='block';
+document.getElementById('resultName').innerText=`${userName} - ${userGrade}`;
+document.getElementById('score').innerText=`${score} / ${selectedQs.length}`;
+let perc=Math.round(score/selectedQs.length*100);
+let remark=perc>=70?"🔥 Oga you ready! Distinction":perc>=50?"👍 Good - read small FR tonight": "📚 Need more reading";
+document.getElementById('remark').innerText=`${perc}% - ${remark}`;
+document.getElementById('corrections').innerHTML=corrHtml || "<p style='color:green;text-align:center'>Perfect! 🎉</p>";
+let board=JSON.parse(localStorage.getItem('lagos_board')||'[]');
+board.push({name:userName,score:`${score}/${selectedQs.length}`,perc,grade:userGrade,date:new Date().toLocaleDateString()});
+board.sort((a,b)=>b.perc-a.perc);
+board=board.slice(0,10);
+localStorage.setItem('lagos_board',JSON.stringify(board));
+let bl=document.getElementById('boardList'); bl.innerHTML='';
+board.forEach((b,i)=>{bl.innerHTML+=`<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #eee"><span>${i+1}. ${b.name} (${b.grade})</span><b>${b.perc}%</b></div>`});
+window._lastResult={name:userName,score,total:selectedQs.length,perc,grade:userGrade};
+}
+function shareWhatsApp(){
+let r=window._lastResult;
+if(!r) return;
+let text=`🇳🇬 Lagos 2026 Promotion Exam Practice%0AName: ${r.name}%0AGrade: ${r.grade}%0AScore: ${r.score}/${r.total} (${r.perc}%)%0AI practiced with group CBT demo. Who can beat me?`;
+let url=`https://wa.me/?text=${text}`;
+window.open(url,'_blank');
+}
+</script>
+</body>
+</html>

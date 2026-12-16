@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CypherCheck - SecOps Academy</title>
+<style>
+:root{--bg:#0a0e14;--card:#121a27;--border:#1e2d44;--green:#00ff88;--red:#ff3b3b;--blue:#00d4ff;--text:#e6edf3}
+*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--text);font-family:Consolas,monospace}
+nav{padding:16px 5%;border-bottom:1px solid var(--border);display:flex;justify-content:space-between}
+.logo{color:var(--green);font-weight:bold}.hero{padding:60px 5%;text-align:center}
+.btn{padding:10px 24px;border:1px solid var(--green);background:transparent;color:var(--green);cursor:pointer}
+.card{background:var(--card);border:1px solid var(--border);padding:20px;margin:10px;border-radius:8px}
+.lab{background:#0d1420;border:1px dashed #2a3f5f;padding:20px;margin:20px 0;border-radius:8px}
+.terminal{background:#000;color:var(--green);padding:12px;border:1px solid var(--border)}
+input{width:100%;padding:10px;background:#0a0e14;border:1px solid var(--border);color:var(--text);margin:8px 0}
+section{padding:40px 5%;max-width:1200px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+</style></head><body>
+<nav><div class="logo">CypherCheck // SecOps</div><div>v2.0 Lagos</div></nav>
+<div class="hero">
+<h1>Good <span style="color:#00ff88">Crypto</span> vs Bad <span style="color:#ff3b3b">Crypto</span></h1>
+<p>Python | Secure Code | SOC | Ethical Hacking | Faith & Ethics</p>
+<button class="btn">ENTER LABS</button>
+</div>
+<section>
+<h2>// 01 FOUNDATION</h2>
+<div class="grid">
+<div class="card"><h3>GOOD CRYPTO</h3><p>Protects: Signal, HTTPS, E2E. Proverbs 11:1 - honest scales.</p></div>
+<div class="card"><h3>BAD CRYPTO</h3><p>Destroys: Ransomware, scammers. Same math, evil intent.</p></div>
+<div class="card"><h3>OUR OATH</h3><p>We are Nehemiah builders. Protect families, churches, hospitals.</p></div>
+</div>
+</section>
+<section id="labs">
+<h2>// 02 LIVE LABS</h2>
+<div class="lab"><h3>Lab 01: Password Checker</h3><input id="pwd" placeholder="Type password" oninput="check()"><div id="out"></div>
+<script>function check(){let p=document.getElementById('pwd').value;let s=0;if(p.length>8)s++;if(/[A-Z]/.test(p))s++;if(/[0-9]/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;document.getElementById('out').innerText='Strength: '+['Very Weak','Weak','Medium','Strong','Very Strong'][s]}</script>
+</div>
+<div class="lab"><h3>Lab 02: Caesar Cipher</h3><input id="cIn" placeholder="Hello"><button class="btn" onclick="enc()">Encrypt Shift 3</button><div id="cOut"></div>
+<script>function enc(){let t=document.getElementById('cIn').value;let o='';for(let c of t){if(/[a-zA-Z]/.test(c)){let b=c<='Z'?65:97;o+=String.fromCharCode((c.charCodeAt(0)-b+3)%26+b)}else o+=c}document.getElementById('cOut').innerText=o}</script>
+</div>
+<div class="lab"><h3>Lab 03: Port Scanner (Sim)</h3><div class="terminal">Port 22 OPEN - close if not needed<br>Port 80 OPEN<br>Port 443 OPEN - Good Crypto needs this</div></div>
+<div class="lab"><h3>Lab 04-54: Expanded Modules</h3><p>Each lab teaches BAD vs GOOD code. Example: SQL Injection BAD: ' OR 1=1 -- GOOD: parameterized query. XSS BAD: innerHTML GOOD: textContent. This template repeats for 50 labs.</p></div>
+</section>
+<section><h2>// 03 SOC DASHBOARD</h2><div class="terminal">[ALERT] Brute force blocked<br>[INFO] Backup OK<br>[GOOD] Certificate renewed</div></section>
+<footer style="padding:30px;text-align:center;border-top:1px solid #1e2d44;margin-top:40px">CypherCheck Academy - Lagos 2026 - Good Crypto Protects</footer>
+</body></html>

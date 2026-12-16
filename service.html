@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lagos State 2026 Promotion Exam - CBT Demo</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f0f2f5}
+.header{background:#006400;color:white;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
+.header h1{font-size:18px}
+.header .logo{display:flex;align-items:center;gap:10px}
+.timer{background:#ffcc00;color:#000;padding:8px 15px;border-radius:20px;font-weight:bold;font-size:18px}
+.container{display:flex;max-width:1200px;margin:20px auto;gap:20px;padding:0 15px}
+.sidebar{width:280px;background:white;border-radius:10px;padding:15px;height:fit-content;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.main{flex:1;background:white;border-radius:10px;padding:25px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.q-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:15px 0}
+.q-btn{width:40px;height:40px;border:2px solid #006400;border-radius:50%;background:white;cursor:pointer;font-weight:bold}
+.q-btn.answered{background:#006400;color:white}
+.q-btn.current{background:#ffcc00;color:black;border-color:#ffcc00}
+.question h2{color:#006400;margin-bottom:10px;font-size:20px}
+.options{margin-top:20px}
+.opt{padding:12px 15px;border:2px solid #ddd;border-radius:8px;margin:8px 0;cursor:pointer;transition:0.2s}
+.opt:hover{background:#e8f5e9;border-color:#006400}
+.opt.selected{background:#006400;color:white;border-color:#006400}
+.btns{display:flex;justify-content:space-between;margin-top:30px}
+.btn{padding:10px 25px;border:none;border-radius:6px;cursor:pointer;font-weight:bold}
+.btn-prev{background:#ddd}
+.btn-next{background:#006400;color:white}
+.btn-submit{background:#d32f2f;color:white;width:100%;margin-top:20px;padding:15px;font-size:18px}
+.login-box{max-width:500px;margin:80px auto;background:white;padding:30px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.15);text-align:center}
+.login-box input, .login-box select{width:100%;padding:12px;margin:10px 0;border:2px solid #ddd;border-radius:6px}
+.start-btn{background:#006400;color:white;padding:14px;width:100%;border:none;border-radius:8px;font-size:18px;cursor:pointer;margin-top:10px}
+.badge{background:#e8f5e9;color:#006400;padding:4px 8px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<div id="loginScreen" class="login-box">
+<h2 style="color:#006400">🇳🇬 Lagos State Government</h2>
+<p><b>2026 Promotion Exercise CBT Demo</b></p>
+<p style="margin:10px 0;font-size:14px;color:#555">PSSDC Magodo & Women Development Centre, Agege<br>Practice for Thursday PSR & FR Exam</p>
+<hr style="margin:15px 0">
+<input type="text" id="candName" placeholder="Enter Your Name (e.g. Mr. Johnson)">
+<select id="gradeLevel">
+<option>Select Grade Level</option>
+<option>GL 01-05 (RSTP)</option>
+<option>GL 06-10 (RSTP)</option>
+<option>GL 12-16 (SEAP - Written + CBT)</option>
+<option>GL 16-17 (Senior)</option>
+</select>
+<select id="cadre">
+<option>Select Cadre</option>
+<option>Administrative</option>
+<option>Education Officer</option>
+<option>Clerical</option>
+<option>Accounting / Finance</option>
+<option>Secretarial</option>
+</select>
+<button class="start-btn" onclick="startExam()">Start Practice Exam ▶</button>
+<p style="margin-top:15px;font-size:12px;color:#777">This is a demo to practice for Thursday. No internet needed. Works offline on PC.</p>
+</div>
+
+<div id="examScreen" style="display:none">
+<div class="header">
+<div class="logo"><span>🇳🇬</span><h1>Lagos State Promotion CBT 2026 - Thursday: PSR & FR</h1></div>
+<div class="timer" id="timer">15:00</div>
+</div>
+<div class="container">
+<div class="sidebar">
+<h3 id="userDisplay">Candidate</h3>
+<p class="badge" id="gradeDisplay">GL</p>
+<hr style="margin:12px 0">
+<p><b>Question Palette</b></p>
+<div class="q-grid" id="qPalette"></div>
+<p style="font-size:12px;margin-top:10px"><span style="color:#006400">●</span> Answered &nbsp; <span style="color:#ccc">○</span> Not Answered</p>
+<hr style="margin:12px 0">
+<p style="font-size:13px"><b>Instructions:</b><br>• CBT - Click option<br>• No phone/watch<br>• Dress formal<br>• 20 Questions<br>• PSR & Financial Regs</p>
+<button class="btn-submit" onclick="submitExam()">SUBMIT EXAM</button>
+</div>
+<div class="main">
+<div class="question">
+<h2 id="qNum">Question 1 of 20</h2>
+<p id="qText" style="font-size:18px;line-height:1.5"></p>
+<div class="options" id="options"></div>
+<div class="btns">
+<button class="btn btn-prev" onclick="prevQ()">◀ Previous</button>
+<button class="btn btn-next" onclick="nextQ()">Next ▶</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="resultScreen" style="display:none" class="login-box">
+<h2 style="color:#006400">Result</h2>
+<h1 id="score" style="font-size:48px;margin:15px 0"></h1>
+<p id="remark"></p>
+<div id="corrections" style="text-align:left;margin-top:20px"></div>
+<button class="start-btn" onclick="location.reload()">Practice Again</button>
+<button class="start-btn" style="background:#555" onclick="window.print()">Print Result</button>
+</div>
+
+<script>
+const questions = [
+{q:"According to Public Service Rules, who appoints the Head of Service in Lagos State?",o:["Governor","Commissioner","Permanent Secretary","HoS Himself"],a:0},
+{q:"What does 'RSTP' stand for in this year's promotion exercise?",o:["Revised Structured Training Programme","Regular Staff Training Programme","Rapid Staff Transfer Process","Revised State Transfer Policy"],a:0},
+{q:"What is NEW in 2026 SEAP for GL 12-16 officers?",o:["Written Exam + CBT before promotion","Only oral interview","Automatic promotion","No exam"],a:0},
+{q:"Financial Regulation requires retirement of imprest within how many days?",o:["7 days","14 days","21 days","30 days"],a:1},
+{q:"What must you bring to CBT centre on Thursday?",o:["Staff ID + NIN/LASRRA + Exam slip","Only phone","Only money","Casual wear"],a:0},
+{q:"Where is venue for 2026 promotion exercise?",o:["PSSDC Magodo & Women Development Centre Agege","Tafawa Balewa Square","Alausa Only","Lagos Island"],a:0},
+{q:"How many officers are involved in 2026 exercise?",o:["5,258","388","4,870","10,000"],a:0},
+{q:"What is the dress code for CBT?",o:["Formal wear - no casual","Anything","Native only","Jeans allowed"],a:0},
+{q:"In official memo, what does 'XXX' signify?",o:["Urgent action needed","No action","File","Cancel"],a:0},
+{q:"Financial Regulation: Who authorizes expenditure?",o:["Accounting Officer","Cleaner","Driver","Intern"],a:0},
+{q:"SEAP is for which Grade Levels?",o:["GL 12-16 Parastatals","GL 01-05","GL 01-02","All"],a:0},
+{q:"What is prohibited in CBT hall?",o:["Phones & smartwatches","Biro","ID card","Exam slip"],a:0},
+{q:"PSR says confirmation of appointment is after?",o:["2 years probation","1 week","5 years","Immediate"],a:0},
+{q:"Compulsory exam date for Lagos State Board?",o:["May 12-19, 2026","December 2026","January 2025","No date"],a:0},
+{q:"PSR: Annual leave must be taken within calendar year or it?",o:["Lapses","Carries over automatically","Paid double","Converted to money"],a:0},
+{q:"For GL 16-17, 2026 CBT now includes?",o:["10 scenario questions (2 marks each) + 30 MCQ","Only 10 questions","No scenario","Essay only"],a:0},
+{q:"Who is Lagos Commissioner for Establishments?",o:["Afolabi Ayantayo","Sanwo-Olu","Hamzat","Abiodun"],a:0},
+{q:"What portal to print exam slip?",o:["examsboard.lagosstate.gov.ng","google.com","laspdc.com","facebook.com"],a:0},
+{q:"RSTP is for which officers?",o:["GL 01-05 Mainstream & GL 01-10 Parastatals","Only Directors","Only Commissioners","Only cleaners"],a:0},
+{q:"Purpose of SEAP new exam?",o:["Move from seniority to merit-based promotion","Punish staff","Waste time","Collect money"],a:0},
+];
+
+let current=0, answers=Array(questions.length).fill(null), time=15*60, timerInt;
+
+function startExam(){
+let name=document.getElementById('candName').value || "Candidate";
+let gl=document.getElementById('gradeLevel').value;
+let cadre=document.getElementById('cadre').value;
+if(name.length<2){alert("Enter name");return;}
+document.getElementById('userDisplay').innerText=name;
+document.getElementById('gradeDisplay').innerText=gl+" | "+cadre;
+document.getElementById('loginScreen').style.display='none';
+document.getElementById('examScreen').style.display='block';
+buildPalette();
+showQ();
+startTimer();
+}
+function buildPalette(){
+let pal=document.getElementById('qPalette'); pal.innerHTML='';
+for(let i=0;i<questions.length;i++){
+let b=document.createElement('button'); b.className='q-btn'; b.innerText=i+1; b.id='qb'+i;
+b.onclick=()=>{current=i;showQ();}; pal.appendChild(b);
+}
+}
+function showQ(){
+document.getElementById('qNum').innerText=`Question ${current+1} of ${questions.length}`;
+document.getElementById('qText').innerText=questions[current].q;
+let optDiv=document.getElementById('options'); optDiv.innerHTML='';
+questions[current].o.forEach((opt, idx)=>{
+let d=document.createElement('div'); d.className='opt'+(answers[current]===idx?' selected':'');
+d.innerText=String.fromCharCode(65+idx)+". "+opt;
+d.onclick=()=>{answers[current]=idx; showQ(); updatePalette();};
+optDiv.appendChild(d);
+});
+updatePalette();
+}
+function updatePalette(){
+for(let i=0;i<questions.length;i++){
+let b=document.getElementById('qb'+i);
+b.className='q-btn'+(answers[i]!==null?' answered':'')+(i===current?' current':'');
+}
+}
+function nextQ(){if(current<questions.length-1){current++;showQ();}}
+function prevQ(){if(current>0){current--;showQ();}}
+function startTimer(){
+timerInt=setInterval(()=>{
+time--; let m=Math.floor(time/60), s=time%60;
+document.getElementById('timer').innerText=`${m}:${s<10?'0':''}${s}`;
+if(time<=0){clearInterval(timerInt);submitExam();}
+},1000);
+}
+function submitExam(){
+clearInterval(timerInt);
+let score=0; let corrHtml='';
+questions.forEach((q,i)=>{
+if(answers[i]===q.a) score++;
+else{
+corrHtml+=`<div style="margin:8px 0;padding:8px;background:#ffebee;border-radius:6px"><b>Q${i+1}:</b> ${q.q}<br><span style="color:green">Correct: ${q.o[q.a]}</span> | Your: ${answers[i]!==null?q.o[answers[i]]:'No answer'}</div>`;
+}
+});
+document.getElementById('examScreen').style.display='none';
+document.getElementById('resultScreen').style.display='block';
+document.getElementById('score').innerText=`${score} / ${questions.length}`;
+let perc=score/questions.length*100;
+let remark=perc>=70?"Excellent! You are ready for Thursday 🔥":perc>=50?"Good, but read more PSR & FR tonight":"You need to study PSR & Financial Regulations tonight!";
+document.getElementById('remark').innerText=remark;
+document.getElementById('corrections').innerHTML=corrHtml || "<p style='color:green;text-align:center'>Perfect! All correct 🎉</p>";
+}
+</script>
+</body>
+</html>

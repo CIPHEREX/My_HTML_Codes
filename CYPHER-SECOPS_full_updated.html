@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYPHER-SECOPS</title>
+
+<style>
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:
+      linear-gradient(rgba(0,191,255,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,191,255,.05) 1px,transparent 1px),
+      #050505;
+    background-size:40px 40px;
+    color:white;
+    text-align:center;
+}
+header{padding:30px;border-bottom:1px solid #00bfff}
+header h1{
+    color:#00bfff;font-size:45px;margin:0;letter-spacing:5px;
+    text-shadow:0 0 10px #00bfff,0 0 20px #00bfff
+}
+header p{color:#aaa;letter-spacing:3px}
+nav{
+    margin-top:25px;position:sticky;top:0;z-index:1000;padding:15px;
+    background:rgba(5,5,5,.95);border-top:1px solid #00bfff;
+    border-bottom:1px solid #00bfff;backdrop-filter:blur(8px)
+}
+nav a{
+    color:#aaa;text-decoration:none;margin:0 10px;font-weight:bold;
+    transition:.3s
+}
+nav a:hover{color:#00bfff;text-shadow:0 0 10px #00bfff}
+main{padding:100px 20px}
+main h2{font-size:45px}
+main p{color:#aaa;font-size:18px}
+button,.btn{
+    margin:10px 5px;padding:14px 25px;background:#00bfff;color:#000;
+    border:0;border-radius:6px;font-weight:bold;cursor:pointer
+}
+button:hover,.btn:hover{background:white;box-shadow:0 0 20px #00bfff}
+.cards,.feature-container,.mission-container,.services-container,
+.dashboard-grid,.achievement-grid{
+    display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:40px
+}
+.card,.feature,.mission-card,.service-card,.dashboard-card,.achievement,
+.lesson,.box,.profile-box{
+    background:#0d0d0d;border:1px solid #00bfff;border-radius:12px
+}
+.card{
+    width:220px;padding:25px;transition:.3s;cursor:pointer
+}
+.card:hover,.feature:hover,.mission-card:hover,.service-card:hover,
+.dashboard-card:hover{transform:translateY(-7px);box-shadow:0 0 20px #00bfff}
+.card h3,.feature h3,.mission-card h3,.service-card h3,
+.dashboard-card h3{color:#00bfff}
+.card p,.feature p,.mission-card p,.service-card p,
+.box p,.lesson p,.about p{color:#aaa;line-height:1.7}
+.lesson{
+    margin:80px auto 40px;padding:40px;max-width:850px;text-align:center
+}
+.lesson h2,.section-title{color:#00bfff;font-size:32px}
+.lesson pre{
+    text-align:left;background:#000;padding:20px;border-radius:8px;
+    overflow-x:auto;color:#00bfff
+}
+section{scroll-margin-top:90px}
+.features,.mission,.services,.cyber-lab,.cyber-quiz,.contact,
+.about,.search-section,.dashboard,.playground,.glossary,.challenges{
+    padding:80px 20px
+}
+.feature,.mission-card,.service-card{width:230px;padding:30px;transition:.3s}
+.box,.profile-box{max-width:750px;margin:30px auto;padding:35px}
+input,textarea,select{
+    width:80%;max-width:500px;padding:14px;margin:10px 0;
+    background:#050505;color:white;border:1px solid #00bfff;
+    border-radius:6px;outline:none
+}
+.search-results{max-width:700px;margin:25px auto;text-align:left}
+.search-result{
+    padding:16px;margin:10px 0;background:#0d0d0d;
+    border-left:3px solid #00bfff;cursor:pointer
+}
+.dashboard-card{width:220px;padding:25px;transition:.3s}
+.dashboard-number{font-size:38px;font-weight:bold;color:white;text-shadow:0 0 10px #00bfff}
+.progress-container{
+    max-width:700px;height:25px;margin:25px auto;background:#111;
+    border:1px solid #00bfff;border-radius:10px;overflow:hidden
+}
+.progress-bar{width:0;height:100%;background:#00bfff;transition:.5s}
+.achievement{width:270px;padding:18px;opacity:.35}
+.achievement.unlocked{opacity:1;box-shadow:0 0 15px #00bfff}
+.playground textarea{
+    width:95%;max-width:850px;height:230px;text-align:left;
+    font-family:monospace;font-size:15px
+}
+#preview{
+    width:95%;max-width:850px;height:280px;background:white;
+    border:2px solid #00bfff;border-radius:8px;margin:20px auto
+}
+.challenge{
+    max-width:800px;margin:25px auto;padding:25px;text-align:left;
+    background:#0d0d0d;border:1px solid #00bfff;border-radius:12px
+}
+.challenge h3{color:#00bfff}
+.quiz-option{display:block;width:90%;max-width:600px;margin:12px auto}
+#passwordResult,#quizResult,#finalScore{color:#00bfff;font-weight:bold}
+#finalScore{font-size:28px;text-shadow:0 0 10px #00bfff}
+.email-button{
+    display:inline-block;margin-top:20px;padding:15px 30px;
+    background:#00bfff;color:#000;text-decoration:none;border-radius:6px;font-weight:bold
+}
+.motto{color:#00bfff!important;font-weight:bold;letter-spacing:3px}
+footer{padding:30px;color:#666;border-top:1px solid #222}
+.hidden{display:none!important}
+.danger{border-color:#ff5555!important}
+.small{font-size:14px;color:#777}
+@media(max-width:600px){
+    header h1{font-size:32px}
+    nav a{display:inline-block;margin:6px;font-size:12px}
+    main{padding:70px 15px}
+    main h2{font-size:32px}
+    .lesson,.about{margin:50px 10px;padding:25px 18px}
+    .feature,.mission-card,.service-card,.dashboard-card{width:85%}
+    input,textarea{width:95%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>CYPHER-SECOPS</h1>
+    <p>CODE • CRYPTO • CHRIST</p>
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#html-lesson">HTML</a>
+        <a href="#python-lesson">PYTHON</a>
+        <a href="#cyber-lesson">CYBER</a>
+        <a href="#crypto-lesson">CRYPTO</a>
+        <a href="#playground">PLAYGROUND</a>
+        <a href="#quiz">QUIZ</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+</header>
+
+<main id="home">
+    <h2>Welcome to CYPHER-SECOPS</h2>
+    <p>Learn coding, cybersecurity and technology one step at a time.</p>
+    <button onclick="startLearning()">START LEARNING</button>
+
+    <div class="cards">
+        <div class="card" onclick="openLesson('html-lesson')">
+            <h3>🌐 HTML</h3><p>Build the structure of websites.</p>
+        </div>
+        <div class="card" onclick="openLesson('python-lesson')">
+            <h3>🐍 Python</h3><p>Learn beginner programming.</p>
+        </div>
+        <div class="card" onclick="openLesson('cyber-lesson')">
+            <h3>🔐 Cybersecurity</h3><p>Learn safe and responsible security.</p>
+        </div>
+        <div class="card" onclick="openLesson('crypto-lesson')">
+            <h3>₿ Crypto</h3><p>Explore blockchain and Web3 basics.</p>
+        </div>
+    </div>
+
+    <section id="html-lesson" class="lesson">
+        <h2>🌐 Introduction to HTML</h2>
+        <p>HTML stands for HyperText Markup Language. It provides the structure of web pages.</p>
+        <h3>Basic HTML</h3>
+        <pre>&lt;h1&gt;Hello World&lt;/h1&gt;
+&lt;p&gt;Welcome to my website!&lt;/p&gt;</pre>
+        <h3>HTML Elements</h3>
+        <p>Common elements include headings, paragraphs, links, images, lists, tables and forms.</p>
+        <h3>Headings</h3>
+        <pre>&lt;h1&gt;Main Heading&lt;/h1&gt;
+&lt;h2&gt;Section Heading&lt;/h2&gt;
+&lt;h3&gt;Smaller Heading&lt;/h3&gt;</pre>
+        <h3>Links</h3>
+        <pre>&lt;a href="https://example.com"&gt;Visit Site&lt;/a&gt;</pre>
+        <h3>Images</h3>
+        <pre>&lt;img src="photo.jpg" alt="My photo"&gt;</pre>
+        <button onclick="completeLesson('html')">✅ COMPLETE HTML LESSON</button>
+    </section>
+
+    <section id="python-lesson" class="lesson">
+        <h2>🐍 Introduction to Python</h2>
+        <p>Python is a beginner-friendly programming language used in many areas of technology.</p>
+        <h3>Your First Python Code</h3>
+        <pre>print("Hello, CYPHER-SECOPS!")</pre>
+        <h3>Variables</h3>
+        <pre>name = "Cypher"
+age = 15
+print(name)
+print(age)</pre>
+        <h3>Input</h3>
+        <pre>name = input("What is your name? ")
+print("Hello", name)</pre>
+        <h3>Conditions</h3>
+        <pre>age = 18
+
+if age >= 18:
+    print("Adult")
+else:
+    print("Under 18")</pre>
+        <h3>Loops</h3>
+        <pre>for number in range(5):
+    print(number)</pre>
+        <button onclick="completeLesson('python')">✅ COMPLETE PYTHON LESSON</button>
+    </section>
+
+    <section id="cyber-lesson" class="lesson">
+        <h2>🔐 Introduction to Cybersecurity</h2>
+        <p>Cybersecurity protects computers, networks, applications and information from digital threats.</p>
+        <h3>Beginner Topics</h3>
+        <p>🔹 Strong passwords<br>🔹 Online privacy<br>🔹 Phishing awareness<br>🔹 Network security<br>🔹 Safe browsing</p>
+        <h3>Security Mindset</h3>
+        <p>Think before clicking links, verify unexpected messages, keep software updated and protect account credentials.</p>
+        <button onclick="completeLesson('cyber')">✅ COMPLETE CYBERSECURITY LESSON</button>
+    </section>
+
+    <section id="crypto-lesson" class="lesson">
+        <h2>₿ Introduction to Crypto</h2>
+        <p>Cryptocurrency is a digital asset that uses cryptography and blockchain technology.</p>
+        <h3>Blockchain</h3>
+        <p>A blockchain is a distributed digital record system used to record transactions.</p>
+        <h3>Beginner Topics</h3>
+        <p>🔹 Bitcoin<br>🔹 Blockchain<br>🔹 Digital wallets<br>🔹 Tokens<br>🔹 Web3</p>
+        <p class="small">Always research carefully before using real money or a real wallet.</p>
+        <button onclick="completeLesson('crypto')">✅ COMPLETE CRYPTO LESSON</button>
+    </section>
+</main>
+
+<section class="search-section">
+    <h2 class="section-title">🔎 CYPHER-SECOPS SEARCH</h2>
+    <p>Search lessons, tools and topics.</p>
+    <input id="searchInput" type="text" placeholder="Search HTML, Python, Cybersecurity..." oninput="searchSite()">
+    <div id="searchResults" class="search-results"></div>
+</section>
+
+<section class="dashboard">
+    <h2 class="section-title">📊 STUDENT DASHBOARD</h2>
+    <div class="profile-box">
+        <h3>👤 Your Profile</h3>
+        <input id="usernameInput" type="text" placeholder="Enter your username">
+        <br>
+        <button onclick="saveUsername()">SAVE PROFILE</button>
+        <p id="welcomeUser">Welcome, learner!</p>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="dashboard-card"><h3>⭐ XP</h3><div class="dashboard-number" id="xpDisplay">0</div></div>
+        <div class="dashboard-card"><h3>📚 LESSONS</h3><div class="dashboard-number" id="lessonDisplay">0</div></div>
+        <div class="dashboard-card"><h3>🏆 BADGES</h3><div class="dashboard-number" id="achievementDisplay">0</div></div>
+        <div class="dashboard-card"><h3>🎯 LEVEL</h3><div class="dashboard-number" id="levelDisplay">1</div></div>
+    </div>
+
+    <h3>📈 LEARNING PROGRESS</h3>
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+    <p id="progressText">0% Complete</p>
+
+    <div class="achievement-grid">
+        <div class="achievement" id="achievement1">🔰 First Step — Complete your first lesson</div>
+        <div class="achievement" id="achievement2">💻 Code Explorer — Complete 3 lessons</div>
+        <div class="achievement" id="achievement3">🛡️ Cyber Guardian — Complete Cybersecurity</div>
+        <div class="achievement" id="achievement4">🏆 Quiz Master — Score 5/5</div>
+        <div class="achievement" id="achievement5">⚡ CYPHER — Reach 500 XP</div>
+    </div>
+</section>
+
+<section class="playground" id="playground">
+    <h2 class="section-title">🧑‍💻 CYPHER HTML PLAYGROUND</h2>
+    <p>Write HTML below and preview it safely in the box.</p>
+    <textarea id="codeEditor"><h1>Hello CYPHER-X</h1>
+<p>I am learning HTML!</p>
+<button>My First Button</button></textarea>
+    <br>
+    <button onclick="runCode()">▶ RUN CODE</button>
+    <button onclick="clearCode()">🗑️ CLEAR</button>
+    <iframe id="preview" title="HTML preview"></iframe>
+</section>
+
+<section class="challenges">
+    <h2 class="section-title">🎯 HTML CHALLENGES</h2>
+
+    <div class="challenge">
+        <h3>Challenge 1 — Heading</h3>
+        <p>Create an H1 that says <strong>CYPHER-X</strong>.</p>
+        <button onclick="challengeComplete(1)">COMPLETE CHALLENGE</button>
+    </div>
+
+    <div class="challenge">
+        <h3>Challenge 2 — Paragraph</h3>
+        <p>Create a paragraph explaining why you like coding.</p>
+        <button onclick="challengeComplete(2)">COMPLETE CHALLENGE</button>
+    </div>
+
+    <div class="challenge">
+        <h3>Challenge 3 — Link</h3>
+        <p>Create a clickable link using the HTML anchor element.</p>
+        <button onclick="challengeComplete(3)">COMPLETE CHALLENGE</button>
+    </div>
+
+    <div class="challenge">
+        <h3>Challenge 4 — Image</h3>
+        <p>Create an image element with useful alt text.</p>
+        <button onclick="challengeComplete(4)">COMPLETE CHALLENGE</button>
+    </div>
+
+    <div class="challenge">
+        <h3>Challenge 5 — List</h3>
+        <p>Create an unordered list containing three coding topics.</p>
+        <button onclick="challengeComplete(5)">COMPLETE CHALLENGE</button>
+    </div>
+</section>
+
+<section class="features">
+    <h2 class="section-title">🛡️ WHY CYPHER-SECOPS?</h2>
+    <div class="feature-container">
+        <div class="feature"><h3>📚 LEARN</h3><p>Build technology knowledge from the ground up.</p></div>
+        <div class="feature"><h3>💻 BUILD</h3><p>Turn what you learn into practical projects.</p></div>
+        <div class="feature"><h3>🛡️ PROTECT</h3><p>Understand responsible digital safety.</p></div>
+    </div>
+</section>
+
+<section class="cyber-lab">
+    <h2 class="section-title">🧪 CYPHER-SECOPS CYBER LAB</h2>
+    <p>Practice basic cybersecurity concepts safely.</p>
+    <div class="box">
+        <h3>🔐 Password Length Checker</h3>
+        <p>Use a sample password. Never enter a real password here.</p>
+        <input type="password" id="passwordInput" placeholder="Enter a sample password">
+        <br>
+        <button onclick="checkPassword()">CHECK PASSWORD</button>
+        <p id="passwordResult"></p>
+    </div>
+</section>
+
+<section class="cyber-quiz" id="quiz">
+    <h2 class="section-title">🧠 CYPHER-SECOPS CYBER QUIZ</h2>
+    <p>Test your cybersecurity knowledge.</p>
+    <div class="box">
+        <h3 id="questionNumber">Question 1 of 5</h3>
+        <p id="questionText"></p>
+        <div id="answers"></div>
+        <p id="quizResult"></p>
+        <button id="nextButton" onclick="nextQuestion()" style="display:none">NEXT QUESTION</button>
+        <h3 id="finalScore"></h3>
+        <button onclick="startQuiz()">START / RESTART QUIZ</button>
+    </div>
+</section>
+
+<section class="glossary">
+    <h2 class="section-title">📖 TECH GLOSSARY</h2>
+    <div class="cards">
+        <div class="card"><h3>HTML</h3><p>Markup language used to structure web pages.</p></div>
+        <div class="card"><h3>CSS</h3><p>Styles web pages and controls their appearance.</p></div>
+        <div class="card"><h3>JavaScript</h3><p>Adds behavior and interactivity to web pages.</p></div>
+        <div class="card"><h3>Python</h3><p>A general-purpose programming language.</p></div>
+        <div class="card"><h3>IP Address</h3><p>An address used to identify a device or interface on a network.</p></div>
+        <div class="card"><h3>Phishing</h3><p>A deceptive attempt to obtain information.</p></div>
+        <div class="card"><h3>Firewall</h3><p>A security control that filters network traffic.</p></div>
+        <div class="card"><h3>Blockchain</h3><p>A distributed record system used by many digital assets.</p></div>
+    </div>
+</section>
+
+<section class="mission">
+    <h2 class="section-title">🎯 OUR MISSION</h2>
+    <p>Help beginners understand coding, cybersecurity and modern technology.</p>
+    <div class="mission-container">
+        <div class="mission-card"><h3>🧑‍💻 BEGINNERS</h3><p>Simple lessons for starting your technology journey.</p></div>
+        <div class="mission-card"><h3>🛡️ CYBERSECURITY</h3><p>Learn digital safety and responsible security concepts.</p></div>
+        <div class="mission-card"><h3>🚀 PRACTICAL SKILLS</h3><p>Learn by building projects and practicing.</p></div>
+    </div>
+</section>
+
+<section class="services">
+    <h2 class="section-title">💼 WHAT WE OFFER</h2>
+    <p>Practical technology and cybersecurity learning for the digital world.</p>
+    <div class="services-container">
+        <div class="service-card"><h3>🛡️ Cybersecurity Education</h3><p>Learn security concepts and safe digital habits.</p></div>
+        <div class="service-card"><h3>💻 Coding Education</h3><p>Learn HTML, Python and other beginner skills.</p></div>
+        <div class="service-card"><h3>🌐 Web Technology</h3><p>Understand websites and modern web technologies.</p></div>
+        <div class="service-card"><h3>🚀 Digital Skills</h3><p>Develop useful skills for the technology-driven world.</p></div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="section-title">📩 GET STARTED</h2>
+    <p>Ready to start learning and building your digital skills?</p>
+    <div class="box">
+        <h3>Join the CYPHER-SECOPS journey.</h3>
+        <p>Learn. Build. Protect. Grow.</p>
+        <a class="email-button" href="mailto:xcypxherx@gmail.com">CONTACT CYPHER-SECOPS</a>
+        <p>Email: xcypxherx@gmail.com</p>
+    </div>
+</section>
+
+<section class="about">
+    <h2 class="section-title">⚡ ABOUT CYPHER-SECOPS</h2>
+    <p>CYPHER-SECOPS is a learning platform focused on technology, coding, cybersecurity and the digital world.</p>
+    <p>Our goal is simple: <strong>learn, build, protect and grow.</strong></p>
+    <p class="motto">CODE • CRYPTO • CHRIST</p>
+    <p>Powered by CYPHER-X</p>
+</section>
+
+<footer>
+    <p>© 2026 CYPHER-SECOPS | Powered by CYPHER-X</p>
+</footer>
+
+<script>
+let xp = Number(localStorage.getItem("cypherXP")) || 0;
+let completedLessons = JSON.parse(localStorage.getItem("cypherLessons") || "[]");
+let completedChallenges = JSON.parse(localStorage.getItem("cypherChallenges") || "[]");
+let username = localStorage.getItem("cypherUsername") || "";
+let quizScore = 0;
+let currentQuestion = 0;
+
+function startLearning(){
+    document.querySelector(".cards").scrollIntoView({behavior:"smooth"});
+}
+
+function openLesson(id){
+    document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function saveUsername(){
+    const value=document.getElementById("usernameInput").value.trim();
+    if(!value){alert("Please enter a username.");return;}
+    username=value;
+    localStorage.setItem("cypherUsername",username);
+    updateDashboard();
+}
+
+function addXP(amount){
+    xp += amount;
+    localStorage.setItem("cypherXP",xp);
+    updateDashboard();
+}
+
+function completeLesson(lesson){
+    if(completedLessons.includes(lesson)){
+        alert("You already completed this lesson.");
+        return;
+    }
+    completedLessons.push(lesson);
+    localStorage.setItem("cypherLessons",JSON.stringify(completedLessons));
+    addXP(100);
+    alert("🔥 Lesson complete! +100 XP");
+}
+
+function challengeComplete(number){
+    if(completedChallenges.includes(number)){
+        alert("Challenge already completed.");
+        return;
+    }
+    completedChallenges.push(number);
+    localStorage.setItem("cypherChallenges",JSON.stringify(completedChallenges));
+    addXP(50);
+    alert("🎯 Challenge complete! +50 XP");
+}
+
+function getLevel(){
+    return Math.floor(xp/250)+1;
+}
+
+function updateDashboard(){
+    document.getElementById("xpDisplay").textContent=xp;
+    document.getElementById("lessonDisplay").textContent=completedLessons.length;
+    document.getElementById("levelDisplay").textContent=getLevel();
+
+    if(username){
+        document.getElementById("welcomeUser").textContent="Welcome back, "+username+"! 👋";
+    }
+
+    const total=4;
+    const progress=Math.min(100,Math.round(completedLessons.length/total*100));
+    document.getElementById("progressBar").style.width=progress+"%";
+    document.getElementById("progressText").textContent=progress+"% Complete";
+
+    updateAchievements();
+}
+
+function updateAchievements(){
+    let count=0;
+
+    const checks=[
+        [completedLessons.length>=1,"achievement1"],
+        [completedLessons.length>=3,"achievement2"],
+        [completedLessons.includes("cyber"),"achievement3"],
+        [quizScore===5,"achievement4"],
+        [xp>=500,"achievement5"]
+    ];
+
+    checks.forEach(([ok,id])=>{
+        const el=document.getElementById(id);
+        if(ok){el.classList.add("unlocked");count++;}
+    });
+
+    document.getElementById("achievementDisplay").textContent=count;
+}
+
+const searchItems=[
+    {name:"HTML",description:"Learn website structure and HTML elements.",target:"html-lesson"},
+    {name:"Python",description:"Learn beginner Python programming.",target:"python-lesson"},
+    {name:"Cybersecurity",description:"Learn digital safety and security.",target:"cyber-lesson"},
+    {name:"Crypto",description:"Learn blockchain and Web3 basics.",target:"crypto-lesson"},
+    {name:"Code Playground",description:"Write HTML and preview it.",target:"playground"},
+    {name:"Cyber Quiz",description:"Test cybersecurity knowledge.",target:"quiz"},
+    {name:"Glossary",description:"Explore technology definitions.",target:"glossary"}
+];
+
+function searchSite(){
+    const query=document.getElementById("searchInput").value.toLowerCase().trim();
+    const results=document.getElementById("searchResults");
+    results.innerHTML="";
+    if(!query)return;
+
+    const matches=searchItems.filter(item =>
+        item.name.toLowerCase().includes(query) ||
+        item.description.toLowerCase().includes(query)
+    );
+
+    if(!matches.length){
+        results.innerHTML="<p>No results found.</p>";
+        return;
+    }
+
+    matches.forEach(item=>{
+        const result=document.createElement("div");
+        result.className="search-result";
+        result.innerHTML="<strong>"+item.name+"</strong><br>"+item.description;
+        result.onclick=()=>document.getElementById(item.target).scrollIntoView({behavior:"smooth"});
+        results.appendChild(result);
+    });
+}
+
+function runCode(){
+    const code=document.getElementById("codeEditor").value;
+    document.getElementById("preview").srcdoc=code;
+}
+
+function clearCode(){
+    document.getElementById("codeEditor").value="";
+    document.getElementById("preview").srcdoc="";
+}
+
+function checkPassword(){
+    const password=document.getElementById("passwordInput").value;
+    const result=document.getElementById("passwordResult");
+
+    if(!password){
+        result.textContent="Enter a sample password first.";
+        return;
+    }
+
+    if(password.length<8){
+        result.textContent="⚠️ Weak length — use at least 8 characters.";
+    }else if(password.length<12){
+        result.textContent="🟡 Moderate length — consider making it longer.";
+    }else{
+        result.textContent="🟢 Strong length — good job!";
+    }
+}
+
+const quizQuestions=[
+    {
+        question:"Which is the safest password practice?",
+        answers:["Use the same password everywhere","Use unique, strong passwords","Share your password with friends"],
+        correct:1
+    },
+    {
+        question:"What does HTTPS help provide?",
+        answers:["A secure connection to a website","Free internet","More computer storage"],
+        correct:0
+    },
+    {
+        question:"What is phishing?",
+        answers:["A type of computer game","A trick used to steal information","A programming language"],
+        correct:1
+    },
+    {
+        question:"Which is a good cybersecurity habit?",
+        answers:["Click every unknown link","Ignore software updates","Keep your software updated"],
+        correct:2
+    },
+    {
+        question:"What should you do with a suspicious email?",
+        answers:["Open every attachment","Verify it before taking action","Forward it to everyone"],
+        correct:1
+    }
+];
+
+function startQuiz(){
+    currentQuestion=0;
+    quizScore=0;
+    document.getElementById("finalScore").textContent="";
+    showQuestion();
+}
+
+function showQuestion(){
+    const q=quizQuestions[currentQuestion];
+    document.getElementById("questionNumber").textContent=
+        "Question "+(currentQuestion+1)+" of "+quizQuestions.length;
+    document.getElementById("questionText").textContent=q.question;
+    document.getElementById("quizResult").textContent="";
+    document.getElementById("nextButton").style.display="none";
+
+    const answers=document.getElementById("answers");
+    answers.innerHTML="";
+
+    q.answers.forEach((answer,index)=>{
+        const button=document.createElement("button");
+        button.className="quiz-option";
+        button.textContent=answer;
+        button.onclick=()=>selectAnswer(index);
+        answers.appendChild(button);
+    });
+}
+
+function selectAnswer(index){
+    const q=quizQuestions[currentQuestion];
+    const result=document.getElementById("quizResult");
+
+    if(index===q.correct){
+        quizScore++;
+        result.textContent="✅ Correct!";
+    }else{
+        result.textContent="❌ Incorrect. Correct answer: "+q.answers[q.correct];
+    }
+
+    document.getElementById("nextButton").style.display="inline-block";
+    document.querySelectorAll("#answers button").forEach(btn=>btn.disabled=true);
+}
+
+function nextQuestion(){
+    currentQuestion++;
+
+    if(currentQuestion<quizQuestions.length){
+        showQuestion();
+    }else{
+        document.getElementById("questionNumber").textContent="Quiz Complete!";
+        document.getElementById("questionText").textContent="";
+        document.getElementById("answers").innerHTML="";
+        document.getElementById("quizResult").textContent="";
+        document.getElementById("nextButton").style.display="none";
+        document.getElementById("finalScore").textContent=
+            "🏆 Your Score: "+quizScore+" / "+quizQuestions.length;
+
+        if(quizScore===5){
+            addXP(200);
+            alert("🏆 Perfect score! +200 XP");
+        }else{
+            updateDashboard();
+        }
+    }
+}
+
+window.addEventListener("load",()=>{
+    document.getElementById("usernameInput").value=username;
+    updateDashboard();
+    runCode();
+});
+</script>
+
+</body>
+</html>
