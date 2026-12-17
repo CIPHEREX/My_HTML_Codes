@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Hushroom — Private Chat</title>
+    <!-- THIS IS THE START OF A COMMENT BLOCK, BLOCK TO BE DELETED: Google Fonts here, example:
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    THIS IS THE END OF A COMMENT BLOCK, BLOCK TO BE DELETED -->
+  </head>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  color: #f6f0fa;
+  background: #17111f;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --plum-950: #17111f;
+  --plum-900: #1c1525;
+  --plum-850: #21182c;
+  --plum-800: #241b2f;
+  --plum-700: #33223f;
+  --plum-600: #4e355e;
+  --lavender: #b69acb;
+  --lavender-bright: #d6bce9;
+  --ink: #f6f0fa;
+  --muted: #a99bb2;
+  --subtle: #77687e;
+  --line: rgba(214, 188, 233, .13);
+  --moss: #91ba9c;
+  --amber: #d6ae73;
+  --danger: #d98e9a;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; min-height: 100%; margin: 0; }
+body { min-width: 320px; background: var(--plum-950); }
+button, textarea, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .45; }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--lavender-bright); outline-offset: 3px; }
+
+.app-shell { min-height: 100vh; display: grid; grid-template-columns: 220px minmax(0, 1fr) 290px; background: radial-gradient(circle at 70% -10%, rgba(103, 68, 121, .22), transparent 33%), var(--plum-950); }
+.room-rail { position: relative; display: flex; flex-direction: column; min-height: 100vh; padding: 28px 16px 18px; border-right: 1px solid var(--line); background: rgba(19, 13, 27, .68); }
+.brand-lockup { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-size: 16px; font-weight: 800; letter-spacing: -.04em; }
+.brand-lockup-large { font-size: 20px; }
+.hush-mark { position: relative; display: inline-block; width: 20px; height: 18px; }
+.hush-mark i { position: absolute; display: block; width: 13px; height: 13px; border: 2px solid var(--lavender); border-radius: 50% 45% 55% 42%; transform: rotate(-23deg); }
+.hush-mark i:first-child { top: 0; left: 1px; }
+.hush-mark i:last-child { top: 5px; left: 7px; border-color: #745b83; }
+.rail-top { display: flex; align-items: center; justify-content: space-between; }
+.icon-button, .composer-icon { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; color: var(--muted); border: 1px solid transparent; border-radius: 9px; background: transparent; transition: .18s ease; }
+.icon-button:hover, .composer-icon:hover { color: var(--ink); border-color: var(--line); background: rgba(255,255,255,.045); }
+.rail-section-label, .eyebrow { display: block; color: var(--subtle); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.rail-section-label { margin: 58px 10px 13px; }
+.room-switcher { display: flex; align-items: center; gap: 11px; width: 100%; padding: 10px 10px; color: var(--ink); text-align: left; border: 1px solid rgba(182, 154, 203, .22); border-radius: 12px; background: linear-gradient(105deg, rgba(182,154,203,.16), rgba(182,154,203,.06)); }
+.room-switcher-icon { display: grid; place-items: center; width: 28px; height: 28px; color: var(--lavender-bright); border-radius: 8px; background: rgba(182,154,203,.14); }
+.room-switcher-copy { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.room-switcher-copy strong { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.room-switcher-copy small, .profile-chip small { color: var(--subtle); font-size: 10px; }
+.room-live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--moss); box-shadow: 0 0 0 4px rgba(145,186,156,.10); }
+.rail-add, .rail-utility { display: flex; align-items: center; gap: 9px; width: 100%; padding: 9px 10px; color: var(--subtle); text-align: left; border: 0; background: transparent; font-size: 11px; }
+.rail-add { margin-top: 7px; }
+.rail-add:hover, .rail-utility:hover { color: var(--lavender-bright); }
+.rail-spacer { flex: 1; min-height: 80px; }
+.rail-footer { display: grid; gap: 2px; }
+.profile-chip { display: flex; align-items: center; gap: 9px; width: 100%; margin-top: 12px; padding: 8px 7px; color: var(--ink); text-align: left; border: 1px solid var(--line); border-radius: 11px; background: rgba(255,255,255,.025); }
+.profile-chip > span:nth-child(2) { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.profile-chip strong { overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.profile-menu { position: absolute; right: 12px; bottom: 74px; z-index: 5; width: 176px; padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: #2a1d34; box-shadow: 0 16px 35px rgba(0,0,0,.32); }
+.profile-menu button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 9px; color: var(--muted); text-align: left; border: 0; border-radius: 7px; background: transparent; font-size: 11px; }
+.profile-menu button:hover { color: var(--ink); background: rgba(255,255,255,.06); }
+
+.chat-panel { display: flex; flex-direction: column; min-width: 0; min-height: 100vh; background: rgba(29, 20, 38, .58); }
+.chat-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 96px; padding: 20px 32px 18px; border-bottom: 1px solid var(--line); }
+.chat-header-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.mobile-brand { display: none; }
+.room-title-wrap { min-width: 0; }
+.room-title-line { display: flex; align-items: center; gap: 10px; }
+h1, h2, p { margin: 0; }
+.room-title-line h1 { overflow: hidden; color: var(--ink); font-size: 18px; font-weight: 800; letter-spacing: -.035em; text-overflow: ellipsis; white-space: nowrap; }
+.room-title-wrap p { max-width: 580px; margin-top: 6px; overflow: hidden; color: var(--subtle); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.privacy-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; color: var(--lavender-bright); border: 1px solid rgba(182,154,203,.20); border-radius: 99px; background: rgba(182,154,203,.08); font-size: 10px; font-weight: 700; }
+.chat-header-actions { display: flex; align-items: center; gap: 8px; }
+.header-action { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; color: var(--muted); border: 1px solid var(--line); border-radius: 9px; background: rgba(255,255,255,.025); font-size: 10px; font-weight: 700; }
+.header-action:hover { color: var(--ink); border-color: rgba(214,188,233,.30); }
+.header-action-mobile { display: none; }
+.quiet-banner { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 32px; color: var(--subtle); border-bottom: 1px solid rgba(214,188,233,.06); background: rgba(15,10,21,.18); font-size: 10px; }
+.quiet-banner svg { color: var(--lavender); }
+.quiet-banner button { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; padding: 0; color: var(--lavender-bright); border: 0; background: transparent; font-size: 10px; font-weight: 700; }
+.quiet-banner button:hover { color: white; }
+.rotate-neg-90 { transform: rotate(-90deg); }
+.message-scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-color: #4a3358 transparent; scrollbar-width: thin; }
+.message-list { max-width: 760px; margin: 0 auto; padding: 30px 32px 24px; }
+.date-divider { display: flex; align-items: center; gap: 12px; margin: 0 0 28px; color: var(--subtle); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.date-divider::before, .date-divider::after { height: 1px; flex: 1; content: ''; background: var(--line); }
+.message-row { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; margin: 0 0 20px; }
+.message-row-grouped { margin-top: -13px; }
+.message-row-mine { grid-template-columns: minmax(0, 1fr) 34px; }
+.message-row-mine .message-avatar { order: 2; }
+.message-row-mine .message-content { align-items: flex-end; }
+.message-row-mine .message-meta { justify-content: flex-end; }
+.message-avatar { min-height: 32px; }
+.message-content { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.message-meta { display: flex; align-items: baseline; gap: 9px; margin: 0 0 6px 2px; }
+.message-meta strong { color: var(--ink); font-size: 11px; }
+.message-meta span { color: var(--subtle); font-size: 10px; }
+.message-bubble { max-width: min(560px, 100%); padding: 11px 14px; color: #e8ddeb; border: 1px solid rgba(214,188,233,.10); border-radius: 5px 17px 17px 17px; background: rgba(57,39,69,.72); font-size: 14px; line-height: 1.58; box-shadow: 0 7px 22px rgba(0,0,0,.08); }
+.message-row-mine .message-bubble { color: #f8f3fa; border-color: rgba(182,154,203,.24); border-radius: 17px 5px 17px 17px; background: linear-gradient(140deg, #604373, #4d345d); }
+.message-row-grouped .message-bubble { border-radius: 17px; }
+.typing-line { display: flex; align-items: center; gap: 8px; margin: 30px 0 0 47px; color: var(--subtle); font-size: 10px; }
+.typing-dots { display: flex; gap: 3px; }
+.typing-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--lavender); opacity: .7; }
+.typing-dots i:nth-child(2) { opacity: .45; }.typing-dots i:nth-child(3) { opacity: .2; }
+.message-loading { display: flex; align-items: center; justify-content: center; gap: 10px; height: 240px; color: var(--subtle); font-size: 11px; }
+.loading-orbit { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(182,154,203,.2); border-top-color: var(--lavender); border-radius: 50%; animation: spin 900ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.composer-wrap { padding: 15px 32px 18px; border-top: 1px solid rgba(214,188,233,.08); background: linear-gradient(0deg, rgba(20,13,27,.75), rgba(29,20,38,.35)); }
+.composer { display: flex; align-items: flex-end; gap: 7px; max-width: 760px; margin: 0 auto; padding: 8px 9px 8px 12px; border: 1px solid rgba(182,154,203,.24); border-radius: 13px; background: rgba(52,35,63,.8); box-shadow: 0 12px 32px rgba(0,0,0,.14); transition: border-color .2s ease, box-shadow .2s ease; }
+.composer:focus-within { border-color: rgba(214,188,233,.54); box-shadow: 0 0 0 3px rgba(182,154,203,.06); }
+.composer textarea { width: 100%; min-height: 22px; max-height: 110px; padding: 6px 4px; resize: none; color: var(--ink); border: 0; outline: 0; background: transparent; font-size: 13px; line-height: 1.45; }
+.composer textarea::placeholder { color: #88798f; }
+.composer-actions { display: flex; align-items: center; gap: 10px; }
+.composer-hint { color: var(--subtle); font-size: 9px; white-space: nowrap; }
+.send-button { display: grid; place-items: center; width: 29px; height: 29px; color: #20142a; border: 0; border-radius: 9px; background: var(--lavender); transition: .18s ease; }
+.send-button:hover:not(:disabled) { color: #160d1d; background: var(--lavender-bright); transform: translateY(-1px); }
+.composer-footnote { display: flex; justify-content: space-between; max-width: 760px; margin: 7px auto 0; padding: 0 2px; color: var(--subtle); font-size: 9px; }
+.composer-footnote span { display: inline-flex; align-items: center; gap: 4px; }
+
+.context-panel { display: flex; flex-direction: column; min-height: 100vh; padding: 34px 20px 18px; border-left: 1px solid var(--line); background: rgba(22, 15, 29, .42); }
+.context-mobile-header { display: none; }
+.context-section { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.context-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.context-heading h2, .context-section h2 { margin-top: 6px; color: var(--ink); font-size: 14px; font-weight: 700; letter-spacing: -.02em; }
+.context-heading > svg { color: var(--lavender); margin-top: 4px; }
+.live-pulse { width: 7px; height: 7px; margin-top: 4px; border-radius: 50%; background: var(--moss); box-shadow: 0 0 0 5px rgba(145,186,156,.08); }
+.member-stack { display: grid; gap: 13px; margin-top: 21px; }
+.member-row { display: flex; align-items: center; gap: 10px; }
+.avatar { position: relative; display: inline-grid; place-items: center; flex: 0 0 auto; width: 32px; height: 32px; color: #e8d8ef; border: 1px solid rgba(214,188,233,.22); border-radius: 12px 14px 10px 14px; background: linear-gradient(145deg, #69527a, #3b2848); font-size: 10px; font-weight: 800; letter-spacing: .02em; }
+.avatar-small { width: 27px; height: 27px; border-radius: 9px 11px 8px 11px; font-size: 9px; }
+.avatar-large { width: 44px; height: 44px; }
+.presence-dot { position: absolute; right: -2px; bottom: -1px; width: 8px; height: 8px; border: 2px solid #21182c; border-radius: 50%; background: var(--subtle); }
+.presence-online { background: var(--moss); }.presence-away { background: var(--amber); }.presence-offline { background: #67576b; }
+.member-copy { display: grid; gap: 3px; min-width: 0; flex: 1; }
+.member-copy strong { overflow: hidden; color: var(--ink); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.member-copy em { margin-left: 5px; color: var(--lavender); font-style: normal; font-size: 9px; font-weight: 600; }
+.member-copy small, .status-word { color: var(--subtle); font-size: 9px; }
+.status-word { text-transform: capitalize; }.status-word-online { color: var(--moss); }.status-word-away { color: var(--amber); }
+.invite-section { display: grid; gap: 14px; padding: 18px; border: 1px solid rgba(182,154,203,.16); border-radius: 14px; background: linear-gradient(150deg, rgba(76,52,91,.28), rgba(39,27,48,.22)); }
+.invite-art { position: relative; display: grid; place-items: center; width: 48px; height: 48px; overflow: hidden; color: var(--lavender-bright); border-radius: 15px; background: #34223f; }
+.invite-art svg { position: relative; z-index: 1; }.invite-orbit { position: absolute; width: 58px; height: 30px; border: 1px solid rgba(214,188,233,.28); border-radius: 50%; transform: rotate(-35deg); }.orbit-one { left: -15px; top: -2px; }.orbit-two { right: -15px; bottom: -2px; border-color: rgba(145,186,156,.22); transform: rotate(35deg); }
+.invite-section p, .room-details > p { margin-top: 8px; color: var(--subtle); font-size: 10px; line-height: 1.65; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: 9px; font-size: 11px; font-weight: 700; transition: .18s ease; }.button-primary { color: #21162b; background: var(--lavender); }.button-primary:hover { background: var(--lavender-bright); transform: translateY(-1px); }.button-secondary { color: var(--lavender-bright); border-color: rgba(182,154,203,.23); background: rgba(182,154,203,.08); }.button-secondary:hover { border-color: rgba(214,188,233,.46); background: rgba(182,154,203,.14); }.button-full { width: 100%; }
+.detail-line { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }.detail-line span { display: inline-flex; align-items: center; gap: 5px; padding: 6px 7px; color: var(--subtle); border: 1px solid rgba(214,188,233,.09); border-radius: 7px; font-size: 9px; }.detail-line svg { color: var(--lavender); }
+.context-footer { display: grid; gap: 11px; margin-top: auto; color: var(--subtle); font-size: 9px; }.context-footer span, .context-footer button { display: inline-flex; align-items: center; gap: 6px; }.context-footer button { width: fit-content; padding: 0; color: var(--subtle); border: 0; background: transparent; font-size: 9px; }.context-footer button:hover { color: var(--lavender-bright); }
+
+.login-shell { display: grid; place-items: center; min-height: 100vh; padding: 28px; background: radial-gradient(circle at 50% 5%, rgba(110,72,130,.27), transparent 30%), var(--plum-950); }
+.login-card { width: min(100%, 420px); padding: 45px 42px 36px; text-align: center; border: 1px solid rgba(214,188,233,.15); border-radius: 24px; background: linear-gradient(150deg, rgba(54,37,65,.88), rgba(29,20,38,.92)); box-shadow: 0 24px 80px rgba(0,0,0,.24); }.login-card .brand-lockup { justify-content: center; }.login-kicker, .modal-kicker { display: inline-flex; align-items: center; gap: 6px; margin-top: 44px; color: var(--lavender); font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }.login-card h1 { margin-top: 13px; color: var(--ink); font-size: 31px; line-height: 1.07; letter-spacing: -.06em; }.login-card p { margin-top: 15px; color: var(--muted); font-size: 13px; line-height: 1.65; }.button-wide { width: 100%; margin-top: 25px; min-height: 44px; }.login-note { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 19px; color: var(--subtle); font-size: 10px; }.login-note svg { color: var(--moss); }.login-footer { position: fixed; bottom: 22px; display: flex; gap: 15px; color: var(--subtle); font-size: 9px; }.quiet-signal { display: inline-flex; align-items: center; gap: 6px; }.quiet-signal i { width: 5px; height: 5px; border-radius: 50%; background: var(--moss); }
+.loading-shell { display: grid; place-items: center; align-content: center; gap: 11px; min-height: 100vh; color: var(--subtle); background: var(--plum-950); font-size: 11px; }
+
+.modal-backdrop { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgba(10,7,14,.72); backdrop-filter: blur(8px); }.invite-modal { position: relative; width: min(100%, 390px); padding: 29px; border: 1px solid rgba(214,188,233,.22); border-radius: 18px; background: #2a1d34; box-shadow: 0 24px 90px rgba(0,0,0,.45); }.modal-close { position: absolute; top: 15px; right: 15px; }.invite-modal h2 { margin-top: 12px; color: var(--ink); font-size: 22px; letter-spacing: -.04em; }.invite-modal > p { margin-top: 9px; color: var(--muted); font-size: 11px; line-height: 1.6; }.invite-modal label { display: grid; gap: 7px; margin: 22px 0 14px; color: var(--lavender-bright); font-size: 10px; font-weight: 700; }.invite-modal label span { margin-left: 5px; color: var(--subtle); font-weight: 400; }.invite-modal input { width: 100%; height: 39px; padding: 0 11px; color: var(--ink); border: 1px solid rgba(214,188,233,.17); border-radius: 8px; outline: 0; background: rgba(10,7,14,.22); font-size: 12px; }.invite-modal input::placeholder { color: var(--subtle); }.modal-note { display: flex; align-items: center; gap: 5px; margin-top: 14px; color: var(--subtle); font-size: 9px; }
+
+@media (max-width: 1060px) { .app-shell { grid-template-columns: 190px minmax(0, 1fr); }.context-panel { position: fixed; top: 0; right: 0; z-index: 10; width: min(330px, 92vw); transform: translateX(102%); transition: transform .24s ease; box-shadow: -18px 0 50px rgba(0,0,0,.32); }.context-panel-open { transform: translateX(0); }.context-mobile-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }.header-action-mobile { display: inline-flex; } }
+@media (max-width: 720px) { .app-shell { display: block; }.room-rail { display: none; }.chat-panel { min-height: 100svh; }.chat-header { min-height: 77px; padding: 15px 16px 13px; }.mobile-brand { display: block; }.room-title-line h1 { font-size: 16px; }.room-title-wrap p { max-width: 185px; }.chat-header-actions { gap: 3px; }.header-action { padding: 7px; }.header-action-mobile { gap: 5px; }.hide-mobile { display: none; }.quiet-banner { padding: 0 16px; font-size: 9px; }.quiet-banner button { font-size: 9px; }.message-list { padding: 24px 16px 18px; }.message-bubble { font-size: 13px; }.composer-wrap { padding: 10px 12px 13px; }.composer-hint, .composer-footnote span:last-child { display: none; }.composer-footnote { justify-content: center; }.login-card { padding: 38px 25px 29px; }.login-card h1 { font-size: 27px; }.login-footer { bottom: 14px; }.login-footer span:last-child { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+</style>
+  <body>
+    <div id="root"></div>
+<script>/**
+ * Manus Debug Collector (agent-friendly)
+ *
+ * Captures:
+ * 1) Console logs
+ * 2) Network requests (fetch + XHR)
+ * 3) User interactions (semantic uiEvents: click/type/submit/nav/scroll/etc.)
+ *
+ * Data is periodically sent to /__manus__/logs
+ * Note: uiEvents are mirrored to sessionEvents for sessionReplay.log
+ */
+(function () {
+  "use strict";
+
+  // Prevent double initialization
+  if (window.__MANUS_DEBUG_COLLECTOR__) return;
+
+  // The external Preview Runtime may arrive after application startup. Keep
+  // errors separate from the normal log queue until its ErrorCatcher takes over.
+  try {
+    window.__MANUS_RUNTIME_EARLY_ERRORS__ = [];
+    var runtime = window.ManusWebEditRuntime;
+    if (runtime && typeof runtime.getState === "function" && runtime.getState().mounted) {
+      delete window.__MANUS_RUNTIME_EARLY_ERRORS__;
+    }
+  } catch {
+    // An unavailable Runtime must not prevent the existing collector from loading.
+  }
+
+  function captureEarlyError(from, message, callStack, timestamp) {
+    try {
+      var errors = window.__MANUS_RUNTIME_EARLY_ERRORS__;
+      // Runtime deletes this handoff after installing its own listeners.
+      if (!Array.isArray(errors) || errors.length >= 50) return;
+      errors.push({
+        from: from,
+        message: String(message || "Unknown error").slice(0, 4096),
+        callStack: String(callStack || "").slice(0, 8192),
+        time: new Date(timestamp).toISOString(),
+        timeZone: String(Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC").slice(0, 128),
+      });
+    } catch {
+      // Capturing a diagnostic must never break the original console/error path.
+    }
+  }
+
+  function captureEarlyConsoleError(args, timestamp, fallbackStack) {
+    try {
+      var errors = window.__MANUS_RUNTIME_EARLY_ERRORS__;
+      if (!Array.isArray(errors) || errors.length >= 50) return;
+      var message = "";
+      var callStack = "";
+      var stringFormat = typeof args[0] === "string";
+      var argIndex = stringFormat ? 1 : 0;
+      // Match Runtime's console formatting before the log serializer turns
+      // numbers into strings and Error objects into plain records.
+      if (stringFormat) {
+        message = args[0].replace(/%[sdj%]/g, function (match) {
+          if (match === "%%") return "%";
+          if (argIndex >= args.length) return match;
+          var arg = args[argIndex++];
+          if (match === "%s") return String(arg);
+          if (match === "%d") return String(Number(arg));
+          try {
+            return JSON.stringify(arg);
+          } catch {
+            return "[Circular]";
+          }
+        });
+      }
+      for (; argIndex < args.length; argIndex++) {
+        var arg = args[argIndex];
+        if (arg instanceof Error) {
+          callStack = callStack || arg.stack || "";
+          arg = arg.message;
+        }
+        message += (stringFormat || message ? " " : "") + String(arg);
+      }
+      captureEarlyError("console", message.trim(), callStack || fallbackStack, timestamp);
+    } catch {
+      // Preserve console.error even for arguments with unusual string conversion.
+    }
+  }
+
+  // ==========================================================================
+  // Configuration
+  // ==========================================================================
+  const CONFIG = {
+    reportEndpoint: "/__manus__/logs",
+    bufferSize: {
+      console: 500,
+      network: 200,
+      // semantic, agent-friendly UI events
+      ui: 500,
+    },
+    reportInterval: 2000,
+    sensitiveFields: [
+      "password",
+      "token",
+      "secret",
+      "key",
+      "authorization",
+      "cookie",
+      "session",
+    ],
+    maxBodyLength: 10240,
+    // UI event logging privacy policy:
+    // - inputs matching sensitiveFields or type=password are masked by default
+    // - non-sensitive inputs log up to 200 chars
+    uiInputMaxLen: 200,
+    uiTextMaxLen: 80,
+    // Scroll throttling: minimum ms between scroll events
+    scrollThrottleMs: 500,
+  };
+
+  // ==========================================================================
+  // Storage
+  // ==========================================================================
+  const store = {
+    consoleLogs: [],
+    networkRequests: [],
+    uiEvents: [],
+    lastReportTime: Date.now(),
+    lastScrollTime: 0,
+  };
+
+  // ==========================================================================
+  // Utility Functions
+  // ==========================================================================
+
+  function sanitizeValue(value, depth) {
+    if (depth === void 0) depth = 0;
+    if (depth > 5) return "[Max Depth]";
+    if (value === null) return null;
+    if (value === undefined) return undefined;
+
+    if (typeof value === "string") {
+      return value.length > 1000 ? value.slice(0, 1000) + "...[truncated]" : value;
+    }
+
+    if (typeof value !== "object") return value;
+
+    if (Array.isArray(value)) {
+      return value.slice(0, 100).map(function (v) {
+        return sanitizeValue(v, depth + 1);
+      });
+    }
+
+    var sanitized = {};
+    for (var k in value) {
+      if (Object.prototype.hasOwnProperty.call(value, k)) {
+        var isSensitive = CONFIG.sensitiveFields.some(function (f) {
+          return k.toLowerCase().indexOf(f) !== -1;
+        });
+        if (isSensitive) {
+          sanitized[k] = "[REDACTED]";
+        } else {
+          sanitized[k] = sanitizeValue(value[k], depth + 1);
+        }
+      }
+    }
+    return sanitized;
+  }
+
+  function formatArg(arg) {
+    try {
+      if (arg instanceof Error) {
+        return { type: "Error", message: arg.message, stack: arg.stack };
+      }
+      if (typeof arg === "object") return sanitizeValue(arg);
+      return String(arg);
+    } catch (e) {
+      return "[Unserializable]";
+    }
+  }
+
+  function formatArgs(args) {
+    var result = [];
+    for (var i = 0; i < args.length; i++) result.push(formatArg(args[i]));
+    return result;
+  }
+
+  function pruneBuffer(buffer, maxSize) {
+    if (buffer.length > maxSize) buffer.splice(0, buffer.length - maxSize);
+  }
+
+  function tryParseJson(str) {
+    if (typeof str !== "string") return str;
+    try {
+      return JSON.parse(str);
+    } catch (e) {
+      return str;
+    }
+  }
+
+  // ==========================================================================
+  // Semantic UI Event Logging (agent-friendly)
+  // ==========================================================================
+
+  function shouldIgnoreTarget(target) {
+    try {
+      if (!target || !(target instanceof Element)) return false;
+      return !!target.closest(".manus-no-record");
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function compactText(s, maxLen) {
+    try {
+      var t = (s || "").trim().replace(/\s+/g, " ");
+      if (!t) return "";
+      return t.length > maxLen ? t.slice(0, maxLen) + "…" : t;
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function elText(el) {
+    try {
+      var t = el.innerText || el.textContent || "";
+      return compactText(t, CONFIG.uiTextMaxLen);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function describeElement(el) {
+    if (!el || !(el instanceof Element)) return null;
+
+    var getAttr = function (name) {
+      return el.getAttribute(name);
+    };
+
+    var tag = el.tagName ? el.tagName.toLowerCase() : null;
+    var id = el.id || null;
+    var name = getAttr("name") || null;
+    var role = getAttr("role") || null;
+    var ariaLabel = getAttr("aria-label") || null;
+
+    var dataLoc = getAttr("data-loc") || null;
+    var testId =
+      getAttr("data-testid") ||
+      getAttr("data-test-id") ||
+      getAttr("data-test") ||
+      null;
+
+    var type = tag === "input" ? (getAttr("type") || "text") : null;
+    var href = tag === "a" ? getAttr("href") || null : null;
+
+    // a small, stable hint for agents (avoid building full CSS paths)
+    var selectorHint = null;
+    if (testId) selectorHint = '[data-testid="' + testId + '"]';
+    else if (dataLoc) selectorHint = '[data-loc="' + dataLoc + '"]';
+    else if (id) selectorHint = "#" + id;
+    else selectorHint = tag || "unknown";
+
+    return {
+      tag: tag,
+      id: id,
+      name: name,
+      type: type,
+      role: role,
+      ariaLabel: ariaLabel,
+      testId: testId,
+      dataLoc: dataLoc,
+      href: href,
+      text: elText(el),
+      selectorHint: selectorHint,
+    };
+  }
+
+  function isSensitiveField(el) {
+    if (!el || !(el instanceof Element)) return false;
+    var tag = el.tagName ? el.tagName.toLowerCase() : "";
+    if (tag !== "input" && tag !== "textarea") return false;
+
+    var type = (el.getAttribute("type") || "").toLowerCase();
+    if (type === "password") return true;
+
+    var name = (el.getAttribute("name") || "").toLowerCase();
+    var id = (el.id || "").toLowerCase();
+
+    return CONFIG.sensitiveFields.some(function (f) {
+      return name.indexOf(f) !== -1 || id.indexOf(f) !== -1;
+    });
+  }
+
+  function getInputValueSafe(el) {
+    if (!el || !(el instanceof Element)) return null;
+    var tag = el.tagName ? el.tagName.toLowerCase() : "";
+    if (tag !== "input" && tag !== "textarea" && tag !== "select") return null;
+
+    var v = "";
+    try {
+      v = el.value != null ? String(el.value) : "";
+    } catch (e) {
+      v = "";
+    }
+
+    if (isSensitiveField(el)) return { masked: true, length: v.length };
+
+    if (v.length > CONFIG.uiInputMaxLen) v = v.slice(0, CONFIG.uiInputMaxLen) + "…";
+    return v;
+  }
+
+  function logUiEvent(kind, payload) {
+    var entry = {
+      timestamp: Date.now(),
+      kind: kind,
+      url: location.href,
+      viewport: { width: window.innerWidth, height: window.innerHeight },
+      payload: sanitizeValue(payload),
+    };
+    store.uiEvents.push(entry);
+    pruneBuffer(store.uiEvents, CONFIG.bufferSize.ui);
+  }
+
+  function installUiEventListeners() {
+    // Clicks
+    document.addEventListener(
+      "click",
+      function (e) {
+        var t = e.target;
+        if (shouldIgnoreTarget(t)) return;
+        logUiEvent("click", {
+          target: describeElement(t),
+          x: e.clientX,
+          y: e.clientY,
+        });
+      },
+      true
+    );
+
+    // Typing "commit" events
+    document.addEventListener(
+      "change",
+      function (e) {
+        var t = e.target;
+        if (shouldIgnoreTarget(t)) return;
+        logUiEvent("change", {
+          target: describeElement(t),
+          value: getInputValueSafe(t),
+        });
+      },
+      true
+    );
+
+    document.addEventListener(
+      "focusin",
+      function (e) {
+        var t = e.target;
+        if (shouldIgnoreTarget(t)) return;
+        logUiEvent("focusin", { target: describeElement(t) });
+      },
+      true
+    );
+
+    document.addEventListener(
+      "focusout",
+      function (e) {
+        var t = e.target;
+        if (shouldIgnoreTarget(t)) return;
+        logUiEvent("focusout", {
+          target: describeElement(t),
+          value: getInputValueSafe(t),
+        });
+      },
+      true
+    );
+
+    // Enter/Escape are useful for form flows & modals
+    document.addEventListener(
+      "keydown",
+      function (e) {
+        if (e.key !== "Enter" && e.key !== "Escape") return;
+        var t = e.target;
+        if (shouldIgnoreTarget(t)) return;
+        logUiEvent("keydown", { key: e.key, target: describeElement(t) });
+      },
+      true
+    );
+
+    // Form submissions
+    document.addEventListener(
+      "submit",
+      function (e) {
+        var t = e.target;
+        if (shouldIgnoreTarget(t)) return;
+        logUiEvent("submit", { target: describeElement(t) });
+      },
+      true
+    );
+
+    // Throttled scroll events
+    window.addEventListener(
+      "scroll",
+      function () {
+        var now = Date.now();
+        if (now - store.lastScrollTime < CONFIG.scrollThrottleMs) return;
+        store.lastScrollTime = now;
+
+        logUiEvent("scroll", {
+          scrollX: window.scrollX,
+          scrollY: window.scrollY,
+          documentHeight: document.documentElement.scrollHeight,
+          viewportHeight: window.innerHeight,
+        });
+      },
+      { passive: true }
+    );
+
+    // Navigation tracking for SPAs
+    function nav(reason) {
+      logUiEvent("navigate", { reason: reason });
+    }
+
+    var origPush = history.pushState;
+    history.pushState = function () {
+      origPush.apply(this, arguments);
+      nav("pushState");
+    };
+
+    var origReplace = history.replaceState;
+    history.replaceState = function () {
+      origReplace.apply(this, arguments);
+      nav("replaceState");
+    };
+
+    window.addEventListener("popstate", function () {
+      nav("popstate");
+    });
+    window.addEventListener("hashchange", function () {
+      nav("hashchange");
+    });
+  }
+
+  // ==========================================================================
+  // Console Interception
+  // ==========================================================================
+
+  var originalConsole = {
+    log: console.log.bind(console),
+    debug: console.debug.bind(console),
+    info: console.info.bind(console),
+    warn: console.warn.bind(console),
+    error: console.error.bind(console),
+  };
+
+  ["log", "debug", "info", "warn", "error"].forEach(function (method) {
+    console[method] = function () {
+      var args = Array.prototype.slice.call(arguments);
+
+      var entry = {
+        timestamp: Date.now(),
+        level: method.toUpperCase(),
+        args: formatArgs(args),
+        stack: method === "error" ? new Error().stack : null,
+      };
+
+      store.consoleLogs.push(entry);
+      pruneBuffer(store.consoleLogs, CONFIG.bufferSize.console);
+
+      if (method === "error") {
+        captureEarlyConsoleError(args, entry.timestamp, entry.stack);
+      }
+
+      originalConsole[method].apply(console, args);
+    };
+  });
+
+  window.addEventListener("error", function (event) {
+    var timestamp = Date.now();
+    store.consoleLogs.push({
+      timestamp: timestamp,
+      level: "ERROR",
+      args: [
+        {
+          type: "UncaughtError",
+          message: event.message,
+          filename: event.filename,
+          lineno: event.lineno,
+          colno: event.colno,
+          stack: event.error ? event.error.stack : null,
+        },
+      ],
+      stack: event.error ? event.error.stack : null,
+    });
+    pruneBuffer(store.consoleLogs, CONFIG.bufferSize.console);
+    captureEarlyError(
+      "window",
+      event.message,
+      event.error && event.error.stack || "at " + event.filename + ":" + event.lineno + ":" + event.colno,
+      timestamp
+    );
+
+    // Mark an error moment in UI event stream for agents
+    logUiEvent("error", {
+      message: event.message,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    });
+  });
+
+  window.addEventListener("unhandledrejection", function (event) {
+    var reason = event.reason;
+    store.consoleLogs.push({
+      timestamp: Date.now(),
+      level: "ERROR",
+      args: [
+        {
+          type: "UnhandledRejection",
+          reason: reason && reason.message ? reason.message : String(reason),
+          stack: reason && reason.stack ? reason.stack : null,
+        },
+      ],
+      stack: reason && reason.stack ? reason.stack : null,
+    });
+    pruneBuffer(store.consoleLogs, CONFIG.bufferSize.console);
+
+    logUiEvent("unhandledrejection", {
+      reason: reason && reason.message ? reason.message : String(reason),
+    });
+  });
+
+  // ==========================================================================
+  // Fetch Interception
+  // ==========================================================================
+
+  var originalFetch = window.fetch.bind(window);
+
+  window.fetch = function (input, init) {
+    init = init || {};
+    var startTime = Date.now();
+    // Handle string, Request object, or URL object
+    var url = typeof input === "string"
+      ? input
+      : (input && (input.url || input.href || String(input))) || "";
+    var method = init.method || (input && input.method) || "GET";
+
+    // Don't intercept internal requests
+    if (url.indexOf("/__manus__/") === 0) {
+      return originalFetch(input, init);
+    }
+
+    // Safely parse headers (avoid breaking if headers format is invalid)
+    var requestHeaders = {};
+    try {
+      if (init.headers) {
+        requestHeaders = Object.fromEntries(new Headers(init.headers).entries());
+      }
+    } catch (e) {
+      requestHeaders = { _parseError: true };
+    }
+
+    var entry = {
+      timestamp: startTime,
+      type: "fetch",
+      method: method.toUpperCase(),
+      url: url,
+      request: {
+        headers: requestHeaders,
+        body: init.body ? sanitizeValue(tryParseJson(init.body)) : null,
+      },
+      response: null,
+      duration: null,
+      error: null,
+    };
+
+    return originalFetch(input, init)
+      .then(function (response) {
+        entry.duration = Date.now() - startTime;
+
+        var contentType = (response.headers.get("content-type") || "").toLowerCase();
+        var contentLength = response.headers.get("content-length");
+
+        entry.response = {
+          status: response.status,
+          statusText: response.statusText,
+          headers: Object.fromEntries(response.headers.entries()),
+          body: null,
+        };
+
+        // Semantic network hint for agents on failures (sync, no need to wait for body)
+        if (response.status >= 400) {
+          logUiEvent("network_error", {
+            kind: "fetch",
+            method: entry.method,
+            url: entry.url,
+            status: response.status,
+            statusText: response.statusText,
+          });
+        }
+
+        // Skip body capture for streaming responses (SSE, etc.) to avoid memory leaks
+        var isStreaming = contentType.indexOf("text/event-stream") !== -1 ||
+                          contentType.indexOf("application/stream") !== -1 ||
+                          contentType.indexOf("application/x-ndjson") !== -1;
+        if (isStreaming) {
+          entry.response.body = "[Streaming response - not captured]";
+          store.networkRequests.push(entry);
+          pruneBuffer(store.networkRequests, CONFIG.bufferSize.network);
+          return response;
+        }
+
+        // Skip body capture for large responses to avoid memory issues
+        if (contentLength && parseInt(contentLength, 10) > CONFIG.maxBodyLength) {
+          entry.response.body = "[Response too large: " + contentLength + " bytes]";
+          store.networkRequests.push(entry);
+          pruneBuffer(store.networkRequests, CONFIG.bufferSize.network);
+          return response;
+        }
+
+        // Skip body capture for binary content types
+        var isBinary = contentType.indexOf("image/") !== -1 ||
+                       contentType.indexOf("video/") !== -1 ||
+                       contentType.indexOf("audio/") !== -1 ||
+                       contentType.indexOf("application/octet-stream") !== -1 ||
+                       contentType.indexOf("application/pdf") !== -1 ||
+                       contentType.indexOf("application/zip") !== -1;
+        if (isBinary) {
+          entry.response.body = "[Binary content: " + contentType + "]";
+          store.networkRequests.push(entry);
+          pruneBuffer(store.networkRequests, CONFIG.bufferSize.network);
+          return response;
+        }
+
+        // For text responses, clone and read body in background
+        var clonedResponse = response.clone();
+
+        // Async: read body in background, don't block the response
+        clonedResponse
+          .text()
+          .then(function (text) {
+            if (text.length <= CONFIG.maxBodyLength) {
+              entry.response.body = sanitizeValue(tryParseJson(text));
+            } else {
+              entry.response.body = text.slice(0, CONFIG.maxBodyLength) + "...[truncated]";
+            }
+          })
+          .catch(function () {
+            entry.response.body = "[Unable to read body]";
+          })
+          .finally(function () {
+            store.networkRequests.push(entry);
+            pruneBuffer(store.networkRequests, CONFIG.bufferSize.network);
+          });
+
+        // Return response immediately, don't wait for body reading
+        return response;
+      })
+      .catch(function (error) {
+        entry.duration = Date.now() - startTime;
+        entry.error = { message: error.message, stack: error.stack };
+
+        store.networkRequests.push(entry);
+        pruneBuffer(store.networkRequests, CONFIG.bufferSize.network);
+
+        logUiEvent("network_error", {
+          kind: "fetch",
+          method: entry.method,
+          url: entry.url,
+          message: error.message,
+        });
+
+        throw error;
+      });
+  };
+
+  // ==========================================================================
+  // XHR Interception
+  // ==========================================================================
+
+  var originalXHROpen = XMLHttpRequest.prototype.open;
+  var originalXHRSend = XMLHttpRequest.prototype.send;
+
+  XMLHttpRequest.prototype.open = function (method, url) {
+    this._manusData = {
+      method: (method || "GET").toUpperCase(),
+      url: url,
+      startTime: null,
+    };
+    return originalXHROpen.apply(this, arguments);
+  };
+
+  XMLHttpRequest.prototype.send = function (body) {
+    var xhr = this;
+
+    if (
+      xhr._manusData &&
+      xhr._manusData.url &&
+      xhr._manusData.url.indexOf("/__manus__/") !== 0
+    ) {
+      xhr._manusData.startTime = Date.now();
+      xhr._manusData.requestBody = body ? sanitizeValue(tryParseJson(body)) : null;
+
+      xhr.addEventListener("load", function () {
+        var contentType = (xhr.getResponseHeader("content-type") || "").toLowerCase();
+        var responseBody = null;
+
+        // Skip body capture for streaming responses
+        var isStreaming = contentType.indexOf("text/event-stream") !== -1 ||
+                          contentType.indexOf("application/stream") !== -1 ||
+                          contentType.indexOf("application/x-ndjson") !== -1;
+
+        // Skip body capture for binary content types
+        var isBinary = contentType.indexOf("image/") !== -1 ||
+                       contentType.indexOf("video/") !== -1 ||
+                       contentType.indexOf("audio/") !== -1 ||
+                       contentType.indexOf("application/octet-stream") !== -1 ||
+                       contentType.indexOf("application/pdf") !== -1 ||
+                       contentType.indexOf("application/zip") !== -1;
+
+        if (isStreaming) {
+          responseBody = "[Streaming response - not captured]";
+        } else if (isBinary) {
+          responseBody = "[Binary content: " + contentType + "]";
+        } else {
+          // Safe to read responseText for text responses
+          try {
+            var text = xhr.responseText || "";
+            if (text.length > CONFIG.maxBodyLength) {
+              responseBody = text.slice(0, CONFIG.maxBodyLength) + "...[truncated]";
+            } else {
+              responseBody = sanitizeValue(tryParseJson(text));
+            }
+          } catch (e) {
+            // responseText may throw for non-text responses
+            responseBody = "[Unable to read response: " + e.message + "]";
+          }
+        }
+
+        var entry = {
+          timestamp: xhr._manusData.startTime,
+          type: "xhr",
+          method: xhr._manusData.method,
+          url: xhr._manusData.url,
+          request: { body: xhr._manusData.requestBody },
+          response: {
+            status: xhr.status,
+            statusText: xhr.statusText,
+            body: responseBody,
+          },
+          duration: Date.now() - xhr._manusData.startTime,
+          error: null,
+        };
+
+        store.networkRequests.push(entry);
+        pruneBuffer(store.networkRequests, CONFIG.bufferSize.network);
+
+        if (entry.response && entry.response.status >= 400) {
+          logUiEvent("network_error", {
+            kind: "xhr",
+            method: entry.method,
+            url: entry.url,
+            status: entry.response.status,
+            statusText: entry.response.statusText,
+          });
+        }
+      });
+
+      xhr.addEventListener("error", function () {
+        var entry = {
+          timestamp: xhr._manusData.startTime,
+          type: "xhr",
+          method: xhr._manusData.method,
+          url: xhr._manusData.url,
+          request: { body: xhr._manusData.requestBody },
+          response: null,
+          duration: Date.now() - xhr._manusData.startTime,
+          error: { message: "Network error" },
+        };
+
+        store.networkRequests.push(entry);
+        pruneBuffer(store.networkRequests, CONFIG.bufferSize.network);
+
+        logUiEvent("network_error", {
+          kind: "xhr",
+          method: entry.method,
+          url: entry.url,
+          message: "Network error",
+        });
+      });
+    }
+
+    return originalXHRSend.apply(this, arguments);
+  };
+
+  // ==========================================================================
+  // Data Reporting
+  // ==========================================================================
+
+  function reportLogs() {
+    var consoleLogs = store.consoleLogs.splice(0);
+    var networkRequests = store.networkRequests.splice(0);
+    var uiEvents = store.uiEvents.splice(0);
+
+    // Skip if no new data
+    if (
+      consoleLogs.length === 0 &&
+      networkRequests.length === 0 &&
+      uiEvents.length === 0
+    ) {
+      return Promise.resolve();
+    }
+
+    var payload = {
+      timestamp: Date.now(),
+      consoleLogs: consoleLogs,
+      networkRequests: networkRequests,
+      // Mirror uiEvents to sessionEvents for sessionReplay.log
+      sessionEvents: uiEvents,
+      // agent-friendly semantic events
+      uiEvents: uiEvents,
+    };
+
+    return originalFetch(CONFIG.reportEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }).catch(function () {
+      // Put data back on failure (but respect limits)
+      store.consoleLogs = consoleLogs.concat(store.consoleLogs);
+      store.networkRequests = networkRequests.concat(store.networkRequests);
+      store.uiEvents = uiEvents.concat(store.uiEvents);
+
+      pruneBuffer(store.consoleLogs, CONFIG.bufferSize.console);
+      pruneBuffer(store.networkRequests, CONFIG.bufferSize.network);
+      pruneBuffer(store.uiEvents, CONFIG.bufferSize.ui);
+    });
+  }
+
+  // Periodic reporting
+  setInterval(reportLogs, CONFIG.reportInterval);
+
+  // Report on page unload
+  window.addEventListener("beforeunload", function () {
+    var consoleLogs = store.consoleLogs;
+    var networkRequests = store.networkRequests;
+    var uiEvents = store.uiEvents;
+
+    if (
+      consoleLogs.length === 0 &&
+      networkRequests.length === 0 &&
+      uiEvents.length === 0
+    ) {
+      return;
+    }
+
+    var payload = {
+      timestamp: Date.now(),
+      consoleLogs: consoleLogs,
+      networkRequests: networkRequests,
+      // Mirror uiEvents to sessionEvents for sessionReplay.log
+      sessionEvents: uiEvents,
+      uiEvents: uiEvents,
+    };
+
+    if (navigator.sendBeacon) {
+      var payloadStr = JSON.stringify(payload);
+      // sendBeacon has ~64KB limit, truncate if too large
+      var MAX_BEACON_SIZE = 60000; // Leave some margin
+      if (payloadStr.length > MAX_BEACON_SIZE) {
+        // Prioritize: keep recent events, drop older logs
+        var truncatedPayload = {
+          timestamp: Date.now(),
+          consoleLogs: consoleLogs.slice(-50),
+          networkRequests: networkRequests.slice(-20),
+          sessionEvents: uiEvents.slice(-100),
+          uiEvents: uiEvents.slice(-100),
+          _truncated: true,
+        };
+        payloadStr = JSON.stringify(truncatedPayload);
+      }
+      navigator.sendBeacon(CONFIG.reportEndpoint, payloadStr);
+    }
+  });
+
+  // ==========================================================================
+  // Initialization
+  // ==========================================================================
+
+  // Install semantic UI listeners ASAP
+  try {
+    installUiEventListeners();
+  } catch (e) {
+    console.warn("[Manus] Failed to install UI listeners:", e);
+  }
+
+  // Mark as initialized
+  window.__MANUS_DEBUG_COLLECTOR__ = {
+    version: "2.0-no-rrweb",
+    store: store,
+    forceReport: reportLogs,
+  };
+
+  console.debug("[Manus] Debug collector initialized (no rrweb, UI events only)");
+})();
+</script>
+  </body>
+
+</html>

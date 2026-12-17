@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CBS Week 5 Session 1 — Linux Privilege Escalation</title>
+<style>
+@page { size: A4; margin: 16mm; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color:#111; max-width: 900px; margin: 0 auto; padding: 20px; }
+h1 { font-size: 19pt; border-bottom: 2px solid #222; padding-bottom: 6px; }
+h2 { font-size: 14pt; margin-top: 20px; border-bottom: 1px solid #999; padding-bottom: 3px; }
+h3 { font-size: 12pt; margin-top: 14px; }
+pre { background:#f4f4f4; border:1px solid #ccc; padding:8px; font-size:9pt; white-space:pre-wrap; word-wrap:break-word; page-break-inside:avoid; }
+code { font-family:"DejaVu Sans Mono", monospace; font-size:9pt; }
+table { border-collapse: collapse; width:100%; margin:8px 0; font-size:9.5pt; }
+th, td { border:1px solid #999; padding:4px 6px; text-align:left; vertical-align:top; }
+th { background:#eee; }
+blockquote { border-left:3px solid #999; margin:8px 0; padding:4px 10px; color:#444; }
+.warn { background:#fff4e5; border-left:4px solid #d97706; padding:8px 12px; }
+.pb { page-break-before: always; }
+</style></head><body>
+
+<h1>CBS Week 5 — Session 1<br>Linux Privilege Escalation</h1>
+<p><strong>Users, Groups, sudo, File Permissions, SUID/SGID, Capabilities &amp; Defensive Auditing</strong></p>
+<p><strong>Course:</strong> Cybersecurity Basic-to-Intermediate &nbsp;|&nbsp; <strong>Focus:</strong> Part 3 — Kali Linux Basics</p>
+<blockquote>Defensive auditing first. Lab only on your own Kali VM. Take a snapshot before starting. Never run these checks against systems you do not own or have written permission to test.</blockquote>
+
+<h2>1. Learning Objectives</h2>
+<ol>
+<li>Explain Linux users, groups, UID/GID, root, and <code>sudo</code>.</li>
+<li>Read and interpret file permissions: <code>r</code>, <code>w</code>, <code>x</code>, octal, owner/group/other.</li>
+<li>Identify SUID, SGID, sticky bit, and Linux capabilities.</li>
+<li>Recognise common privilege-escalation misconfigurations.</li>
+<li>Use Kali tools to audit your own system defensively.</li>
+<li>Produce a security assessment note with risks and fixes.</li>
+</ol>
+
+<h2>2. Deep Explanation of Core Concepts</h2>
+
+<h3>2.1 Users and Groups</h3>
+<p>Linux identifies users by <strong>UID</strong> and groups by <strong>GID</strong>.</p>
+<table>
+<tr><th>File</th><th>Purpose</th></tr>
+<tr><td><code>/etc/passwd</code></td><td>User accounts: username, UID, GID, home, shell</td></tr>
+<tr><td><code>/etc/shadow</code></td><td>Password hashes and aging — root-only</td></tr>
+<tr><td><code>/etc/group</code></td><td>Group memberships</td></tr>
+<tr><td><code>/etc/sudoers</code></td><td>Sudo policy — edit only with <code>visudo</code></td></tr>
+<tr><td><code>/etc/sudoers.d/</code></td><td>Drop-in sudo policy files</td></tr>
+</table>
+<pre>whoami
+id
+groups
+getent passwd
+getent group
+getent group sudo</pre>
+<p><strong>Key idea:</strong> UID 0 = root. A normal user must not have UID 0. Membership in <code>sudo</code>, <code>wheel</code>, <code>admin</code>, or <code>docker</code> is highly privileged depending on configuration.</p>
+<p><strong>Why it matters:</strong> if an attacker lands a normal account, group membership may decide whether they can escalate. Extra UID 0 accounts are critical. Unused accounts with active passwords enlarge attack surface. <code>sudo</code> group membership is often full root — always verify with <code>sudo -l</code>.</p>
+
+<h3>2.2 Root, sudo and Administrative Permissions</h3>
+<pre>sudo -l
+sudo visudo -c
+sudo grep -R "NOPASSWD" /etc/sudoers /etc/sudoers.d 2>/dev/null
+sudo grep -R "(ALL" /etc/sudoers /etc/sudoers.d 2>/dev/null</pre>
+<p><strong>High-risk sudo findings:</strong></p>
+<ul>
+<li><code>NOPASSWD: ALL</code></li>
+<li>User can run <code>ALL</code> commands as root</li>
+<li>User can edit files as root</li>
+<li>User can run shells, editors, <code>find</code>, <code>awk</code>, <code>python</code>, <code>perl</code>, <code>tar</code> as root</li>
+<li>Overly broad wildcard rules</li>
+</ul>
+<p><strong>Deep explanation:</strong> a rule like <code>user ALL=(ALL:ALL) ALL</code> means the user can run any command as any user — effectively root. A narrower rule like <code>user ALL=(root) NOPASSWD: /usr/bin/id</code> still needs review. If a user can run an editor, shell, interpreter, or file-copy tool as root, they may convert that into broader access. Document the rule and recommend least privilege.</p>
+<p><strong>Defensive rule:</strong> give specific commands, not <code>ALL</code>.</p>
+
+<h3>2.3 File Permissions: Read, Write, Execute</h3>
+<pre>ls -l
+stat /path/to/file</pre>
+<table>
+<tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td><code>r</code></td><td>Read</td></tr>
+<tr><td><code>w</code></td><td>Write</td></tr>
+<tr><td><code>x</code></td><td>Execute</td></tr>
+<tr><td><code>-</code></td><td>No permission</td></tr>
+</table>
+<p>Three positions: <strong>owner | group | others</strong></p>
+<pre>-rwsr-xr-x 1 root root /usr/bin/passwd</pre>
+<table>
+<tr><th>Octal</th><th>Permission</th></tr>
+<tr><td>7</td><td><code>rwx</code></td></tr>
+<tr><td>6</td><td><code>rw-</code></td></tr>
+<tr><td>5</td><td><code>r-x</code></td></tr>
+<tr><td>4</td><td><code>r--</code></td></tr>
+<tr><td>0</td><td><code>---</code></td></tr>
+</table>
+<pre>ls -l /etc/passwd /etc/shadow /etc/group /etc/sudoers
+find / -xdev -type f -perm -0002 -ls 2>/dev/null
+find / -xdev -type d -perm -0002 -ls 2>/dev/null</pre>
+<p><strong>Deep explanation:</strong> for files, <code>x</code> means executable. For directories, <code>x</code> means you can traverse/enter. <code>w</code> on a directory lets you create or delete files inside it, subject to sticky bit and ownership. World-writable paths are risky; <code>/tmp</code> is normally world-writable but protected by the sticky bit. <code>/etc/shadow</code> must not be readable by normal users. <code>/etc/sudoers</code> must be writable only by root.</p>
+
+<h3>2.4 SUID, SGID, Sticky Bit and Capabilities</h3>
+<p><strong>SUID</strong> — file runs with owner's privileges (often root):</p>
+<pre>find / -xdev -type f -perm -4000 -ls 2>/dev/null</pre>
+<p><strong>SGID</strong> — file runs with group privileges; on directories, new files inherit the group:</p>
+<pre>find / -xdev -type f -perm -2000 -ls 2>/dev/null</pre>
+<p><strong>Sticky bit</strong> — on directories like <code>/tmp</code>, users can only delete their own files:</p>
+<pre>find / -xdev -type d -perm -1000 -ls 2>/dev/null</pre>
+<p><strong>Linux capabilities</strong> — finer-grained privileges than full root:</p>
+<pre>getcap -r / 2>/dev/null
+sudo getcap -r / 2>/dev/null
+capsh --print</pre>
+<p><strong>High-risk capabilities:</strong> <code>cap_setuid</code>, <code>cap_setgid</code>, <code>cap_dac_override</code>, <code>cap_dac_read_search</code>, <code>cap_sys_admin</code>, <code>cap_net_raw</code>.</p>
+<p><strong>Deep explanation:</strong> SUID root is normal for <code>passwd</code>, <code>su</code>, <code>sudo</code>, <code>mount</code>, <code>ping</code> on some systems. The risk is <em>unexpected</em> SUID binaries or SUID on user-writable files. SGID on directories is often legitimate for shared workspaces but needs ownership review. Sticky bit protects shared directories. Capabilities split root into smaller pieces; <code>cap_setuid+ep</code> on a user-writable binary is dangerous. Do not remove SUID bits blindly on production — verify against the package manager and use change control.</p>
+
+<h3>2.5 Common Linux Security Misconfigurations</h3>
+<ol>
+<li>Excessive sudo rights or <code>NOPASSWD</code>.</li>
+<li>World-writable files and directories.</li>
+<li>Writable <code>/etc/passwd</code>, <code>/etc/shadow</code>, <code>/etc/sudoers</code>, or cron files.</li>
+<li>Unexpected SUID/SGID binaries.</li>
+<li>Dangerous capabilities.</li>
+<li>Weak permissions on SSH keys.</li>
+<li>Writable cron jobs or systemd service files.</li>
+<li>Services running as root unnecessarily.</li>
+<li>Passwordless or unused accounts.</li>
+<li>Sensitive backups or config files readable by all users.</li>
+</ol>
+<p><strong>Deep explanation:</strong> escalation usually comes from <em>configuration drift</em>, not a "broken" Linux. Someone granted broad sudo "temporarily." A backup or script is world-writable. A custom binary was given SUID or a capability and forgotten. A cron job runs a script from a writable directory. An old account stayed active. The defender's job: find these, document evidence, rate risk, recommend fixes with change control.</p>
+
+<div class="pb"></div>
+<h2>3. Practical Session — Kali Linux Defensive Audit</h2>
+
+<h3>Lab Setup</h3>
+<pre>mkdir -p ~/cbs-week5/audit
+cd ~/cbs-week5/audit</pre>
+<div class="warn"><strong>Safety:</strong> own isolated Kali VM only. Snapshot first. Save evidence to files.</div>
+
+<h3>Experiment 1 — Identity and Group Inventory</h3>
+<pre>whoami
+id
+groups
+getent passwd | awk -F: '{print $1 ":" $3 ":" $7}'
+getent group | head -50
+awk -F: '$3 == 0 {print $1 ":" $3 ":" $7}' /etc/passwd</pre>
+<p><strong>Expected:</strong> <code>whoami</code> shows your username; <code>id</code> shows UID, GID, groups; the UID 0 check should show only <code>root</code>.</p>
+<p><strong>Teaches:</strong> how Linux identifies you, how to spot extra UID 0 accounts, how to inventory privileged group membership.</p>
+<p><strong>Record:</strong> username, UID, groups, unexpected privileged groups, UID 0 accounts.</p>
+
+<h3>Experiment 2 — Sudo Policy Audit</h3>
+<pre>sudo -l
+sudo visudo -c
+sudo grep -R "NOPASSWD" /etc/sudoers /etc/sudoers.d 2>/dev/null | tee sudo-nopasswd.txt
+sudo grep -R "(ALL" /etc/sudoers /etc/sudoers.d 2>/dev/null | tee sudo-all.txt</pre>
+<p><strong>Expected:</strong> <code>sudo -l</code> lists what your user can run; <code>visudo -c</code> checks syntax; <code>NOPASSWD</code>/<code>ALL</code> may be empty on default Kali.</p>
+<p><strong>Teaches:</strong> reading sudo policy, why <code>NOPASSWD: ALL</code> is high risk, why broad <code>ALL</code> rules need review.</p>
+<p><strong>Record:</strong> sudo capabilities, any <code>NOPASSWD</code> entries, any <code>ALL</code> entries, wildcard rules.</p>
+
+<h3>Experiment 3 — Permission Math Lab</h3>
+<pre>mkdir -p ~/cbs-week5/labperms
+cd ~/cbs-week5/labperms
+touch file644 file755 file777
+chmod 644 file644
+chmod 755 file755
+chmod 777 file777
+ls -l
+stat file644 file755 file777</pre>
+<p><strong>Expected:</strong> <code>file644</code> → <code>-rw-r--r--</code>; <code>file755</code> → <code>-rwxr-xr-x</code>; <code>file777</code> → <code>-rwxrwxrwx</code>.</p>
+<p><strong>Teaches:</strong> octal↔symbolic conversion, why <code>777</code> is dangerous on sensitive files, how <code>stat</code> gives detailed metadata.</p>
+<p><strong>Cleanup:</strong> <code>rm -rf ~/cbs-week5/labperms</code></p>
+
+<h3>Experiment 4 — SUID, SGID, Sticky Bit Demo</h3>
+<pre>mkdir -p ~/cbs-week5/labbits
+cd ~/cbs-week5/labbits
+
+cp /bin/true ./true_suid_demo
+sudo chown root:root ./true_suid_demo
+sudo chmod 4755 ./true_suid_demo
+ls -l ./true_suid_demo
+
+mkdir sgid_demo
+chmod 2775 sgid_demo
+ls -ld sgid_demo
+
+mkdir sticky_demo
+chmod 1777 sticky_demo
+ls -ld sticky_demo
+
+find ~/cbs-week5/labbits -perm -4000 -ls
+find ~/cbs-week5/labbits -perm -2000 -ls
+find ~/cbs-week5/labbits -perm -1000 -ls</pre>
+<p><strong>Expected:</strong> <code>true_suid_demo</code> shows <code>rws</code> in owner-execute position; <code>sgid_demo</code> shows <code>rws</code> in group-execute position; <code>sticky_demo</code> shows <code>rwxrwxrwt</code>.</p>
+<p><strong>Teaches:</strong> what these bits look like and how <code>find -perm</code> detects them.</p>
+<p><strong>Cleanup:</strong> <code>rm -rf ~/cbs-week5/labbits</code></p>
+
+<h3>Experiment 5 — Capabilities Demo</h3>
+<pre>mkdir -p ~/cbs-week5/labcaps
+cd ~/cbs-week5/labcaps
+
+cp /bin/true ./cap_demo
+sudo setcap cap_net_raw+ep ./cap_demo
+getcap ./cap_demo
+
+sudo setcap -r ./cap_demo
+getcap ./cap_demo</pre>
+<p><strong>Expected:</strong> first <code>getcap</code> shows <code>cap_net_raw+ep</code>; after <code>-r</code>, output is empty.</p>
+<p><strong>Teaches:</strong> capabilities are file attributes granting narrow privilege without full SUID root; unexpected caps on user-writable binaries are risky.</p>
+<p><strong>Cleanup:</strong> <code>rm -rf ~/cbs-week5/labcaps</code></p>
+
+<h3>Experiment 6 — Sudoers Drop-In Lab (snapshot VM only)</h3>
+<pre>sudo useradd -m cbslab
+sudo visudo -f /etc/sudoers.d/cbs-demo</pre>
+<p>Add this line:</p>
+<pre>cbslab ALL=(ALL) NOPASSWD: /usr/bin/id</pre>
+<pre>sudo -l -U cbslab
+sudo rm /etc/sudoers.d/cbs-demo
+sudo userdel -r cbslab</pre>
+<p><strong>Expected:</strong> <code>sudo -l -U cbslab</code> shows the rule; after cleanup the rule and user are gone.</p>
+<p><strong>Teaches:</strong> how drop-in sudoers files work, why <code>NOPASSWD</code> rules must be reviewed, why cleanup is part of lab discipline.</p>
+<p><strong>Warning:</strong> never edit <code>/etc/sudoers</code> directly — always use <code>visudo</code>.</p>
+
+<h3>Experiment 7 — World-Writable Files and Directories</h3>
+<pre>sudo find / -xdev -type f -perm -0002 -ls 2>/dev/null | tee world-writable-files.txt
+sudo find / -xdev -type d -perm -0002 -ls 2>/dev/null | tee world-writable-dirs.txt</pre>
+<p><strong>Expected:</strong> <code>/tmp</code> and similar temp dirs may appear; world-writable files outside expected paths are findings.</p>
+<p><strong>Teaches:</strong> enumerating risky write permissions and distinguishing expected temp dirs from suspicious files.</p>
+<p><strong>Record:</strong> files outside <code>/tmp</code>; dirs without sticky bit; writable files in <code>/etc</code>, <code>/usr/local</code>, cron paths, service paths.</p>
+
+<h3>Experiment 8 — SUID, SGID and Capabilities System Audit</h3>
+<pre>sudo find / -xdev -type f -perm -4000 -ls 2>/dev/null | tee suid.txt
+sudo find / -xdev -type f -perm -2000 -ls 2>/dev/null | tee sgid.txt
+sudo getcap -r / 2>/dev/null | tee capabilities.txt
+capsh --print</pre>
+<p><strong>Expected:</strong> SUID binaries like <code>passwd</code>, <code>sudo</code>, <code>su</code>, <code>mount</code> may appear; unexpected SUID binaries are findings.</p>
+<p><strong>Teaches:</strong> building evidence files and comparing expected vs unexpected privileged binaries.</p>
+<p><strong>Record:</strong> expected SUID, unexpected SUID, SGID, dangerous capabilities.</p>
+<p><strong>This session: identify and document only. Do not run exploit commands.</strong></p>
+
+<h3>Experiment 9 — Cron, Services and SSH Quick Checks</h3>
+<pre>ls -la /etc/cron* /var/spool/cron/crontabs 2>/dev/null
+find /etc/cron* -type f -writable -ls 2>/dev/null
+systemctl list-units --type=service --state=running --no-pager
+ss -tulpn
+ls -la ~/.ssh 2>/dev/null</pre>
+<p><strong>Expected:</strong> cron files not writable by normal users; running services known; SSH private keys at <code>600</code>.</p>
+<p><strong>Teaches:</strong> cron and services are common persistence/escalation paths; SSH key permissions are a quick high-value check.</p>
+<p><strong>Record:</strong> writable cron files, suspicious services, listening services, SSH key permissions.</p>
+
+<h3>Experiment 10 — Optional: Lynis</h3>
+<pre>command -v lynis || sudo apt update && sudo apt install -y lynis
+sudo lynis audit system</pre>
+<p>Focus on: hardening index, warnings, suggestions, authentication and permission findings.</p>
+<p><strong>Teaches:</strong> automated auditing complements manual checks; tool output still needs human validation.</p>
+
+<div class="pb"></div>
+<h2>4. Deliverable — Linux Security Assessment Notes</h2>
+<pre>nano ~/cbs-week5/audit/linux-security-assessment.md</pre>
+<pre># Linux Security Assessment Notes
+Course: CBS Week 5 Session 1
+Date:
+Analyst:
+Host:
+Scope: Own Kali VM / authorized lab only
+Method: Manual audit + optional Lynis
+
+## 1. Identity and Groups
+Evidence:
+- whoami:
+- id:
+- groups:
+- UID 0 accounts:
+Risk:
+Fix:
+
+## 2. Sudo Policy
+Evidence:
+- sudo -l:
+- NOPASSWD findings:
+- ALL findings:
+Risk:
+Fix:
+
+## 3. Sensitive File Permissions
+Evidence:
+- /etc/passwd:
+- /etc/shadow:
+- /etc/group:
+- /etc/sudoers:
+Risk:
+Fix:
+
+## 4. World-Writable Files and Directories
+Evidence:
+- Files:
+- Directories:
+Risk:
+Fix:
+
+## 5. SUID / SGID / Capabilities
+Evidence:
+- SUID:
+- SGID:
+- Capabilities:
+Risk:
+Fix:
+
+## 6. Cron, Services, SSH
+Evidence:
+Risk:
+Fix:
+
+## 7. Summary of Findings
+| ID | Finding | Risk | Evidence | Recommended Fix |
+|---|---|---|---|---|
+| 1 |  |  |  |  |
+| 2 |  |  |  |  |
+
+## 8. Overall Risk Rating
+Critical / High / Medium / Low:
+
+## 9. Recommended Fixes
+1.
+2.
+3.
+
+## 10. Notes
+Do not apply fixes blindly. Test in lab and use change control.</pre>
+
+<h2>5. Risk Rating Rubric</h2>
+<table>
+<tr><th>Rating</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>Critical</td><td>Immediate path to root or full compromise</td><td>Extra UID 0 account; <code>NOPASSWD: ALL</code></td></tr>
+<tr><td>High</td><td>Likely escalation or sensitive data exposure</td><td>Unexpected SUID root binary; world-writable <code>/etc</code> file</td></tr>
+<tr><td>Medium</td><td>Requires chaining or limited impact</td><td>Weak SSH key perms; unused active account</td></tr>
+<tr><td>Low</td><td>Hardening gap, low direct impact</td><td>Minor permission drift</td></tr>
+</table>
+
+<h2>6. Risk and Fix Examples</h2>
+<table>
+<tr><th>Finding</th><th>Risk</th><th>Recommended Fix</th></tr>
+<tr><td>User has <code>NOPASSWD: ALL</code></td><td>Critical</td><td>Remove; use specific sudo commands and require password</td></tr>
+<tr><td>Extra UID 0 account</td><td>Critical</td><td>Investigate; remove or change UID</td></tr>
+<tr><td>World-writable file in <code>/etc</code></td><td>High</td><td>Restrict to <code>root:root 644</code> or appropriate owner</td></tr>
+<tr><td>Unexpected SUID binary</td><td>High</td><td>Verify package; remove SUID bit if not required</td></tr>
+<tr><td><code>cap_setuid+ep</code> on user-writable binary</td><td>High</td><td>Remove capability; restrict binary permissions</td></tr>
+<tr><td>Writable cron script</td><td>High</td><td>Set owner root, permissions <code>700</code>/<code>600</code></td></tr>
+<tr><td>Private SSH key readable by others</td><td>High</td><td><code>chmod 600 ~/.ssh/id_*</code></td></tr>
+<tr><td>Unused account with active password</td><td>Medium</td><td>Lock with <code>usermod -L</code> after approval</td></tr>
+</table>
+
+<h2>7. Key Takeaway</h2>
+<p>Privilege escalation is not just "run a tool." It is:</p>
+<ol>
+<li><strong>Enumerate</strong> users, groups, sudo, permissions, SUID/SGID, capabilities, cron, services.</li>
+<li><strong>Understand</strong> why each finding matters.</li>
+<li><strong>Document evidence</strong>.</li>
+<li><strong>Recommend least-privilege fixes</strong>.</li>
+<li><strong>Test safely</strong> in an authorized lab.</li>
+</ol>
+<p><strong>Next session:</strong> Windows Privilege Escalation — Session 2.</p>
+
+</body></html>

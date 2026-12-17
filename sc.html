@@ -1,0 +1,137 @@
+import random
+
+# Scores
+userwins = 0
+pcwins = 0
+draws = 0
+
+
+# 1. Computer Choice
+def computer_choice():
+    return random.choice(["Rock", "Paper", "Scissors"])
+
+
+# 2. User Choice
+def user_choice():
+    while True:
+        player_choice = input(
+            "Choose Rock, Paper, or Scissors: "
+        ).strip().title()
+
+        if player_choice not in ["Rock", "Paper", "Scissors"]:
+            print("Invalid entry. Please choose Rock, Paper, or Scissors.")
+            continue
+
+        return player_choice
+
+
+# 3. Determine Winner
+def determine_winner(pc_choice, player_choice):
+    global pcwins, userwins, draws
+
+    print(f"You chose {player_choice}. The computer chose {pc_choice}.")
+
+    if player_choice == pc_choice:
+        draws += 1
+        return "It's a draw!"
+
+    elif (
+        (player_choice == "Rock" and pc_choice == "Scissors")
+        or (player_choice == "Scissors" and pc_choice == "Paper")
+        or (player_choice == "Paper" and pc_choice == "Rock")
+    ):
+        userwins += 1
+        return "You win this round!"
+
+    else:
+        pcwins += 1
+        return "The computer wins this round!"
+
+
+# 4. Play Game
+def play():
+    global userwins, pcwins, draws
+
+    # Reset scores for a new game
+    userwins = 0
+    pcwins = 0
+    draws = 0
+
+    player_name = input("Enter player name: ").strip()
+
+    if not player_name:
+        player_name = "Player"
+
+    print(
+        f"\nHello, {player_name}! "
+        "Welcome to ROCK, PAPER, SCISSORS!"
+    )
+
+    # Choose the number of rounds
+    while True:
+        try:
+            rounds = int(
+                input("How many rounds would you like to play (3-9)?: ")
+            )
+
+            if 3 <= rounds <= 9:
+                break
+
+            print("You are only allowed to play 3-9 rounds.")
+
+        except ValueError:
+            print("Please enter a whole number from 3 to 9.")
+
+    # Play each round
+    for round_number in range(1, rounds + 1):
+        print(f"\nRound {round_number}")
+
+        pc = computer_choice()
+        player = user_choice()
+
+        result = determine_winner(pc, player)
+
+        print(result)
+
+        print(
+            f"Score — {player_name}: {userwins} | "
+            f"Computer: {pcwins} | Draws: {draws}"
+        )
+
+    # Display final scores
+    print("\n--- FINAL SCORES ---")
+    print(f"{player_name}: {userwins} win(s)")
+    print(f"Computer: {pcwins} win(s)")
+    print(f"Draws: {draws}")
+
+    # Announce the overall winner
+    if userwins > pcwins:
+        print(f"Congratulations, {player_name}! You won the game!")
+
+    elif pcwins > userwins:
+        print("The computer won the game. Better luck next time!")
+
+    else:
+        print("The game ended in a tie!")
+
+    # Play again
+    while True:
+        again = input(
+            "\nWould you like to play again? (yes/no): "
+        ).strip().lower()
+
+        if again in ("yes", "y"):
+            return True
+
+        elif again in ("no", "n"):
+            print(f"Thanks for playing, {player_name}!")
+            return False
+
+        else:
+            print("Please enter yes or no.")
+
+
+# 5. Start Game
+if __name__ == "__main__":
+    while play():
+        pass

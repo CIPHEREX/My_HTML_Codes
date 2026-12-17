@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Lumy Signature Cutz | Premium African Barbershop</title>
+
+  <meta name="description" content="Experience premium Nigerian haircuts, African fades, waves, beard grooming and signature styles at Lumy Signature Cutz. Book on WhatsApp.">
+
+  <meta name="theme-color" content="#07110b">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #07100a;
+      --dark: #0c1710;
+      --card: #122119;
+      --green: #08783e;
+      --green-light: #20c875;
+      --white: #f7fff9;
+      --muted: #a4b5aa;
+      --border: rgba(32, 200, 117, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: "Montserrat", sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    section {
+      scroll-margin-top: 85px;
+    }
+
+    .section-padding {
+      padding: 100px 8%;
+    }
+
+    /* LOADER */
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--black);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-logo {
+      font-size: 3.5rem;
+      font-weight: 900;
+      letter-spacing: 5px;
+    }
+
+    .loader-logo span {
+      color: var(--green-light);
+    }
+
+    #loader p {
+      color: var(--muted);
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      margin-top: 12px;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      min-height: 90px;
+      padding: 15px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(7, 16, 10, 0.97);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      line-height: 1.2;
+    }
+
+    .logo span {
+      color: var(--green-light);
+    }
+
+    .logo small {
+      display: block;
+      font-size: 0.55rem;
+      letter-spacing: 4px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .navbar nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .navbar nav a {
+      color: #e0e9e2;
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .navbar nav a:hover {
+      color: var(--green-light);
+    }
+
+    .navbar nav .nav-book {
+      color: white;
+      background: var(--green);
+      padding: 12px 20px;
+    }
+
+    .menu-toggle {
+      display: none;
+      color: var(--green-light);
+      border: 1px solid var(--border);
+      background: transparent;
+      padding: 7px 12px;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    /* BUTTONS */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 25px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      border: 1px solid transparent;
+      transition: transform 0.3s, background 0.3s, color 0.3s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+    }
+
+    .btn-green {
+      color: white;
+      background: linear-gradient(135deg, var(--green-light), var(--green));
+    }
+
+    .btn-green:hover {
+      background: #159d57;
+    }
+
+    .btn-outline {
+      color: white;
+      border-color: rgba(255, 255, 255, 0.4);
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-outline:hover {
+      color: var(--black);
+      background: white;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 690px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 90px 8%;
+      overflow: hidden;
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      background-image: url("https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=2000&q=90");
+      background-size: cover;
+      background-position: center 35%;
+      animation: heroZoom 12s ease-in-out infinite alternate;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(3, 12, 6, 0.96) 0%,
+          rgba(3, 12, 6, 0.82) 45%,
+          rgba(3, 12, 6, 0.25) 100%
+        ),
+        linear-gradient(0deg, var(--black), transparent 25%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      display: block;
+      color: var(--green-light);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 1.05;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span,
+    .section-heading h2 span,
+    .intro h2 span,
+    .about-content h2 span,
+    .cta h2 span {
+      color: var(--green-light);
+    }
+
+    .hero-content > p {
+      color: #e0e8e1;
+      font-size: 0.95rem;
+      max-width: 480px;
+      margin: 25px 0 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 35px;
+      margin-top: 65px;
+      padding-top: 25px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-stats div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-stats strong {
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      color: var(--green-light);
+    }
+
+    .hero-stats small {
+      color: #b5c1b8;
+      font-size: 0.65rem;
+      margin-top: 5px;
+    }
+
+    .hero-side-text {
+      position: absolute;
+      right: 25px;
+      top: 50%;
+      writing-mode: vertical-rl;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.6rem;
+      letter-spacing: 5px;
+    }
+
+    /* INTRO */
+
+    .intro {
+      text-align: center;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .intro h2,
+    .section-heading h2,
+    .about-content h2,
+    .cta h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      line-height: 1.2;
+    }
+
+    .intro > p {
+      max-width: 650px;
+      margin: 25px auto 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* SECTION HEADINGS */
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-heading > p {
+      color: var(--muted);
+      margin-top: 12px;
+      font-size: 0.85rem;
+    }
+
+    /* SERVICES */
+
+    .services {
+      background: var(--dark);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.4s, border-color 0.4s;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--green-light);
+    }
+
+    .service-image {
+      height: 270px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-image img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s;
+    }
+
+    .service-card:hover .service-image img {
+      transform: scale(1.08);
+    }
+
+    .service-number {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--green);
+      color: white;
+      padding: 5px 10px;
+      font-size: 0.7rem;
+      font-weight: 900;
+    }
+
+    .service-info {
+      padding: 25px;
+    }
+
+    .service-info h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.5rem;
+    }
+
+    .service-info p {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin: 12px 0 20px;
+    }
+
+    .text-link {
+      font-size: 0.65rem;
+      color: var(--green-light);
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    /* GALLERY */
+
+    .gallery {
+      background: var(--black);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 270px;
+      gap: 18px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      background: var(--card);
+    }
+
+    .gallery-tall {
+      grid-row: span 2;
+    }
+
+    .gallery-item img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s, filter 0.8s;
+    }
+
+    .gallery-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.95),
+        transparent 65%
+      );
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.09);
+      filter: brightness(1.12);
+    }
+
+    .gallery-item figcaption {
+      position: absolute;
+      z-index: 2;
+      left: 22px;
+      bottom: 22px;
+    }
+
+    .gallery-item figcaption span {
+      font-size: 0.6rem;
+      color: var(--green-light);
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+
+    .gallery-item figcaption h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.5rem;
+      margin-top: 5px;
+    }
+
+    .gallery-note {
+      margin-top: 25px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    /* ABOUT */
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 80px;
+      background: var(--dark);
+    }
+
+    .about-image {
+      height: 570px;
+      position: relative;
+    }
+
+    .about-image img {
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(20%);
+    }
+
+    .image-badge {
+      position: absolute;
+      right: -25px;
+      bottom: 35px;
+      width: 125px;
+      height: 125px;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      outline: 6px solid rgba(32, 200, 117, 0.2);
+    }
+
+    .image-badge span {
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+    }
+
+    .image-badge strong {
+      font-size: 1.5rem;
+    }
+
+    .about-content > p {
+      color: var(--muted);
+      margin: 22px 0;
+      font-size: 0.87rem;
+    }
+
+    .about-content .btn {
+      margin-top: 10px;
+    }
+
+    /* CALL TO ACTION */
+
+    .cta {
+      text-align: center;
+      background:
+        linear-gradient(rgba(3, 12, 6, 0.9), rgba(3, 12, 6, 0.93)),
+        url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1600&q=85")
+        center/cover;
+    }
+
+    .cta h2 {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .cta p {
+      color: #d0dbd2;
+      margin: 20px 0 30px;
+    }
+
+    /* BOOKING */
+
+    .booking {
+      background: var(--dark);
+    }
+
+    .booking-form {
+      max-width: 850px;
+      margin: auto;
+      padding: 40px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #e0e9e2;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      color: var(--white);
+      background: #09110c;
+      border: 1px solid #34483a;
+      border-radius: 0;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--green-light);
+    }
+
+    .form-group select option {
+      background: var(--dark);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #8a9a8e;
+      font-size: 0.8rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+    }
+
+    .form-note {
+      text-align: center;
+      margin-top: 15px;
+      color: var(--muted);
+      font-size: 0.68rem;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      padding: 65px 8% 20px;
+      text-align: center;
+      background: #040905;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-logo {
+      display: inline-block;
+    }
+
+    .footer > p {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin: 20px 0 10px;
+    }
+
+    .footer-contact {
+      color: var(--green-light);
+      font-size: 0.8rem;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #233127;
+      margin-top: 40px;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: #9aa89d;
+      font-size: 0.7rem;
+    }
+
+    .developer-credit span {
+      color: var(--green-light);
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    /* WHATSAPP BUTTON */
+
+    .whatsapp-float {
+      position: fixed;
+      right: 25px;
+      bottom: 25px;
+      z-index: 900;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #25d366;
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 900;
+      box-shadow: 0 5px 25px rgba(37, 211, 102, 0.3);
+      transition: transform 0.3s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+
+    /* ANIMATIONS */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes heroZoom {
+      from {
+        transform: scale(1);
+      }
+
+      to {
+        transform: scale(1.06);
+      }
+    }
+
+    /* TABLET */
+
+    @media (max-width: 1000px) {
+      .section-padding {
+        padding: 80px 6%;
+      }
+
+      .navbar {
+        padding: 15px 6%;
+      }
+
+      .navbar nav {
+        gap: 18px;
+      }
+
+      .service-grid {
+        gap: 15px;
+      }
+
+      .service-image {
+        height: 220px;
+      }
+
+      .about {
+        gap: 45px;
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 760px) {
+      .navbar {
+        min-height: 78px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .navbar nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 15px 6% 25px;
+        background: #07100a;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .navbar nav.open {
+        display: flex;
+      }
+
+      .navbar nav a {
+        padding: 13px 0;
+      }
+
+      .navbar nav .nav-book {
+        text-align: center;
+        margin-top: 10px;
+        padding: 12px;
+      }
+
+      .hero {
+        min-height: 680px;
+        padding: 75px 6%;
+      }
+
+      .hero-overlay {
+        background:
+          linear-gradient(
+            90deg,
+            rgba(3, 12, 6, 0.94),
+            rgba(3, 12, 6, 0.58)
+          ),
+          linear-gradient(0deg, var(--black), transparent 30%);
+      }
+
+      .hero h1 {
+        font-size: clamp(2.8rem, 11vw, 4.5rem);
+      }
+
+      .hero-side-text {
+        display: none;
+      }
+
+      .hero-stats {
+        gap: 18px;
+        margin-top: 45px;
+      }
+
+      .hero-stats strong {
+        font-size: 0.6rem;
+      }
+
+      .hero-stats small {
+        font-size: 0.55rem;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .service-image {
+        height: 300px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 230px;
+        gap: 12px;
+      }
+
+      .gallery-tall {
+        grid-row: span 1;
+      }
+
+      .gallery-item figcaption {
+        left: 12px;
+        bottom: 12px;
+      }
+
+      .gallery-item figcaption h3 {
+        font-size: 1.05rem;
+      }
+
+      .gallery-item figcaption span {
+        font-size: 0.5rem;
+        letter-spacing: 1px;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .about-image {
+        height: 400px;
+        margin-right: 15px;
+      }
+
+      .image-badge {
+        right: -15px;
+        width: 100px;
+        height: 100px;
+      }
+
+      .booking-form {
+        padding: 25px 18px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .footer-bottom {
+        justify-content: center;
+        flex-direction: column;
+      }
+    }
+
+    /* SMALL MOBILE */
+
+    @media (max-width: 420px) {
+      .section-padding {
+        padding: 65px 5%;
+      }
+
+      .logo {
+        font-size: 1.1rem;
+      }
+
+      .logo small {
+        font-size: 0.45rem;
+        letter-spacing: 3px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+
+      .hero-stats {
+        gap: 12px;
+      }
+
+      .hero-stats strong {
+        font-size: 0.52rem;
+      }
+
+      .hero-stats small {
+        font-size: 0.48rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 300px;
+      }
+
+      .about-image {
+        height: 330px;
+      }
+
+      .whatsapp-float {
+        right: 15px;
+        bottom: 15px;
+        width: 52px;
+        height: 52px;
+      }
+    }
+
+    /* ACCESSIBILITY */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOADER -->
+
+  <div id="loader">
+    <div class="loader-logo">LS<span>C.</span></div>
+    <p>PREPARING YOUR EXPERIENCE</p>
+  </div>
+
+  <!-- NAVIGATION -->
+
+  <header class="navbar">
+    <a href="#home" class="logo">
+      LUMY <span>SIGNATURE</span>
+      <small>CUTZ &amp; GROOMING</small>
+    </a>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="navMenu"
+      type="button"
+    >
+      ☰
+    </button>
+
+    <nav id="navMenu">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Haircuts</a>
+      <a href="#about">About</a>
+      <a href="#booking" class="nav-book">Book Now ↗</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+      <div class="hero-image"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content reveal">
+        <span class="eyebrow">✦ AFRICAN STYLE. PREMIUM FINISH. ✦</span>
+
+        <h1>
+          YOUR STYLE.<br>
+          YOUR <span>SIGNATURE.</span>
+        </h1>
+
+        <p>
+          From sharp Nigerian low cuts to flawless skin fades,
+          we deliver precision, confidence and a fresh look
+          that speaks for itself.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#booking" class="btn btn-green">
+            BOOK YOUR CUT ↗
+          </a>
+
+          <a href="#gallery" class="btn btn-outline">
+            EXPLORE HAIRCUTS
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <strong>PRECISION</strong>
+            <small>Every single cut</small>
+          </div>
+
+          <div>
+            <strong>AFRICAN STYLE</strong>
+            <small>Made for your look</small>
+          </div>
+
+          <div>
+            <strong>FRESH FINISH</strong>
+            <small>Confidence guaranteed</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-side-text">LUMY SIGNATURE CUTZ</div>
+    </section>
+
+    <!-- INTRO -->
+
+    <section class="intro section-padding reveal">
+      <span class="eyebrow">WELCOME TO THE STANDARD</span>
+
+      <h2>
+        A FRESH CUT.<br>
+        A <span>NEW ENERGY.</span>
+      </h2>
+
+      <p>
+        Your haircut is part of your identity. We combine
+        modern barbering techniques with African grooming
+        styles to give you a clean, confident finish.
+      </p>
+    </section>
+
+    <!-- SERVICES -->
+
+    <section class="services section-padding" id="services">
+      <div class="section-heading reveal">
+        <span class="eyebrow">WHAT WE DO</span>
+        <h2>OUR <span>SERVICES</span></h2>
+        <p>Professional barbering with attention to every detail.</p>
+      </div>
+
+      <div class="service-grid">
+
+        <article class="service-card reveal">
+          <div class="service-image">
+            <img
+              src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85"
+              alt="Professional barber at work"
+              loading="lazy"
+            >
+            <span class="service-number">01</span>
+          </div>
+
+          <div class="service-info">
+            <h3>Signature Low Cut</h3>
+            <p>A clean, stylish everyday cut with a sharp finish.</p>
+            <a href="#booking" class="text-link" data-service="Signature Low Cut">
+              BOOK THIS SERVICE ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-image">
+            <img
+              src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85"
+              alt="Barber working on a fade haircut"
+              loading="lazy"
+            >
+            <span class="service-number">02</span>
+          </div>
+
+          <div class="service-info">
+            <h3>Skin Fade</h3>
+            <p>Precise blending, clean sides and a professional finish.</p>
+            <a href="#booking" class="text-link" data-service="Skin Fade">
+              BOOK THIS SERVICE ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-image">
+            <img
+              src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=85"
+              alt="Modern men's haircut"
+              loading="lazy"
+            >
+            <span class="service-number">03</span>
+          </div>
+
+          <div class="service-info">
+            <h3>Afro Fade</h3>
+            <p>Natural texture, carefully blended sides and a crisp shape.</p>
+            <a href="#booking" class="text-link" data-service="Afro Fade">
+              BOOK THIS SERVICE ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-image">
+            <img
+              src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=85"
+              alt="Men's grooming and haircut"
+              loading="lazy"
+            >
+            <span class="service-number">04</span>
+          </div>
+
+          <div class="service-info">
+            <h3>Waves &amp; Low Cut</h3>
+            <p>A neat low cut with a polished, well-maintained finish.</p>
+            <a href="#booking" class="text-link" data-service="Waves and Low Cut">
+              BOOK THIS SERVICE ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-image">
+            <img
+              src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?auto=format&fit=crop&w=900&q=85"
+              alt="Creative men's hairstyle"
+              loading="lazy"
+            >
+            <span class="service-number">05</span>
+          </div>
+
+          <div class="service-info">
+            <h3>Creative Hair Designs</h3>
+            <p>Distinctive patterns and custom designs for your style.</p>
+            <a href="#booking" class="text-link" data-service="Creative Hair Designs">
+              BOOK THIS SERVICE ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-image">
+            <img
+              src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85"
+              alt="Professional beard grooming"
+              loading="lazy"
+            >
+            <span class="service-number">06</span>
+          </div>
+
+          <div class="service-info">
+            <h3>Beard Sculpting</h3>
+            <p>Clean lines and carefully shaped facial hair.</p>
+            <a href="#booking" class="text-link" data-service="Beard Sculpting">
+              BOOK THIS SERVICE ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- HAIRCUT GALLERY -->
+
+    <section class="gallery section-padding" id="gallery">
+      <div class="section-heading reveal">
+        <span class="eyebrow">THE SIGNATURE LOOK</span>
+        <h2>OUR <span>HAIRCUTS</span></h2>
+        <p>Explore styles that keep you looking fresh and confident.</p>
+      </div>
+
+      <div class="gallery-grid">
+
+        <figure class="gallery-item gallery-tall reveal">
+          <img
+            src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=85"
+            alt="Modern barbering style"
+            loading="lazy"
+          >
+          <figcaption>
+            <span>01 / CLASSIC</span>
+            <h3>Signature Cut</h3>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85"
+            alt="Skin fade haircut"
+            loading="lazy"
+          >
+          <figcaption>
+            <span>02 / CLEAN</span>
+            <h3>Skin Fade</h3>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85"
+            alt="Barber shop styling"
+            loading="lazy"
+          >
+          <figcaption>
+            <span>03 / PREMIUM</span>
+            <h3>Fresh Finish</h3>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=85"
+            alt="Men's grooming style"
+            loading="lazy"
+          >
+          <figcaption>
+            <span>04 / MODERN</span>
+            <h3>Sharp Details</h3>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?auto=format&fit=crop&w=900&q=85"
+            alt="Modern men's hairstyle"
+            loading="lazy"
+          >
+          <figcaption>
+            <span>05 / SIGNATURE</span>
+            <h3>Your Style</h3>
+          </figcaption>
+        </figure>
+
+      </div>
+
+      <p class="gallery-note">
+        Images are illustrative. Actual haircut results depend on the selected style.
+      </p>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="about section-padding" id="about">
+      <div class="about-image reveal">
+        <img
+          src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=85"
+          alt="Professional barber shop"
+          loading="lazy"
+        >
+
+        <div class="image-badge">
+          <span>THE</span>
+          <strong>LUMY</strong>
+          <span>STANDARD</span>
+        </div>
+      </div>
+
+      <div class="about-content reveal">
+        <span class="eyebrow">ABOUT OUR BRAND</span>
+
+        <h2>
+          MORE THAN A CUT.<br>
+          IT'S A <span>SIGNATURE.</span>
+        </h2>
+
+        <p>
+          At Lumy Signature Cutz, we believe every haircut should
+          reflect your personality. Our focus is on precision,
+          attention to detail and a clean finish.
+        </p>
+
+        <p>
+          Whether you prefer a classic Nigerian low cut, a modern
+          fade or a creative hairstyle, our goal is to help you
+          leave looking fresh and feeling confident.
+        </p>
+
+        <a href="#booking" class="btn btn-green">
+          BOOK YOUR EXPERIENCE ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta section-padding reveal">
+      <span class="eyebrow">YOUR NEXT LOOK STARTS HERE</span>
+
+      <h2>
+        READY FOR YOUR NEXT<br>
+        <span>SIGNATURE CUT?</span>
+      </h2>
+
+      <p>
+        Choose your style and send your appointment request through WhatsApp.
+      </p>
+
+      <a href="#booking" class="btn btn-green">
+        BOOK AN APPOINTMENT ↗
+      </a>
+    </section>
+
+    <!-- BOOKING FORM -->
+
+    <section class="booking section-padding" id="booking">
+      <div class="section-heading reveal">
+        <span class="eyebrow">LET'S GET YOU FRESH</span>
+        <h2>BOOK YOUR <span>CUT</span></h2>
+        <p>Complete the form below to request an appointment.</p>
+      </div>
+
+      <form class="booking-form reveal" id="bookingForm">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="customerName">Full Name *</label>
+
+            <input
+              type="text"
+              id="customerName"
+              name="name"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="customerPhone">Phone Number *</label>
+
+            <input
+              type="tel"
+              id="customerPhone"
+              name="phone"
+              placeholder="Enter your phone number"
+              autocomplete="tel"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="service">Choose Your Haircut *</label>
+
+            <select id="service" name="service" required>
+              <option value="">Select a service</option>
+              <option value="Signature Low Cut">Signature Low Cut</option>
+              <option value="Skin Fade">Skin Fade</option>
+              <option value="Afro Fade">Afro Fade</option>
+              <option value="Waves and Low Cut">Waves and Low Cut</option>
+              <option value="Creative Hair Designs">Creative Hair Designs</option>
+              <option value="Beard Sculpting">Beard Sculpting</option>
+              <option value="Haircut and Beard">Haircut and Beard</option>
+              <option value="Other / Custom Style">Other / Custom Style</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="bookingDate">Preferred Date *</label>
+
+            <input
+              type="date"
+              id="bookingDate"
+              name="date"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bookingTime">Preferred Time *</label>
+
+            <input
+              type="time"
+              id="bookingTime"
+              name="time"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="location">Preferred Location</label>
+
+            <input
+              type="text"
+              id="location"
+              name="location"
+              placeholder="Enter your area"
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Additional Details</label>
+
+          <textarea
+            id="message"
+            name="message"
+            rows="4"
+            placeholder="Describe your preferred haircut or design..."
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-green submit-btn">
+          CONTINUE TO WHATSAPP ↗
+        </button>
+
+        <p class="form-note">
+          Your booking request will open in WhatsApp for confirmation.
+          Your appointment is not confirmed until the barber responds.
+        </p>
+
+      </form>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+    <a href="#home" class="logo footer-logo">
+      LUMY <span>SIGNATURE</span>
+      <small>CUTZ &amp; GROOMING</small>
+    </a>
+
+    <p>
+      African style. Premium grooming. A signature finish.
+    </p>
+
+    <a
+      class="footer-contact"
+      href="https://wa.me/2349042950082"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      WhatsApp: +234 904 295 0082
+    </a>
+
+    <div class="footer-bottom">
+      <p>
+        &copy; <span id="year"></span> Lumy Signature Cutz.
+        All rights reserved.
+      </p>
+
+      <p class="developer-credit">
+        Made by <span>CYPHER X</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/2349042950082?text=Hello%20Lumy%20Signature%20Cutz%2C%20I%20want%20to%20book%20a%20haircut."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Book through WhatsApp"
+  >
+    WA
+  </a>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+    "use strict";
+
+    // BUSINESS WHATSAPP NUMBER
+    // International format without the plus sign.
+    const WHATSAPP_NUMBER = "2349042950082";
+
+    // LOADING SCREEN
+    window.addEventListener("load", () => {
+      const loader = document.getElementById("loader");
+
+      if (loader) {
+        setTimeout(() => {
+          loader.classList.add("hidden");
+        }, 500);
+      }
+    });
+
+    // MOBILE NAVIGATION
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    if (menuToggle && navMenu) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navMenu.classList.toggle("open");
+
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen ? "Close navigation" : "Open navigation"
+        );
+
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+      });
+
+      navMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navMenu.classList.remove("open");
+
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.setAttribute("aria-label", "Open navigation");
+          menuToggle.textContent = "☰";
+        });
+      });
+
+      document.addEventListener("click", (event) => {
+        if (
+          !navMenu.contains(event.target) &&
+          !menuToggle.contains(event.target)
+        ) {
+          navMenu.classList.remove("open");
+
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.setAttribute("aria-label", "Open navigation");
+          menuToggle.textContent = "☰";
+        }
+      });
+    }
+
+    // REVEAL ELEMENTS ON SCROLL
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries, currentObserver) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12
+        }
+      );
+
+      revealElements.forEach((element) => {
+        observer.observe(element);
+      });
+    } else {
+      revealElements.forEach((element) => {
+        element.classList.add("visible");
+      });
+    }
+
+    // AUTOMATIC FOOTER YEAR
+    const yearElement = document.getElementById("year");
+
+    if (yearElement) {
+      yearElement.textContent = new Date().getFullYear();
+    }
+
+    // PREVENT PAST BOOKING DATES
+    const bookingDate = document.getElementById("bookingDate");
+
+    function getLocalDateString() {
+      const today = new Date();
+
+      const year = today.getFullYear();
+      const month = String(today.getMonth() + 1).padStart(2, "0");
+      const day = String(today.getDate()).padStart(2, "0");
+
+      return `${year}-${month}-${day}`;
+    }
+
+    if (bookingDate) {
+      bookingDate.min = getLocalDateString();
+    }
+
+    // SERVICE QUICK SELECTION
+    document.querySelectorAll("[data-service]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const serviceSelect = document.getElementById("service");
+
+        if (!serviceSelect) {
+          return;
+        }
+
+        const requestedService = link.dataset.service;
+
+        const matchingOption = Array.from(serviceSelect.options).find(
+          (option) => option.value === requestedService
+        );
+
+        if (matchingOption) {
+          serviceSelect.value = matchingOption.value;
+        }
+      });
+    });
+
+    // WHATSAPP BOOKING
+    const bookingForm = document.getElementById("bookingForm");
+
+    if (bookingForm) {
+      bookingForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (!bookingForm.reportValidity()) {
+          return;
+        }
+
+        const name = document
+          .getElementById("customerName")
+          .value.trim();
+
+        const phone = document
+          .getElementById("customerPhone")
+          .value.trim();
+
+        const service = document
+          .getElementById("service")
+          .value;
+
+        const date = document
+          .getElementById("bookingDate")
+          .value;
+
+        const time = document
+          .getElementById("bookingTime")
+          .value;
+
+        const location = document
+          .getElementById("location")
+          .value.trim();
+
+        const message = document
+          .getElementById("message")
+          .value.trim();
+
+        if (!name || !phone || !service || !date || !time) {
+          alert("Please complete all required fields.");
+          return;
+        }
+
+        // Validate the selected date.
+        const today = getLocalDateString();
+
+        if (date < today) {
+          alert("Please choose today or a future date.");
+          bookingDate.min = today;
+          return;
+        }
+
+        // Format the appointment date.
+        const formattedDate = new Date(
+          `${date}T12:00:00`
+        ).toLocaleDateString("en-NG", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+
+        // Create the booking message.
+        const bookingMessage = [
+          "Hello Lumy Signature Cutz!",
+          "",
+          "I would like to request a haircut appointment.",
+          "",
+          `Name: ${name}`,
+          `Phone: ${phone}`,
+          `Service: ${service}`,
+          `Preferred date: ${formattedDate}`,
+          `Preferred time: ${time}`,
+          `Location: ${location || "Not specified"}`,
+          `Additional details: ${message || "None"}`,
+          "",
+          "Please confirm whether this appointment slot is available.",
+          "",
+          "Thank you!"
+        ].join("\n");
+
+        // Generate the WhatsApp booking link.
+        const whatsappURL =
+          `https://wa.me/${WHATSAPP_NUMBER}?text=` +
+          encodeURIComponent(bookingMessage);
+
+        // Open WhatsApp in a new tab.
+        const whatsappWindow = window.open(
+          whatsappURL,
+          "_blank"
+        );
+
+        // Fallback if the browser blocks the new tab.
+        if (!whatsappWindow) {
+          window.location.href = whatsappURL;
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

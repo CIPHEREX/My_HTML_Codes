@@ -1,0 +1,953 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NALZER | Hacker Simulator</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Share+Tech+Mono&display=swap');
+
+:root {
+    --cyan: #00f5ff;
+    --green: #00ff88;
+    --red: #ff4655;
+    --bg: #03070c;
+    --panel: #09131e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--cyan);
+    font-family: 'Share Tech Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        transparent 3px,
+        #00f5ff05 4px
+    );
+    pointer-events: none;
+    z-index: 5;
+}
+
+#boot {
+    position: fixed;
+    inset: 0;
+    background: #020609;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: left;
+    padding: 25px;
+}
+
+.boot-text {
+    width: min(600px, 100%);
+    line-height: 2;
+    color: var(--green);
+}
+
+.boot-title {
+    font-family: Orbitron;
+    font-size: 30px;
+    margin-bottom: 25px;
+    color: var(--cyan);
+}
+
+#app {
+    display: none;
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 22px;
+    border: 1px solid #16475a;
+    background: #08121b;
+    box-shadow: 0 0 25px #00f5ff12;
+}
+
+.logo {
+    font-family: Orbitron;
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: white;
+}
+
+.subtitle {
+    font-size: 10px;
+    color: #6a9aa8;
+    margin-top: 6px;
+}
+
+.online {
+    color: var(--green);
+    font-size: 12px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid #12394a;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.panel h3 {
+    font-family: Orbitron;
+    font-size: 12px;
+    margin-bottom: 17px;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.stat {
+    margin-bottom: 18px;
+}
+
+.stat small {
+    display: block;
+    color: #7598a7;
+    margin-bottom: 7px;
+}
+
+.stat strong {
+    color: var(--green);
+    font-size: 22px;
+}
+
+.bar {
+    height: 6px;
+    background: #162b36;
+    margin-top: 8px;
+}
+
+.bar div {
+    height: 100%;
+    width: 0;
+    background: var(--cyan);
+    transition: .5s;
+}
+
+.menu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 9px;
+    padding: 12px;
+    background: #0c1d29;
+    border: 1px solid #164052;
+    color: var(--cyan);
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.menu button:hover {
+    background: #123445;
+    border-color: var(--cyan);
+}
+
+.terminal {
+    background: #03090e;
+    border: 1px solid #16475a;
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+}
+
+.terminal-head {
+    background: #0b1c28;
+    padding: 13px;
+    border-bottom: 1px solid #16475a;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+#output {
+    flex: 1;
+    min-height: 350px;
+    max-height: 440px;
+    overflow-y: auto;
+    padding: 20px;
+    line-height: 1.8;
+    color: #a5fbd0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.output-line {
+    margin-bottom: 8px;
+}
+
+.user-line {
+    color: var(--cyan);
+}
+
+.error {
+    color: var(--red);
+}
+
+.success {
+    color: var(--green);
+}
+
+.input-box {
+    display: flex;
+    padding: 15px;
+    gap: 10px;
+    background: #091721;
+    border-top: 1px solid #16475a;
+}
+
+.prompt {
+    color: var(--green);
+    white-space: nowrap;
+}
+
+#command {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.run {
+    background: var(--cyan);
+    border: none;
+    padding: 10px 18px;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.run:hover {
+    background: white;
+}
+
+.mission-card {
+    margin-top: 18px;
+    padding: 20px;
+    background: #09131e;
+    border: 1px solid #16475a;
+}
+
+.mission-card h3 {
+    font-family: Orbitron;
+    font-size: 13px;
+    color: white;
+    margin-bottom: 12px;
+}
+
+#missionText {
+    color: #9cb7c5;
+    line-height: 1.7;
+}
+
+.mission-list {
+    margin-top: 15px;
+}
+
+.mission-item {
+    padding: 12px;
+    border-bottom: 1px solid #17313c;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.completed {
+    color: var(--green);
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: #496875;
+    font-size: 11px;
+}
+
+@media(max-width: 750px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .input-box {
+        flex-wrap: wrap;
+    }
+
+    .prompt {
+        display: none;
+    }
+}
+
+@media(max-width: 450px) {
+    .sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    #app {
+        padding: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BOOT SCREEN -->
+
+<div id="boot">
+    <div class="boot-title">NALZER SYSTEM</div>
+    <div class="boot-text" id="bootText"></div>
+</div>
+
+<div id="app">
+
+<header>
+    <div>
+        <div class="logo">NΛLZER <span>SIM</span></div>
+        <div class="subtitle">
+            NETWORK INTELLIGENCE & SECURITY SIMULATOR
+        </div>
+    </div>
+
+    <div class="online">
+        ● SIMULATION ONLINE
+    </div>
+</header>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="panel">
+        <h3>PLAYER PROFILE</h3>
+
+        <div class="stat">
+            <small>OPERATIVE</small>
+            <strong>TRAINEE</strong>
+        </div>
+
+        <div class="stat">
+            <small>LEVEL</small>
+            <strong id="level">01</strong>
+        </div>
+
+        <div class="stat">
+            <small>EXPERIENCE</small>
+            <strong id="xp">0 XP</strong>
+            <div class="bar">
+                <div id="xpBar"></div>
+            </div>
+        </div>
+
+        <div class="stat">
+            <small>MISSIONS</small>
+            <strong id="missionCount">0/5</strong>
+        </div>
+    </div>
+
+    <div class="panel menu">
+        <h3>CONTROL PANEL</h3>
+
+        <button onclick="showHelp()">⌘ COMMAND HELP</button>
+        <button onclick="showMissions()">◈ MISSIONS</button>
+        <button onclick="showStatus()">◉ SYSTEM STATUS</button>
+        <button onclick="showAchievements()">★ ACHIEVEMENTS</button>
+        <button onclick="clearTerminal()">⌫ CLEAR TERMINAL</button>
+        <button onclick="restartGame()">↻ RESTART GAME</button>
+    </div>
+
+</aside>
+
+<!-- MAIN TERMINAL -->
+
+<main>
+
+    <div class="terminal">
+
+        <div class="terminal-head">
+            <span>ROOT@NALZER: SIMULATION</span>
+            <span>LOCAL MODE</span>
+        </div>
+
+        <div id="output">
+            <div class="output-line success">
+                NALZER SIMULATOR INITIALIZED.
+            </div>
+
+            <div class="output-line">
+                Welcome, trainee.
+            </div>
+
+            <div class="output-line">
+                This is a fictional training environment.
+            </div>
+
+            <div class="output-line">
+                Type help to see available commands.
+            </div>
+        </div>
+
+        <div class="input-box">
+            <span class="prompt">trainee@nalzer:~$</span>
+
+            <input
+                type="text"
+                id="command"
+                placeholder="Enter command..."
+                autocomplete="off"
+            >
+
+            <button class="run" onclick="executeCommand()">
+                RUN
+            </button>
+        </div>
+
+    </div>
+
+    <div class="mission-card">
+        <h3>ACTIVE MISSION</h3>
+
+        <div id="missionText">
+            Welcome to NALZER Academy.
+            Complete your training missions to earn XP.
+        </div>
+
+        <div class="mission-list" id="missionList"></div>
+    </div>
+
+</main>
+</div>
+
+<footer>
+    NALZER SIMULATOR © 2026 |
+    BUILT FOR EDUCATIONAL ENTERTAINMENT
+</footer>
+
+</div>
+
+<script>
+
+/* =========================
+   GAME DATA
+========================= */
+
+let xp = 0;
+
+let completed = [];
+
+let achievements = [];
+
+const missions = [
+    {
+        name: "System Discovery",
+        command: "scan",
+        xp: 20
+    },
+    {
+        name: "File Inspection",
+        command: "inspect",
+        xp: 20
+    },
+    {
+        name: "Code Analysis",
+        command: "analyze",
+        xp: 20
+    },
+    {
+        name: "Message Decoding",
+        command: "decode",
+        xp: 20
+    },
+    {
+        name: "Final Verification",
+        command: "verify",
+        xp: 20
+    }
+];
+
+const output = document.getElementById("output");
+const input = document.getElementById("command");
+
+
+/* =========================
+   BOOT ANIMATION
+========================= */
+
+const bootLines = [
+    "[OK] Loading NALZER interface...",
+    "[OK] Initializing simulation engine...",
+    "[OK] Loading fictional mission database...",
+    "[OK] Initializing trainee profile...",
+    "[OK] Security training environment ready.",
+    "",
+    "WELCOME TO NALZER."
+];
+
+let bootIndex = 0;
+
+function boot() {
+    const bootText = document.getElementById("bootText");
+
+    if (bootIndex < bootLines.length) {
+        bootText.innerHTML += bootLines[bootIndex] + "<br>";
+
+        bootIndex++;
+
+        setTimeout(boot, 350);
+    } else {
+        setTimeout(() => {
+            document.getElementById("boot").style.display = "none";
+            document.getElementById("app").style.display = "block";
+            input.focus();
+            updateDashboard();
+        }, 800);
+    }
+}
+
+boot();
+
+
+/* =========================
+   TERMINAL OUTPUT
+========================= */
+
+function print(text, type = "") {
+
+    const line = document.createElement("div");
+
+    line.className = "output-line " + type;
+
+    line.textContent = text;
+
+    output.appendChild(line);
+
+    output.scrollTop = output.scrollHeight;
+}
+
+function clearTerminal() {
+    output.innerHTML = "";
+
+    print("Terminal cleared.");
+    print("NALZER simulation remains active.");
+}
+
+
+/* =========================
+   PLAYER DASHBOARD
+========================= */
+
+function updateDashboard() {
+
+    const level = Math.floor(xp / 100) + 1;
+
+    document.getElementById("xp").textContent = xp + " XP";
+
+    document.getElementById("level").textContent =
+        String(level).padStart(2, "0");
+
+    document.getElementById("missionCount").textContent =
+        completed.length + "/5";
+
+    document.getElementById("xpBar").style.width =
+        (xp % 100) + "%";
+
+    updateMissionList();
+}
+
+function updateMissionList() {
+
+    const list = document.getElementById("missionList");
+
+    list.innerHTML = "";
+
+    missions.forEach((mission, index) => {
+
+        const done = completed.includes(mission.command);
+
+        const item = document.createElement("div");
+
+        item.className = "mission-item";
+
+        const name = document.createElement("span");
+        name.textContent = (index + 1) + ". " + mission.name;
+
+        const status = document.createElement("span");
+        status.textContent = done ? "COMPLETED ✓" : mission.xp + " XP";
+        status.className = done ? "completed" : "";
+
+        item.append(name, status);
+
+        list.appendChild(item);
+    });
+}
+
+
+/* =========================
+   MISSION SYSTEM
+========================= */
+
+function completeMission(command) {
+
+    const mission = missions.find(m => m.command === command);
+
+    if (!mission) return false;
+
+    if (completed.includes(command)) {
+
+        print("MISSION ALREADY COMPLETED.", "error");
+
+        return false;
+    }
+
+    const previousLevel = Math.floor(xp / 100) + 1;
+
+    completed.push(command);
+
+    xp += mission.xp;
+
+    print("MISSION COMPLETED: " + mission.name, "success");
+
+    print("+" + mission.xp + " XP EARNED.", "success");
+
+    if (Math.floor(xp / 100) + 1 > previousLevel) {
+        print("LEVEL UP! NEW LEVEL UNLOCKED.", "success");
+    }
+
+    if (completed.length === 5) {
+
+        achievements.push("NALZER GRADUATE");
+
+        print("ALL TRAINING MISSIONS COMPLETED!", "success");
+
+        document.getElementById("missionText").textContent =
+            "Congratulations! You have completed NALZER Academy.";
+    }
+
+    updateDashboard();
+
+    return true;
+}
+
+
+/* =========================
+   COMMAND HELP
+========================= */
+
+function showHelp() {
+
+    print(`
+AVAILABLE COMMANDS
+
+help       - Show command guide
+scan       - Start fictional system discovery
+inspect    - Inspect fictional file
+analyze    - Analyze training code
+decode     - Decode secret message
+verify     - Complete final verification
+missions   - Display missions
+status     - Display player status
+achievements - Display achievements
+about      - About NALZER
+clear      - Clear terminal
+
+All commands operate inside this simulation.
+`, "success");
+}
+
+function showMissions() {
+
+    print("NALZER TRAINING MISSIONS:");
+
+    missions.forEach((mission, i) => {
+
+        const done = completed.includes(mission.command);
+
+        print(
+            (i + 1) + ". " +
+            mission.name +
+            " - " +
+            (done ? "COMPLETED" : "PENDING")
+        );
+    });
+}
+
+function showStatus() {
+
+    print(`
+SYSTEM STATUS: ONLINE
+PLAYER: TRAINEE
+LEVEL: ${Math.floor(xp / 100) + 1}
+XP: ${xp}
+MISSIONS COMPLETED: ${completed.length}/5
+ACHIEVEMENTS: ${achievements.length}
+MODE: FICTIONAL SIMULATION
+`, "success");
+}
+
+function showAchievements() {
+
+    print("PLAYER ACHIEVEMENTS:");
+
+    if (achievements.length === 0) {
+
+        print("No achievements unlocked yet.");
+
+        return;
+    }
+
+    achievements.forEach(a => {
+        print("★ " + a, "success");
+    });
+}
+
+
+/* =========================
+   MISSION COMMANDS
+========================= */
+
+function runMission(command) {
+
+    if (command === "scan") {
+
+        print("Starting fictional system discovery...");
+
+        print("Checking simulated environment...");
+
+        print("One fictional device discovered: CYBER-01");
+
+        print("Simulation only. No real network was scanned.");
+
+        completeMission("scan");
+
+    }
+
+    else if (command === "inspect") {
+
+        if (!completed.includes("scan")) {
+            print("Complete the scan mission first.", "error");
+            return;
+        }
+
+        print("Opening fictional training file...");
+
+        print("FILE: training_note.txt");
+
+        print("CONTENTS: The next clue is hidden in the word NALZER.");
+
+        completeMission("inspect");
+
+    }
+
+    else if (command === "analyze") {
+
+        if (!completed.includes("inspect")) {
+            print("Complete file inspection first.", "error");
+            return;
+        }
+
+        print("Analyzing fictional training code...");
+
+        print("Pattern discovered: N-A-L-Z-E-R");
+
+        print("Training pattern successfully identified.");
+
+        completeMission("analyze");
+
+    }
+
+    else if (command === "decode") {
+
+        if (!completed.includes("analyze")) {
+            print("Complete code analysis first.", "error");
+            return;
+        }
+
+        print("Decoding fictional training message...");
+
+        print("MESSAGE: WELCOME TO NALZER ACADEMY.");
+
+        completeMission("decode");
+
+    }
+
+    else if (command === "verify") {
+
+        if (!completed.includes("decode")) {
+            print("Complete all previous missions first.", "error");
+            return;
+        }
+
+        print("Running final training verification...");
+
+        print("All fictional mission records verified.");
+
+        completeMission("verify");
+
+    }
+}
+
+
+/* =========================
+   COMMAND ENGINE
+========================= */
+
+function executeCommand() {
+
+    const command = input.value.trim().toLowerCase();
+
+    if (!command) return;
+
+    print("trainee@nalzer:~$ " + command, "user-line");
+
+    input.value = "";
+
+    if (command === "help") {
+        showHelp();
+    }
+
+    else if (command === "missions") {
+        showMissions();
+    }
+
+    else if (command === "status") {
+        showStatus();
+    }
+
+    else if (command === "achievements") {
+        showAchievements();
+    }
+
+    else if (command === "about") {
+
+        print(`
+NALZER HACKER SIMULATOR
+VERSION: 2.0
+ENGINE: HTML / CSS / JAVASCRIPT
+MODE: OFFLINE
+PURPOSE: CYBERSECURITY EDUCATION
+`, "success");
+
+    }
+
+    else if (command === "clear") {
+        clearTerminal();
+    }
+
+    else if (missions.some(m => m.command === command)) {
+        runMission(command);
+    }
+
+    else {
+
+        print(
+            "UNKNOWN COMMAND. TYPE help TO VIEW COMMANDS.",
+            "error"
+        );
+
+    }
+
+    updateDashboard();
+
+}
+
+
+/* =========================
+   KEYBOARD SUPPORT
+========================= */
+
+input.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        executeCommand();
+    }
+
+});
+
+
+/* =========================
+   RESTART GAME
+========================= */
+
+function restartGame() {
+
+    if (!confirm("Restart NALZER training? Your current progress will reset.")) {
+        return;
+    }
+
+    xp = 0;
+
+    completed = [];
+
+    achievements = [];
+
+    output.innerHTML = "";
+
+    print("NALZER SIMULATOR RESTARTED.", "success");
+
+    print("Welcome back, trainee.");
+
+    document.getElementById("missionText").textContent =
+        "Welcome to NALZER Academy. Complete your training missions to earn XP.";
+
+    updateDashboard();
+
+    input.focus();
+}
+
+</script>
+
+</body>
+</html>

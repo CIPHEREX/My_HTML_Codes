@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17090c">
+<title>ELLA | Cakes & Catering</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pink:#ff247b;--gold:#ffc95c;--dark:#17090c;--cream:#fff7f4}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:#241014;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{width:100%;display:block;object-fit:cover}
+header{background:#17090cf5;color:white;padding:17px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:100;border-bottom:1px solid #ffc95c35;backdrop-filter:blur(15px)}
+.logo{font-family:'Playfair Display',serif;font-size:30px;color:#ff4d96;font-weight:bold;line-height:1}
+.logo small{display:block;color:white;font:700 9px 'DM Sans';letter-spacing:3px;margin-top:7px}
+nav{display:flex;gap:23px;align-items:center}
+nav a{font-size:13px;transition:.3s}
+nav a:hover{color:#ff4d96}
+.order-btn,.btn{display:inline-block;border:0;border-radius:30px;padding:14px 22px;background:linear-gradient(100deg,#ff247b,#ff5b9e);color:white;font-weight:800;font-size:13px;transition:.3s;cursor:pointer}
+.order-btn:hover,.btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px #ff247b55}
+.menu-toggle{display:none;background:none;color:white;border:0;font-size:27px;cursor:pointer}
+.hero{min-height:610px;padding:65px 7%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px;background:radial-gradient(ellipse at 80% 50%,#59221f,#17090c 65%);color:white;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:350px;height:350px;background:#ff247b25;filter:blur(90px);border-radius:50%;right:8%;top:10%;animation:glow 5s infinite alternate}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:3px;margin-bottom:18px}
+.script{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-size:35px}
+h1{font-size:clamp(48px,6vw,78px);line-height:1.02;letter-spacing:-3px;margin:5px 0 22px;animation:rise 1s}
+h1 em,h2 em{font-family:'Playfair Display',serif;color:#ff5b9e}
+.hero p.description{line-height:1.9;color:#ddc9ce;max-width:480px;margin-bottom:25px}
+.buttons{display:flex;gap:13px;flex-wrap:wrap}
+.btn.outline{background:transparent;border:1px solid #ffffff75}
+.hero-art{height:420px;position:relative;display:grid;place-items:center}
+.hero-cake{width:78%;height:360px;border-radius:180px 180px 25px 25px;overflow:hidden;border:2px solid #ffc95c99;box-shadow:0 20px 60px #0008;animation:float 5s ease-in-out infinite;position:relative;z-index:1}
+.hero-cake img{height:100%;transition:transform .7s}
+.hero-cake:hover img{transform:scale(1.08)}
+.floating{position:absolute;z-index:3;background:#fff8f0;color:#241014;padding:14px 17px;border-radius:14px;box-shadow:0 10px 30px #0007;animation:float 4s infinite}
+.floating.one{top:12px;left:0;transform:rotate(-6deg)}
+.floating.two{bottom:16px;right:0;animation-delay:-2s}
+.floating strong,.floating small{display:block}
+.floating strong{font-size:13px}.floating small{font-size:11px;margin-top:5px;color:#9b6877}
+.hero-bottom{position:absolute;bottom:0;left:0;width:100%;border-top:1px solid #ffffff25;padding:15px;display:flex;justify-content:center;gap:24px;color:#f5d8d6;font-size:10px;font-weight:bold;letter-spacing:2px}
+.hero-bottom span:nth-child(even){color:var(--gold)}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);padding:27px 6%;background:white;gap:20px}
+.benefit{display:flex;align-items:center;justify-content:center;gap:12px}
+.benefit b{font-size:26px;color:var(--pink)}
+.benefit strong,.benefit small{display:block}
+.benefit strong{font-size:13px}.benefit small{font-size:11px;color:#927c82;margin-top:4px}
+section.content{padding:90px 7%}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:35px}
+.section-heading h2,.about h2,.cta h2{font-family:'Playfair Display',serif;font-size:clamp(35px,4vw,52px);line-height:1.12}
+.section-heading>p{max-width:350px;color:#8e7c80;font-size:14px;line-height:1.8}
+.pink{color:#e51b69}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:white;border-radius:17px;overflow:hidden;border:1px solid #f1e1e5;box-shadow:0 10px 35px #45131c0a;transition:.4s}
+.card:hover{transform:translateY(-9px);box-shadow:0 20px 40px #45131c1b}
+.card-image{height:220px;overflow:hidden;position:relative}
+.card-image img{height:100%;transition:.6s}
+.card:hover img{transform:scale(1.09)}
+.tag{position:absolute;top:12px;left:12px;background:#fff5f7;color:#bb1556;border-radius:30px;padding:7px 10px;font-size:9px;font-weight:bold}
+.card-info{padding:18px}
+.card-info h3{font-family:'Playfair Display',serif;font-size:19px;margin-bottom:8px}
+.card-info p{color:#907d82;font-size:12px;line-height:1.7}
+.card-info a{display:inline-block;margin-top:14px;color:#ed1d70;font-size:12px;font-weight:bold}
+.center{text-align:center;margin-top:35px}
+.about{background:#1b0a0d;color:white;padding:90px 9%;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.about-image{height:440px;border-radius:180px 180px 20px 20px;overflow:hidden;border:2px solid #ff247b75}
+.about-image img{height:100%;transition:.7s}
+.about-image:hover img{transform:scale(1.05)}
+.about p:not(.eyebrow){font-size:14px;color:#cdbcc0;line-height:1.9;margin:20px 0}
+.signature{font-family:'Playfair Display',serif;color:#ff5b9e;font-style:italic;font-size:24px}
+.gallery-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:210px 210px;gap:15px}
+.gallery-item{position:relative;overflow:hidden;border-radius:15px}
+.gallery-item img{height:100%;transition:.6s}
+.gallery-item:hover img{transform:scale(1.1)}
+.gallery-item:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#17090ce8)}
+.gallery-item span{position:absolute;z-index:1;bottom:17px;left:17px;color:white;font-family:'Playfair Display',serif;font-size:20px}
+.gallery-item.tall{grid-row:span 2}
+.gallery-item.wide{grid-column:2/4}
+.quote{text-align:center;padding:45px 7%;background:#ffe5ee;font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,37px)}
+.quote em{color:#ed1d70}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{background:white;border:1px solid #f1e1e5;border-radius:15px;padding:25px}
+.stars{color:#f3ad2f;letter-spacing:4px;margin-bottom:15px}
+.review p{font-family:'Playfair Display',serif;line-height:1.8;font-size:16px}
+.review small{display:block;color:#a18d92;margin-top:18px;font-family:'DM Sans';font-size:11px}
+.cta{background:radial-gradient(ellipse at 50% 0%,#70243a,#1c090d 70%);color:white;text-align:center;padding:85px 7%;position:relative;overflow:hidden}
+.cta h2{margin-bottom:18px}
+.cta p{color:#dbc6cb;line-height:1.8;margin:0 auto 25px}
+.cta .btn{margin-bottom:18px}
+.cta small{display:block;color:#bca7ad;font-size:11px;letter-spacing:1px}
+footer{background:#100608;color:white;padding:35px 7% 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px}
+footer p{color:#bca9ae;font-size:12px}
+footer .links{display:flex;gap:18px;font-size:12px}
+footer .bottom{width:100%;border-top:1px solid #ffffff20;padding-top:17px;color:#9d898f;font-size:11px;display:flex;justify-content:space-between}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+#backTop{position:fixed;right:20px;bottom:20px;width:43px;height:43px;border:0;border-radius:50%;background:var(--pink);color:white;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:30}
+#backTop.show{opacity:1;pointer-events:auto}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes glow{to{transform:scale(1.2);opacity:.45}}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1000px){nav{gap:12px}.products{grid-template-columns:repeat(2,1fr)}.card-image{height:260px}.hero{padding-left:5%;padding-right:5%}}
+@media(max-width:760px){
+ header{padding:15px 5%;gap:12px}.menu-toggle{display:block}nav{display:none;position:absolute;top:70px;left:0;right:0;background:#17090c;padding:18px 7%;flex-direction:column;align-items:stretch;gap:0}nav.open{display:flex}nav a{padding:13px 0}.order-btn{font-size:11px;padding:12px}
+ .hero{grid-template-columns:1fr;padding:55px 7% 70px}.hero-art{height:360px}.hero-cake{height:300px;width:70%}.floating.two{right:-2%}
+ .hero-bottom{gap:10px;font-size:8px;letter-spacing:1px}.benefits{grid-template-columns:repeat(2,1fr);padding:25px 6%}.benefit{justify-content:flex-start}
+ section.content{padding:65px 6%}.section-heading{display:block}.section-heading>p{margin-top:15px}.products{gap:12px}.card-image{height:190px}.card-info{padding:13px}.card-info h3{font-size:16px}
+ .about{grid-template-columns:1fr;padding:65px 8%;gap:35px}.about-image{height:350px;width:90%;margin:auto}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:180px 160px 160px}.gallery-item.tall{grid-row:span 2}.gallery-item.wide{grid-column:1/3}
+ .reviews{grid-template-columns:1fr}.review p{font-size:17px}.bottom{gap:12px;flex-direction:column}
+}
+@media(max-width:400px){.logo{font-size:25px}.order-btn{font-size:0}.order-btn:after{content:"Order ↗";font-size:12px}.products{grid-template-columns:1fr}.card-image{height:230px}.hero-bottom{gap:6px;font-size:7px}.buttons .btn{width:100%;text-align:center}}
+</style>
+</head>
+
+<body>
+<header>
+  <a class="logo" href="#home">ELLA<small>CAKES & CATERING</small></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#menu">Our Menu</a>
+    <a href="#about">About Ella</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="#contact" class="order-btn">Order Now ↗</a>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy reveal">
+    <div class="eyebrow">✦ YOUR HAPPY PLACE FOR TREATS</div>
+    <div class="script">Freshly baked,</div>
+    <h1>Made to make<br><em>you smile.</em></h1>
+    <p class="description">Beautiful cakes, golden meat pies and irresistible treats made fresh for everyday cravings and unforgettable celebrations.</p>
+    <div class="buttons">
+      <a href="#contact" class="btn">Order something sweet ↗</a>
+      <a href="#menu" class="btn outline">Explore our menu ↓</a>
+    </div>
+    <div style="display:flex;gap:13px;align-items:center;margin-top:32px;color:#f5dadd;font-size:12px">
+      <span style="font-size:28px;color:#ffc95c">♡</span><span>Made with love<br><small style="color:#bca9ae">For every moment</small></span>
+      <span style="font-size:28px;color:#ffc95c;margin-left:15px">✦</span><span>Freshly prepared<br><small style="color:#bca9ae">Every single time</small></span>
+    </div>
+  </div>
+  <div class="hero-art reveal">
+    <div class="hero-cake"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=90" alt="Beautiful chocolate celebration cake"></div>
+    <div class="floating one">✦ BAKED FRESH<small>JUST FOR YOU</small></div>
+    <div class="floating two">♡<strong>A little sweetness</strong><small>goes a long way</small></div>
+  </div>
+  <div class="hero-bottom"><span>CAKES</span><span>✦</span><span>MEAT PIES</span><span>✦</span><span>PASTRIES</span><span>✦</span><span>HAPPY MOMENTS</span></div>
+</section>
+
+<section class="benefits">
+  <div class="benefit"><b>♡</b><div><strong>Made with love</strong><small>Care in every creation</small></div></div>
+  <div class="benefit"><b>✧</b><div><strong>Freshly prepared</strong><small>Deliciousness you can taste</small></div></div>
+  <div class="benefit"><b>✿</b><div><strong>Custom orders</strong><small>Your idea, baked beautifully</small></div></div>
+  <div class="benefit"><b>↗</b><div><strong>Every occasion</strong><small>Parties and celebrations</small></div></div>
+</section>
+
+<section class="content" id="menu">
+  <div class="section-heading reveal">
+    <div><div class="eyebrow pink">A LITTLE SOMETHING FOR EVERY CRAVING</div><h2>Our <em>specialties</em></h2></div>
+    <p>From sweet celebrations to savoury bites, find your next favourite right here.</p>
+  </div>
+  <div class="products">
+    <article class="card reveal"><div class="card-image"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85" alt="Celebration cake"><span class="tag">CUSTOM MADE</span></div><div class="card-info"><h3>Celebration Cakes</h3><p>Birthdays, weddings and beautiful milestones.</p><a href="#contact" data-order="Celebration Cakes">ORDER CAKE ↗</a></div></article>
+    <article class="card reveal"><div class="card-image"><img src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=700&q=85" alt="Golden meat pies"><span class="tag">CUSTOMER FAVOURITE</span></div><div class="card-info"><h3>Meat Pies</h3><p>Flaky pastry with a rich, savoury filling.</p><a href="#contact" data-order="Meat Pies">ORDER MEAT PIES ↗</a></div></article>
+    <article class="card reveal"><div class="card-image"><img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=700&q=85" alt="Cupcakes"><span class="tag">SWEET LITTLE JOYS</span></div><div class="card-info"><h3>Cupcakes & Treats</h3><p>Colourful, cute and made to brighten your day.</p><a href="#contact" data-order="Cupcakes and Treats">ORDER CUPCAKES ↗</a></div></article>
+    <article class="card reveal"><div class="card-image"><img src="https://images.unsplash.com/photo-1612203985729-70726954388c?auto=format&fit=crop&w=700&q=85" alt="Assorted pastries"><span class="tag">PERFECT FOR SHARING</span></div><div class="card-info"><h3>Pastries & Small Chops</h3><p>Tasty bites for guests, parties and gatherings.</p><a href="#contact" data-order="Pastries and Small Chops">ORDER TREATS ↗</a></div></article>
+  </div>
+  <div class="center"><a href="#contact" class="btn">Let's plan your order ↗</a></div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-image reveal"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=85" alt="Baking preparation in a kitchen"></div>
+  <div class="reveal"><div class="eyebrow pink">A PASSION FOR GOOD FOOD</div><h2>Every treat tells<br>a <em>sweet story.</em></h2>
+    <p>At ELLA Cakes & Catering, we believe the best moments deserve something delicious. From thoughtfully decorated cakes to freshly baked meat pies and tasty treats, every order is made with care and a passion for bringing people together.</p>
+    <p>Whether you're celebrating a milestone or simply treating yourself, let's make the moment extra special.</p>
+    <a href="#contact" class="btn">Let's create something lovely ↗</a>
+    <div class="signature" style="margin-top:22px">Made with love, ELLA ♡</div>
+  </div>
+</section>
+
+<section class="content" id="gallery">
+  <div class="section-heading reveal"><div><div class="eyebrow pink">A FEAST FOR YOUR EYES</div><h2>Fresh from <em>our kitchen</em></h2></div><p>Good food deserves a little admiration before the first bite.</p></div>
+  <div class="gallery-grid">
+    <div class="gallery-item tall reveal"><img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=85" alt="Cake dessert"><span>Sweet moments</span></div>
+    <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=600&q=85" alt="Cupcakes"><span>Little treats</span></div>
+    <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1603532648955-039310d9ed75?auto=format&fit=crop&w=600&q=85" alt="Pastries"><span>Freshly baked</span></div>
+    <div class="gallery-item wide reveal"><img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=900&q=85" alt="Beautiful decorated cake"><span>Made for celebrations</span></div>
+  </div>
+</section>
+
+<div class="quote">“Good food. Bright moments. <em>Beautiful memories.</em>” ♡</div>
+
+<section class="content" id="reviews">
+  <div class="section-heading reveal"><div><div class="eyebrow pink">KIND WORDS, HAPPY HEARTS</div><h2>Love from <em>our customers</em></h2></div><p>Your celebrations and kind words mean the world to us.</p></div>
+  <div class="reviews">
+    <article class="review reveal"><div class="stars">★★★★★</div><p>“The cake looked beautiful and tasted even better. It made our celebration extra special!”</p><small>— Happy customer · Celebration cake</small></article>
+    <article class="review reveal"><div class="stars">★★★★★</div><p>“Those meat pies were so tasty and flaky. Everyone wanted another one!”</p><small>— Happy customer · Meat pie order</small></article>
+    <article class="review reveal"><div class="stars">★★★★★</div><p>“Beautiful presentation, lovely treats and such a thoughtful touch. Highly recommend!”</p><small>— Happy customer · Party treats</small></article>
+  </div>
+  <p style="text-align:center;color:#a18d92;font-size:11px;margin-top:17px">Sample reviews — replace these with real customer feedback.</p>
+</section>
+
+<section class="cta" id="contact">
+  <div class="eyebrow">YOUR NEXT DELICIOUS MOMENT STARTS HERE</div>
+  <h2>Got a craving or<br>a <em>celebration coming up?</em></h2>
+  <p>Tell us what you're dreaming of. We'll help you make it delicious.</p>
+  <a href="#" id="whatsappOrder" class="btn">Order with WhatsApp ↗</a>
+  <small>Custom cakes · Meat pies · Pastries · Event treats</small>
+</section>
+</main>
+
+<footer>
+  <a class="logo" href="#home">ELLA<small>CAKES & CATERING</small></a>
+  <p>Freshly baked, beautifully made, always from the heart.</p>
+  <div class="links"><a href="#menu">Menu</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#contact">Order</a></div>
+  <div class="bottom"><span>© <span id="year"></span> ELLA Cakes & Catering</span><span>Made with ♡ and a little extra sweetness.</span></div>
+</footer>
+
+<button id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const nav = document.getElementById("nav");
+
+menuToggle.addEventListener("click", () => {
+  nav.classList.toggle("open");
+  menuToggle.textContent = nav.classList.contains("open") ? "✕" : "☰";
+});
+
+nav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    menuToggle.textContent = "☰";
+  });
+});
+
+// Smooth scroll reveal animations
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.12});
+
+document.querySelectorAll(".reveal").forEach((item, index) => {
+  item.style.transitionDelay = (index % 4) * 80 + "ms";
+  observer.observe(item);
+});
+
+// Back-to-top button
+const backTop = document.getElementById("backTop");
+window.addEventListener("scroll", () => {
+  backTop.classList.toggle("show", window.scrollY > 400);
+});
+backTop.addEventListener("click", () => {
+  window.scrollTo({top: 0, behavior: "smooth"});
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// IMPORTANT: Replace this sample number with ELLA's real WhatsApp number.
+// Example format: 2348012345678 — country code and digits only.
+const ELLA_WHATSAPP_NUMBER = "2340000000000";
+
+function orderOnWhatsApp(item = "") {
+  const message = encodeURIComponent(
+    "Hello ELLA! I would like to order " +
+    (item ? item : "from your menu") +
+    ". Please send me your prices and available options."
+  );
+  return "https://wa.me/" + ELLA_WHATSAPP_NUMBER + "?text=" + message;
+}
+
+document.getElementById("whatsappOrder").href = orderOnWhatsApp();
+
+document.querySelectorAll("[data-order]").forEach(link => {
+  link.href = orderOnWhatsApp(link.dataset.order);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080808">
+
+    <meta name="description"
+          content="Lumi Signature Cutz — professional haircuts, clean fades, hair treatments and grooming services in Badagry, Lagos.">
+
+    <title>Lumi Signature Cutz | Premium Barbershop</title>
+
+    <style>
+        /* =========================
+           GLOBAL SETTINGS
+        ========================= */
+
+        :root {
+            --black: #080808;
+            --dark: #111111;
+            --gold: #d4af37;
+            --light-gold: #f5d76e;
+            --white: #ffffff;
+            --grey: #b8b8b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .gold {
+            color: var(--gold);
+        }
+
+        .section {
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(28px, 5vw, 42px);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-heading p {
+            color: var(--grey);
+            margin-top: 10px;
+        }
+
+        .gold-line {
+            width: 75px;
+            height: 3px;
+            background: var(--gold);
+            margin: 15px auto;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(8, 8, 8, 0.97);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+        }
+
+        .navbar {
+            min-height: 85px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .brand-text h1 {
+            font-family: Georgia, serif;
+            font-size: 19px;
+            color: var(--gold);
+            line-height: 1.3;
+        }
+
+        .brand-text p {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-book {
+            background: var(--gold);
+            color: #080808 !important;
+            padding: 11px 17px;
+            border-radius: 4px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* =========================
+           HERO SECTION
+        ========================= */
+
+        .hero {
+            min-height: 680px;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0, 0, 0, 0.96) 0%,
+                    rgba(0, 0, 0, 0.82) 48%,
+                    rgba(0, 0, 0, 0.30) 100%
+                ),
+                url("main-photo.jpg") center 35% / cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 680px;
+            padding: 90px 0;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 7px 14px;
+            letter-spacing: 3px;
+            font-size: 11px;
+            margin-bottom: 25px;
+        }
+
+        .hero h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.05;
+            text-transform: uppercase;
+        }
+
+        .hero h2 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            max-width: 510px;
+            color: #dddddd;
+            margin: 25px 0;
+            font-size: 16px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 23px;
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 13px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: #080808;
+        }
+
+        .btn-gold:hover {
+            background: var(--light-gold);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            color: var(--gold);
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: #080808;
+        }
+
+        /* =========================
+           QUICK INFORMATION
+        ========================= */
+
+        .info-strip {
+            background: #151515;
+            border-top: 1px solid #332a13;
+            border-bottom: 1px solid #332a13;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .info-item {
+            text-align: center;
+            padding: 28px 15px;
+            border-right: 1px solid #292929;
+        }
+
+        .info-item:last-child {
+            border-right: none;
+        }
+
+        .info-item strong {
+            display: block;
+            color: var(--gold);
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .info-item span {
+            color: var(--grey);
+            font-size: 12px;
+        }
+
+        /* =========================
+           ABOUT SECTION
+        ========================= */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #443719;
+        }
+
+        .about-image::after {
+            content: "";
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: -15px;
+            bottom: -15px;
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            z-index: -1;
+        }
+
+        .about-text h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(30px, 4vw, 45px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--grey);
+            margin-bottom: 18px;
+        }
+
+        .about-points {
+            list-style: none;
+            margin: 25px 0;
+        }
+
+        .about-points li {
+            margin-bottom: 12px;
+        }
+
+        .about-points li::before {
+            content: "✓";
+            color: var(--gold);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* =========================
+           SERVICES
+        ========================= */
+
+        .services-section {
+            background: #101010;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .service-card {
+            background: #171717;
+            padding: 30px 24px;
+            border: 1px solid #302818;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 23px;
+            margin-bottom: 20px;
+            border-radius: 50%;
+        }
+
+        .service-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: var(--grey);
+            font-size: 13px;
+        }
+
+        .service-note {
+            text-align: center;
+            margin-top: 35px;
+            color: var(--grey);
+            font-size: 13px;
+        }
+
+        /* =========================
+           PHOTO GALLERY
+        ========================= */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-card {
+            position: relative;
+            overflow: hidden;
+            background: #151515;
+            border-radius: 6px;
+            border: 1px solid #332a13;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .gallery-caption {
+            padding: 17px;
+            background: #151515;
+        }
+
+        .gallery-caption h3 {
+            color: var(--gold);
+            font-size: 15px;
+        }
+
+        .gallery-caption p {
+            color: var(--grey);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* =========================
+           PROMOTIONAL BANNER
+        ========================= */
+
+        .promo {
+            padding: 70px 20px;
+            text-align: center;
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.86),
+                    rgba(0, 0, 0, 0.90)
+                ),
+                url("haircut-3.jpg") center / cover no-repeat;
+            border-top: 1px solid #463817;
+            border-bottom: 1px solid #463817;
+        }
+
+        .promo h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(28px, 5vw, 46px);
+            margin-bottom: 15px;
+        }
+
+        .promo p {
+            color: #dddddd;
+            margin-bottom: 25px;
+        }
+
+        /* =========================
+           BOOKING SECTION
+        ========================= */
+
+        .booking-section {
+            background: #111111;
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 45px;
+        }
+
+        .booking-information h3 {
+            color: var(--gold);
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .booking-information p {
+            color: var(--grey);
+            margin-bottom: 20px;
+        }
+
+        .contact-detail {
+            padding: 16px 0;
+            border-bottom: 1px solid #303030;
+        }
+
+        .contact-detail strong {
+            display: block;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
+        .booking-form {
+            background: #191919;
+            border: 1px solid #3a3018;
+            border-radius: 6px;
+            padding: 30px;
+        }
+
+        .booking-form h3 {
+            color: var(--gold);
+            margin-bottom: 22px;
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 13px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #383838;
+            background: #0b0b0b;
+            color: white;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .booking-form .btn {
+            width: 100%;
+            border: none;
+        }
+
+        .form-note {
+            font-size: 11px;
+            color: var(--grey);
+            margin-top: 12px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #050505;
+            border-top: 1px solid #443719;
+            padding: 45px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 35px;
+            margin-bottom: 35px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .footer-brand h3 {
+            color: var(--gold);
+            font-family: Georgia, serif;
+        }
+
+        .footer-column p {
+            color: var(--grey);
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .footer-column h4 {
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 9px;
+            font-size: 13px;
+            color: var(--grey);
+        }
+
+        .footer-column a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #252525;
+            color: #888888;
+            font-size: 12px;
+        }
+
+        /* =========================
+           FLOATING WHATSAPP BUTTON
+        ========================= */
+
+        .whatsapp-float {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 999;
+            background: #25d366;
+            color: #071b0e;
+            padding: 14px 18px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .whatsapp-float:hover {
+            background: #54ed8a;
+        }
+
+        /* =========================
+           BACK TO TOP
+        ========================= */
+
+        .back-to-top {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            width: 42px;
+            height: 42px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: var(--gold);
+            color: #080808;
+            border-radius: 50%;
+            font-size: 20px;
+            z-index: 998;
+        }
+
+        .back-to-top.show {
+            display: flex;
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 85px;
+                left: 0;
+                right: 0;
+                background: #0b0b0b;
+                border-bottom: 1px solid #443719;
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 15px 5%;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                padding: 12px 0;
+            }
+
+            .nav-book {
+                display: inline-block;
+                text-align: center;
+            }
+
+            .hero {
+                min-height: 600px;
+                background-position: 58% center;
+            }
+
+            .about-grid,
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                max-width: 600px;
+                margin: auto;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 580px) {
+
+            .container {
+                width: 92%;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .brand img {
+                width: 48px;
+                height: 48px;
+            }
+
+            .brand-text h1 {
+                font-size: 14px;
+            }
+
+            .brand-text p {
+                font-size: 8px;
+            }
+
+            .navbar {
+                min-height: 75px;
+            }
+
+            .nav-links {
+                top: 75px;
+            }
+
+            .hero {
+                min-height: 600px;
+                background-position: 57% center;
+            }
+
+            .hero-content {
+                padding: 70px 0;
+            }
+
+            .hero h2 {
+                font-size: 43px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-item {
+                border-right: none;
+                border-bottom: 1px solid #292929;
+                padding: 20px 10px;
+            }
+
+            .info-item:last-child {
+                border-bottom: none;
+            }
+
+            .about-image img {
+                height: 350px;
+            }
+
+            .services-grid,
+            .gallery-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-card img {
+                height: 340px;
+            }
+
+            .booking-form {
+                padding: 22px;
+            }
+
+            .whatsapp-float {
+                right: 12px;
+                bottom: 12px;
+                padding: 12px 14px;
+                font-size: 11px;
+            }
+
+            .back-to-top {
+                left: 12px;
+                bottom: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER AND NAVIGATION
+    ========================= -->
+
+    <header>
+        <div class="container navbar">
+
+            <a href="#home" class="brand">
+
+                <img
+                    src="ls-logo.jpg"
+                    alt="LS Logo"
+                >
+
+                <div class="brand-text">
+                    <h1>LUMI SIGNATURE CUTZ</h1>
+                    <p>STYLE • SHARPNESS • CONFIDENCE</p>
+                </div>
+
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="#home">Home</a></li>
+
+                <li><a href="#about">About</a></li>
+
+                <li><a href="#services">Services</a></li>
+
+                <li><a href="#gallery">Gallery</a></li>
+
+                <li><a href="#contact">Contact</a></li>
+
+                <li>
+                    <a href="#booking" class="nav-book">
+                        Book Appointment
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+    </header>
+
+
+    <!-- =========================
+         HERO / MAIN SECTION
+    ========================= -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="container">
+
+                <div class="hero-content">
+
+                    <span class="eyebrow">
+                        PREMIUM BARBERING EXPERIENCE
+                    </span>
+
+                    <h2>
+                        LOOK SHARP.<br>
+                        <span>FEEL FRESH.</span><br>
+                        STAY CONFIDENT.
+                    </h2>
+
+                    <p>
+                        Welcome to Lumi Signature Cutz, where
+                        professional barbering meets style,
+                        precision and attention to detail.
+                        Your next fresh look starts here.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#booking" class="btn btn-gold">
+                            BOOK YOUR CUT
+                        </a>
+
+                        <a href="#gallery" class="btn btn-outline">
+                            VIEW OUR WORK
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             QUICK INFORMATION
+        ========================= -->
+
+        <section class="info-strip">
+
+            <div class="container info-grid">
+
+                <div class="info-item">
+
+                    <strong>PRECISION CUTS</strong>
+
+                    <span>Clean lines and fresh styles</span>
+
+                </div>
+
+                <div class="info-item">
+
+                    <strong>PROFESSIONAL GROOMING</strong>
+
+                    <span>Care and attention to detail</span>
+
+                </div>
+
+                <div class="info-item">
+
+                    <strong>BADAGRY, LAGOS</strong>
+
+                    <span>Visit us at Ten Shop</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ABOUT SECTION
+        ========================= -->
+
+        <section class="section" id="about">
+
+            <div class="container about-grid">
+
+                <div class="about-image">
+
+                    <img
+                        src="haircut-2.jpg"
+                        alt="Barber providing a professional haircut"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="about-text">
+
+                    <span class="gold">
+                        WELCOME TO LUMI SIGNATURE CUTZ
+                    </span>
+
+                    <h2>
+                        MORE THAN A HAIRCUT.
+                        <span class="gold">IT'S YOUR SIGNATURE.</span>
+                    </h2>
+
+                    <div class="gold-line"
+                         style="margin-left:0">
+                    </div>
+
+                    <p>
+                        At Lumi Signature Cutz, we believe that
+                        a fresh haircut is more than just a style.
+                        It is about confidence, self-expression
+                        and presenting your best self.
+                    </p>
+
+                    <p>
+                        Our goal is to provide quality grooming
+                        services, neat finishes and styles that
+                        suit your personality.
+                    </p>
+
+                    <ul class="about-points">
+
+                        <li>Clean and precise haircuts</li>
+
+                        <li>Attention to detail</li>
+
+                        <li>Hair and beard grooming</li>
+
+                        <li>Friendly customer service</li>
+
+                        <li>Styles for different preferences</li>
+
+                    </ul>
+
+                    <a href="#services" class="btn btn-gold">
+                        EXPLORE OUR SERVICES
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SERVICES SECTION
+        ========================= -->
+
+        <section
+            class="section services-section"
+            id="services"
+        >
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="gold">
+                        WHAT WE OFFER
+                    </span>
+
+                    <h2>
+                        OUR <span class="gold">SERVICES</span>
+                    </h2>
+
+                    <div class="gold-line"></div>
+
+                    <p>
+                        Quality grooming with style and precision.
+                    </p>
+
+                </div>
+
+
+                <div class="services-grid">
+
+                    <article class="service-card">
+
+                        <div class="service-icon">✂</div>
+
+                        <h3>Styling Cutz</h3>
+
+                        <p>
+                            Fresh haircuts, clean fades and
+                            stylish finishes tailored to your
+                            preferred look.
+                        </p>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-icon">◉</div>
+
+                        <h3>Carving of Hairs</h3>
+
+                        <p>
+                            Detailed hair designs and sharp
+                            patterns for a distinctive style.
+                        </p>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-icon">♨</div>
+
+                        <h3>Hair Washing</h3>
+
+                        <p>
+                            Hair cleansing to help keep your
+                            hair fresh and well cared for.
+                        </p>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-icon">✧</div>
+
+                        <h3>Hair Curling</h3>
+
+                        <p>
+                            Styling services for clients who
+                            want a different texture or finish.
+                        </p>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-icon">✦</div>
+
+                        <h3>Hair Relaxing</h3>
+
+                        <p>
+                            Hair-relaxing services tailored
+                            to individual grooming preferences.
+                        </p>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-icon">◈</div>
+
+                        <h3>Dandruff Treatment</h3>
+
+                        <p>
+                            Scalp-care services for clients
+                            seeking help with dandruff.
+                        </p>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-icon">✧</div>
+
+                        <h3>Hair Treatment</h3>
+
+                        <p>
+                            Hair-care treatments selected
+                            according to your hair-care needs.
+                        </p>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-icon">◉</div>
+
+                        <h3>Hair Coloring</h3>
+
+                        <p>
+                            Hair-colouring services for
+                            clients looking to change their style.
+                        </p>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-icon">♛</div>
+
+                        <h3>Beard Grooming</h3>
+
+                        <p>
+                            Beard trimming, shaping and
+                            grooming for a neat appearance.
+                        </p>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-icon">✦</div>
+
+                        <h3>Beard Treatment</h3>
+
+                        <p>
+                            Grooming and care services to help
+                            maintain a neat, well-kept beard.
+                        </p>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-icon">⌂</div>
+
+                        <h3>Home Services</h3>
+
+                        <p>
+                            Ask us about arranging barbering
+                            services at your preferred location.
+                        </p>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-icon">✂</div>
+
+                        <h3>Personal Styling</h3>
+
+                        <p>
+                            Discuss your preferred look and
+                            choose a style that suits you.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <p class="service-note">
+                    Contact us for service availability and pricing.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             GALLERY SECTION
+        ========================= -->
+
+        <section class="section" id="gallery">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="gold">
+                        OUR WORK
+                    </span>
+
+                    <h2>
+                        THE <span class="gold">GALLERY</span>
+                    </h2>
+
+                    <div class="gold-line"></div>
+
+                    <p>
+                        Explore our barbering work and signature styles.
+                    </p>
+
+                </div>
+
+
+                <div class="gallery-grid">
+
+
+                    <article class="gallery-card">
+
+                        <img
+                            src="main-photo.jpg"
+                            alt="Lumi Signature Cutz barber at work"
+                            loading="lazy"
+                        >
+
+                        <div class="gallery-caption">
+
+                            <h3>Precision Barbering</h3>
+
+                            <p>
+                                Focused work and attention to detail.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="gallery-card">
+
+                        <img
+                            src="haircut-2.jpg"
+                            alt="Professional haircut in progress"
+                            loading="lazy"
+                        >
+
+                        <div class="gallery-caption">
+
+                            <h3>Clean Finishes</h3>
+
+                            <p>
+                                Neat cuts with a professional finish.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="gallery-card">
+
+                        <img
+                            src="haircut-3.jpg"
+                            alt="Barber working with a customer"
+                            loading="lazy"
+                        >
+
+                        <div class="gallery-caption">
+
+                            <h3>Customer Grooming</h3>
+
+                            <p>
+                                Personal attention to every haircut.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="gallery-card">
+
+                        <img
+                            src="haircut-4.jpg"
+                            alt="Fresh haircut and detailed hairline"
+                            loading="lazy"
+                        >
+
+                        <div class="gallery-caption">
+
+                            <h3>Sharp Hairlines</h3>
+
+                            <p>
+                                Defined lines and detailed styling.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="gallery-card">
+
+                        <img
+                            src="haircut-5.jpg"
+                            alt="Finished haircut by Lumi Signature Cutz"
+                            loading="lazy"
+                        >
+
+                        <div class="gallery-caption">
+
+                            <h3>Signature Styles</h3>
+
+                            <p>
+                                Fresh looks for different preferences.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="gallery-card">
+
+                        <img
+                            src="haircut-6.jpg"
+                            alt="Barbering and grooming work"
+                            loading="lazy"
+                        >
+
+                        <div class="gallery-caption">
+
+                            <h3>Grooming Excellence</h3>
+
+                            <p>
+                                Style, sharpness and confidence.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             PROMOTIONAL BANNER
+        ========================= -->
+
+        <section class="promo">
+
+            <div class="container">
+
+                <span class="gold">
+                    YOUR STYLE. YOUR SIGNATURE.
+                </span>
+
+                <h2>
+                    GET FRESH. <span class="gold">LOOK SHARP.</span>
+                </h2>
+
+                <p>
+                    Make your next haircut an experience worth remembering.
+                </p>
+
+                <a href="#booking" class="btn btn-gold">
+                    BOOK YOUR APPOINTMENT
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             CONTACT AND BOOKING
+        ========================= -->
+
+        <section
+            class="section booking-section"
+            id="contact"
+        >
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="gold">
+                        LET'S GET YOU FRESH
+                    </span>
+
+                    <h2>
+                        CONTACT <span class="gold">US</span>
+                    </h2>
+
+                    <div class="gold-line"></div>
+
+                    <p>
+                        Contact us or send an appointment request.
+                    </p>
+
+                </div>
+
+
+                <div class="booking-grid">
+
+
+                    <div class="booking-information">
+
+                        <h3>
+                            Visit Lumi Signature Cutz
+                        </h3>
+
+                        <p>
+                            Ready for a fresh look? Contact us
+                            to discuss your preferred haircut,
+                            available services and appointment time.
+                        </p>
+
+
+                        <div class="contact-detail">
+
+                            <strong>BUSINESS NAME</strong>
+
+                            <span>
+                                Lumi Signature Cutz
+                            </span>
+
+                        </div>
+
+
+                        <div class="contact-detail">
+
+                            <strong>LOCATION</strong>
+
+                            <span>
+                                Ten Shop, Badagry, Lagos State, Nigeria
+                            </span>
+
+                        </div>
+
+
+                        <div class="contact-detail">
+
+                            <strong>PHONE / WHATSAPP</strong>
+
+                            <a
+                                href="https://wa.me/2349042950082"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="gold"
+                            >
+                                09042950082
+                            </a>
+
+                        </div>
+
+
+                        <div class="contact-detail">
+
+                            <strong>APPOINTMENTS</strong>
+
+                            <span>
+                                Send us a WhatsApp message to enquire
+                                about availability.
+                            </span>
+
+                        </div>
+
+
+                        <br>
+
+                        <a
+                            href="https://wa.me/2349042950082?text=Hello%20Lumi%20Signature%20Cutz%2C%20I%20would%20like%20to%20make%20an%20enquiry."
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-gold"
+                        >
+                            CHAT WITH US ON WHATSAPP
+                        </a>
+
+                    </div>
+
+
+                    <!-- BOOKING FORM -->
+
+                    <form
+                        class="booking-form"
+                        id="booking"
+                    >
+
+                        <h3>Request an Appointment</h3>
+
+
+                        <div class="form-group">
+
+                            <label for="customerName">
+                                Your Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="customerName"
+                                name="customerName"
+                                placeholder="Enter your name"
+                                maxlength="80"
+                                autocomplete="name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="customerPhone">
+                                Your Phone Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="customerPhone"
+                                name="customerPhone"
+                                placeholder="Enter your phone number"
+                                maxlength="25"
+                                autocomplete="tel"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="service">
+                                Choose a Service
+                            </label>
+
+                            <select
+                                id="service"
+                                name="service"
+                                required
+                            >
+
+                                <option value="">
+                                    Select a service
+                                </option>
+
+                                <option>Styling Cutz</option>
+
+                                <option>Carving of Hairs</option>
+
+                                <option>Hair Washing</option>
+
+                                <option>Hair Curling</option>
+
+                                <option>Hair Relaxing</option>
+
+                                <option>Dandruff Treatment</option>
+
+                                <option>Hair Treatment</option>
+
+                                <option>Hair Coloring</option>
+
+                                <option>Beard Grooming</option>
+
+                                <option>Beard Treatment</option>
+
+                                <option>Home Services</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="appointmentDate">
+                                Preferred Date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="appointmentDate"
+                                name="appointmentDate"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="appointmentTime">
+                                Preferred Time
+                            </label>
+
+                            <input
+                                type="time"
+                                id="appointmentTime"
+                                name="appointmentTime"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="customerMessage">
+                                Additional Information
+                            </label>
+
+                            <textarea
+                                id="customerMessage"
+                                name="customerMessage"
+                                maxlength="500"
+                                placeholder="Describe your preferred style or add a message..."
+                            ></textarea>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="btn btn-gold"
+                        >
+                            SEND BOOKING REQUEST
+                        </button>
+
+
+                        <p class="form-note">
+                            Your request will open in WhatsApp.
+                            Your appointment is not confirmed until
+                            the barber responds.
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+
+                <div class="footer-column">
+
+                    <div class="footer-brand">
+
+                        <img
+                            src="ls-logo.png"
+                            alt="LS Logo"
+                            loading="lazy"
+                        >
+
+                        <h3>
+                            LUMI SIGNATURE CUTZ
+                        </h3>
+
+                    </div>
+
+                    <p>
+                        Style. Sharpness. Confidence.
+                    </p>
+
+                    <p>
+                        Professional barbering and grooming
+                        in Badagry, Lagos State, Nigeria.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>QUICK LINKS</h4>
+
+                    <ul>
+
+                        <li>
+                            <a href="#home">Home</a>
+                        </li>
+
+                        <li>
+                            <a href="#about">About Us</a>
+                        </li>
+
+                        <li>
+                            <a href="#services">Our Services</a>
+                        </li>
+
+                        <li>
+                            <a href="#gallery">Gallery</a>
+                        </li>
+
+                        <li>
+                            <a href="#booking">Appointments</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>CONTACT</h4>
+
+                    <p>
+                        Ten Shop, Badagry, Lagos State, Nigeria
+                    </p>
+
+                    <p>
+                        09042950082
+                    </p>
+
+                    <a
+                        href="https://wa.me/2349042950082"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="gold"
+                    >
+                        Message Us on WhatsApp
+                    </a>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="copyright">
+
+                <p>
+                    &copy; <span id="currentYear"></span>
+                    Lumi Signature Cutz.
+                    All rights reserved.
+                </p>
+
+                <p>
+                    Style • Sharpness • Confidence
+                <p>    Website Designed And Created By: CYPHER-X </p>
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         FLOATING WHATSAPP BUTTON
+    ========================= -->
+
+    <a
+        href="https://wa.me/2349042950082?text=Hello%20Lumi%20Signature%20Cutz%2C%20I%20want%20to%20make%20an%20enquiry."
+        class="whatsapp-float"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contact Lumi Signature Cutz on WhatsApp"
+    >
+        WhatsApp Us
+    </a>
+
+
+    <!-- =========================
+         BACK TO TOP BUTTON
+    ========================= -->
+
+    <a
+        href="#home"
+        class="back-to-top"
+        id="backToTop"
+        aria-label="Back to top"
+    >
+        ↑
+    </a>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        // MOBILE NAVIGATION
+
+        const menuToggle = document.getElementById("menuToggle");
+
+        const navLinks = document.getElementById("navLinks");
+
+
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen = navLinks.classList.toggle("active");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+            menuToggle.textContent = isOpen ? "×" : "☰";
+
+        });
+
+
+        // CLOSE MENU AFTER CLICKING A LINK
+
+        document.querySelectorAll(".nav-links a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("active");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.textContent = "☰";
+
+            });
+
+        });
+
+
+        // SET CURRENT YEAR
+
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+
+        // PREVENT SELECTING A PAST BOOKING DATE
+
+        const dateInput = document.getElementById("appointmentDate");
+
+        const today = new Date();
+
+        const localToday = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+
+        dateInput.min = localToday;
+
+
+        // WHATSAPP BOOKING FORM
+
+        const bookingForm = document.getElementById("booking");
+
+
+        bookingForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+
+            const customerName =
+                document.getElementById("customerName").value.trim();
+
+            const customerPhone =
+                document.getElementById("customerPhone").value.trim();
+
+            const service =
+                document.getElementById("service").value;
+
+            const appointmentDate =
+                document.getElementById("appointmentDate").value;
+
+            const appointmentTime =
+                document.getElementById("appointmentTime").value;
+
+            const customerMessage =
+                document.getElementById("customerMessage").value.trim();
+
+
+            // CHECK REQUIRED INFORMATION
+
+            if (
+                !customerName ||
+                !customerPhone ||
+                !service ||
+                !appointmentDate ||
+                !appointmentTime
+            ) {
+
+                alert("Please complete all required fields.");
+
+                return;
+
+            }
+
+
+            // CHECK DATE
+
+            if (appointmentDate < localToday) {
+
+                alert("Please choose today or a future date.");
+
+                return;
+
+            }
+
+
+            // FORMAT BOOKING MESSAGE
+
+            const message =
+`Hello Lumi Signature Cutz!
+
+I would like to request an appointment.
+
+Name: ${customerName}
+
+Phone: ${customerPhone}
+
+Service: ${service}
+
+Preferred Date: ${appointmentDate}
+
+Preferred Time: ${appointmentTime}
+
+Additional Information:
+${customerMessage || "None"}
+
+Please let me know if this appointment is available.
+
+Thank you.`;
+
+
+            // OPEN WHATSAPP WITH BOOKING DETAILS
+
+            const whatsappURL =
+                "https://wa.me/2349042950082?text=" +
+                encodeURIComponent(message);
+
+
+            window.open(
+                whatsappURL,
+                "_blank",
+                "noopener,noreferrer"
+            );
+
+        });
+
+
+        // BACK TO TOP BUTTON
+
+        const backToTop = document.getElementById("backToTop");
+
+
+        window.addEventListener("scroll", function () {
+
+            if (window.scrollY > 400) {
+
+                backToTop.classList.add("show");
+
+            } else {
+
+                backToTop.classList.remove("show");
+
+            }
+
+        });
+
+
+    </script>
+
+</body>
+</html>

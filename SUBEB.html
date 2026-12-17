@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lagos SUBEB Promotion CBT</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#eef2f7;
+    color:#172033;
+}
+
+header{
+    background:#073b2b;
+    color:white;
+    padding:25px 15px;
+    text-align:center;
+}
+
+header h1{
+    font-size:24px;
+}
+
+header p{
+    margin-top:8px;
+    color:#c8e8d9;
+}
+
+.container{
+    max-width:950px;
+    margin:25px auto;
+    padding:15px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 15px #00000010;
+    margin-bottom:20px;
+}
+
+h2{
+    color:#073b2b;
+    margin-bottom:20px;
+}
+
+h3{
+    color:#087a50;
+    margin:22px 0 15px;
+    border-bottom:1px solid #ddd;
+    padding-bottom:10px;
+}
+
+label{
+    display:block;
+    margin:13px 0 7px;
+    font-weight:bold;
+    font-size:14px;
+}
+
+input,select{
+    width:100%;
+    padding:13px;
+    border:1px solid #ccd2d9;
+    border-radius:7px;
+    font-size:15px;
+}
+
+input:focus,select:focus{
+    outline:2px solid #b7e5ce;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+button{
+    border:none;
+    padding:13px 20px;
+    border-radius:7px;
+    background:#087a50;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+button:hover{
+    background:#065b3c;
+}
+
+.full{
+    width:100%;
+}
+
+.hidden{
+    display:none;
+}
+
+.info{
+    background:#e5f5ed;
+    padding:15px;
+    border-radius:8px;
+    margin:20px 0;
+    line-height:1.8;
+    font-size:14px;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+#timer{
+    background:#fff0e8;
+    color:#c2410c;
+    padding:10px 15px;
+    border-radius:7px;
+}
+
+.question{
+    font-size:19px;
+    font-weight:bold;
+    margin:25px 0;
+    line-height:1.5;
+}
+
+.option{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    margin:12px 0;
+    cursor:pointer;
+}
+
+.option:hover{
+    background:#e5f5ed;
+}
+
+.option input{
+    width:auto;
+}
+
+.navigation{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+#result{
+    text-align:center;
+}
+
+.score{
+    font-size:48px;
+    color:#087a50;
+    font-weight:bold;
+    margin:20px;
+}
+
+.result-details{
+    text-align:left;
+    background:#f4f7f5;
+    padding:18px;
+    border-radius:8px;
+    line-height:2;
+    margin:20px 0;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#666;
+    font-size:13px;
+}
+
+@media(max-width:600px){
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .card{
+        padding:18px;
+    }
+
+    header h1{
+        font-size:20px;
+    }
+}
+
+@media print{
+    body{
+        background:white;
+    }
+
+    header,.no-print,footer{
+        display:none!important;
+    }
+
+    .container{
+        margin:0;
+        max-width:100%;
+    }
+
+    .card{
+        box-shadow:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>LAGOS SUBEB CBT PORTAL</h1>
+    <p>Staff Promotion Examination Practice</p>
+</header>
+
+<div class="container">
+
+<!-- REGISTRATION -->
+
+<div class="card" id="home">
+
+<h2>Candidate Registration</h2>
+
+<p>Enter your details before starting the examination.</p>
+
+<h3>Personal Information</h3>
+
+<div class="grid">
+
+<div>
+<label>Full Name *</label>
+<input id="fullName" placeholder="Enter full name">
+</div>
+
+<div>
+<label>Gender *</label>
+<select id="gender">
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+</select>
+</div>
+
+<div>
+<label>Date of Birth</label>
+<input type="date" id="dob">
+</div>
+
+<div>
+<label>Staff ID / File Number *</label>
+<input id="staffId" placeholder="Enter staff ID">
+</div>
+
+<div>
+<label>Registration Number *</label>
+<input id="regNo" placeholder="Enter registration number">
+</div>
+
+<div>
+<label>Phone Number</label>
+<input type="tel" id="phone" placeholder="Enter phone number">
+</div>
+
+</div>
+
+<h3>Official Information</h3>
+
+<div class="grid">
+
+<div>
+<label>School Name *</label>
+<input id="school" placeholder="Enter school name">
+</div>
+
+<div>
+<label>LGA *</label>
+<select id="lga">
+<option value="">Select LGA</option>
+<option>Agege</option>
+<option>Ajeromi-Ifelodun</option>
+<option>Alimosho</option>
+<option>Amuwo-Odofin</option>
+<option>Apapa</option>
+<option>Badagry</option>
+<option>Epe</option>
+<option>Eti-Osa</option>
+<option>Ibeju-Lekki</option>
+<option>Ifako-Ijaiye</option>
+<option>Ikeja</option>
+<option>Ikorodu</option>
+<option>Kosofe</option>
+<option>Lagos Island</option>
+<option>Lagos Mainland</option>
+<option>Mushin</option>
+<option>Ojo</option>
+<option>Oshodi-Isolo</option>
+<option>Shomolu</option>
+<option>Surulere</option>
+</select>
+</div>
+
+<div>
+<label>Department</label>
+<select id="department">
+<option value="">Select Department</option>
+<option>Teaching</option>
+<option>Non-Teaching</option>
+<option>Administration</option>
+<option>Finance</option>
+<option>Personnel</option>
+<option>Other</option>
+</select>
+</div>
+
+<div>
+<label>Current Grade Level *</label>
+<select id="grade">
+<option value="">Select Grade</option>
+<option>GL 01</option>
+<option>GL 02</option>
+<option>GL 03</option>
+<option>GL 04</option>
+<option>GL 05</option>
+<option>GL 06</option>
+<option>GL 07</option>
+<option>GL 08</option>
+<option>GL 09</option>
+<option>GL 10</option>
+<option>GL 12</option>
+<option>GL 13</option>
+<option>GL 14</option>
+<option>GL 15</option>
+<option>GL 16</option>
+<option>GL 17</option>
+</select>
+</div>
+
+<div>
+<label>Promotion Grade Level *</label>
+<select id="promotionGrade">
+<option value="">Select Grade</option>
+<option>GL 02</option>
+<option>GL 03</option>
+<option>GL 04</option>
+<option>GL 05</option>
+<option>GL 06</option>
+<option>GL 07</option>
+<option>GL 08</option>
+<option>GL 09</option>
+<option>GL 10</option>
+<option>GL 12</option>
+<option>GL 13</option>
+<option>GL 14</option>
+<option>GL 15</option>
+<option>GL 16</option>
+<option>GL 17</option>
+</select>
+</div>
+
+</div>
+
+<h3>Examination Setup</h3>
+
+<label>Examination Category</label>
+
+<select id="category">
+<option value="all">All Categories</option>
+<option value="psr">Public Service Rules (PSR)</option>
+<option value="financial">Financial Regulations</option>
+<option value="english">English Language</option>
+<option value="maths">Mathematics</option>
+<option value="computer">Computer Studies / ICT</option>
+<option value="general">General Knowledge</option>
+<option value="teaching">Teaching Methodology</option>
+<option value="admin">Educational Administration</option>
+<option value="civil">Civil Service Rules</option>
+</select>
+
+<div class="grid">
+
+<div>
+<label>Number of Questions</label>
+<select id="number">
+<option value="5">5 Questions</option>
+<option value="10">10 Questions</option>
+<option value="20">20 Questions</option>
+<option value="30">30 Questions</option>
+<option value="40">40 Questions</option>
+<option value="45">45 Questions</option>
+</select>
+</div>
+
+<div>
+<label>Examination Duration</label>
+<select id="duration">
+<option value="5">5 Minutes</option>
+<option value="15">15 Minutes</option>
+<option value="30">30 Minutes</option>
+<option value="45">45 Minutes</option>
+<option value="60">60 Minutes</option>
+</select>
+</div>
+
+</div>
+
+<div class="info">
+<strong>EXAMINATION INSTRUCTIONS</strong><br>
+1. Complete your candidate information.<br>
+2. Select your preferred examination category.<br>
+3. Read every question carefully.<br>
+4. Choose the correct answer.<br>
+5. Watch the examination timer.<br>
+6. Submit your examination when finished.
+</div>
+
+<button class="full" onclick="startExam()">
+START EXAMINATION
+</button>
+
+</div>
+
+
+<!-- EXAMINATION -->
+
+<div class="card hidden" id="exam">
+
+<div class="topbar">
+<span id="progress">Question 1</span>
+<span id="timer">00:00</span>
+</div>
+
+<div class="question" id="question"></div>
+
+<div id="options"></div>
+
+<div class="navigation">
+
+<button onclick="previousQuestion()">PREVIOUS</button>
+
+<button onclick="nextQuestion()">NEXT</button>
+
+</div>
+
+<button class="full" style="background:#b91c1c"
+onclick="submitExam()">
+SUBMIT EXAMINATION
+</button>
+
+</div>
+
+
+<!-- RESULTS -->
+
+<div class="card hidden" id="result">
+
+<h2>EXAMINATION RESULT</h2>
+
+<div class="result-details" id="candidateDetails"></div>
+
+<div class="score" id="score">0%</div>
+
+<h3 id="remark"></h3>
+
+<p id="details"></p>
+
+<button class="full no-print" onclick="window.print()">
+PRINT RESULT SLIP
+</button>
+
+<button class="full no-print"
+onclick="location.reload()">
+TAKE ANOTHER EXAM
+</button>
+
+</div>
+
+</div>
+
+<footer>
+Lagos SUBEB CBT Practice Portal<br>
+Independent educational practice platform. Not an official Lagos State Government examination or registration portal.
+</footer>
+
+
+<script>
+
+// QUESTION BANK
+
+const questions = {
+
+psr:[
+{q:"What does PSR stand for?",o:["Public Service Rules","Personal Salary Record","Public Staff Register","Personnel Service Report"],a:0},
+{q:"What is the primary purpose of Public Service Rules?",o:["Regulate private businesses","Guide conduct in public service","Determine market prices","Regulate elections"],a:1},
+{q:"Which quality is essential for a public servant?",o:["Dishonesty","Accountability","Corruption","Negligence"],a:1},
+{q:"What does official misconduct mean?",o:["Proper performance","Improper official behaviour","Attending training","Reporting early"],a:1},
+{q:"Why are official records maintained?",o:["Entertainment","Accountability and reference","Personal use","Avoid responsibility"],a:1}
+],
+
+financial:[
+{q:"What is a budget?",o:["Financial plan","Attendance sheet","Personal diary","Timetable"],a:0},
+{q:"What is the purpose of financial regulations?",o:["Encourage waste","Guide financial management","Prevent records","Promote fraud"],a:1},
+{q:"What is an audit?",o:["Financial examination","Staff party","School competition","Salary increase"],a:0},
+{q:"Which document records money received?",o:["Receipt","Timetable","Memo","Attendance register"],a:0},
+{q:"What is accountability?",o:["Avoiding responsibility","Being answerable","Ignoring records","Spending without approval"],a:1}
+],
+
+english:[
+{q:"Choose the correct spelling.",o:["Accomodation","Accommodation","Acommodation","Acomodation"],a:1},
+{q:"What is the opposite of Honest?",o:["Truthful","Sincere","Dishonest","Reliable"],a:2},
+{q:"Choose the correct sentence.",o:["She go to school","She goes to school","She going school","She gone school"],a:1},
+{q:"What is the plural of Child?",o:["Childs","Children","Childes","Childrens"],a:1},
+{q:"Identify the noun: The teacher entered the classroom.",o:["Entered","The","Teacher","Quickly"],a:2}
+],
+
+maths:[
+{q:"What is 25% of 200?",o:["25","40","50","75"],a:2},
+{q:"Calculate 15 + 25 × 2.",o:["80","65","55","40"],a:1},
+{q:"What is 144 divided by 12?",o:["10","11","12","14"],a:2},
+{q:"Find the average of 10, 20 and 30.",o:["15","20","25","30"],a:1},
+{q:"Express 0.5 as a percentage.",o:["5%","25%","50%","100%"],a:2}
+],
+
+computer:[
+{q:"What does CPU stand for?",o:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Processing User"],a:0},
+{q:"Which device is used to type text?",o:["Monitor","Keyboard","Speaker","Printer"],a:1},
+{q:"What is the full meaning of ICT?",o:["Information and Communication Technology","Internet Computer Training","Information Control Terminal","Internal Communication Tool"],a:0},
+{q:"Which of these is an operating system?",o:["Microsoft Word","Windows","Google Chrome","PowerPoint"],a:1},
+{q:"Which device displays computer output?",o:["Mouse","Keyboard","Monitor","Scanner"],a:2}
+],
+
+general:[
+{q:"What is the capital of Nigeria?",o:["Lagos","Abuja","Kano","Ibadan"],a:1},
+{q:"How many states are in Nigeria?",o:["30","36","37","40"],a:1},
+{q:"What is the Nigerian currency?",o:["Cedi","Dollar","Naira","Rand"],a:2},
+{q:"Which arm of government interprets laws?",o:["Executive","Legislature","Judiciary","Civil Service"],a:2},
+{q:"Nigeria gained independence in which year?",o:["1957","1960","1963","1970"],a:1}
+],
+
+teaching:[
+{q:"What is the main purpose of teaching?",o:["Punish learners","Facilitate learning","Entertain only","Maintain silence"],a:1},
+{q:"Which teaching method encourages active participation?",o:["Discussion method","Dictation only","Silent punishment","Ignoring learners"],a:0},
+{q:"What is a lesson plan?",o:["Teacher's preparation for instruction","School receipt","Punishment record","Salary document"],a:0},
+{q:"What is formative assessment?",o:["Assessment during learning","Assessment after retirement","Staff meeting","School inspection only"],a:0},
+{q:"What is the role of teaching aids?",o:["Confuse learners","Support understanding","Replace teachers","Stop activities"],a:1}
+],
+
+admin:[
+{q:"What is school administration?",o:["Managing school resources and activities","Selling uniforms","Teaching mathematics only","Organising parties"],a:0},
+{q:"Who generally leads a school?",o:["Driver","Headteacher","Student prefect","Security guard"],a:1},
+{q:"Why is staff supervision important?",o:["Discourage work","Monitor and improve performance","Prevent learning","Waste time"],a:1},
+{q:"What is delegation?",o:["Assigning duties and authority","Ignoring responsibilities","Closing a school","Punishing teachers"],a:0},
+{q:"What is a school timetable?",o:["Schedule of school activities","Financial report","Salary list","Examination result"],a:0}
+],
+
+civil:[
+{q:"What is the primary role of the civil service?",o:["Implementing government policies","Running private companies","Conducting private elections","Managing sports clubs"],a:0},
+{q:"What does impartiality mean?",o:["Showing favouritism","Being fair and unbiased","Ignoring regulations","Rejecting responsibility"],a:1},
+{q:"Why is punctuality important?",o:["Encourages discipline","Wastes resources","Prevents teamwork","Reduces productivity"],a:0},
+{q:"What is confidentiality?",o:["Sharing every document publicly","Protecting sensitive information","Ignoring instructions","Destroying records"],a:1},
+{q:"What is promotion in the civil service?",o:["Movement to a higher grade","Reduction in salary","Suspension","Retirement"],a:0}
+]
+
+};
+
+
+// VARIABLES
+
+let examQuestions=[];
+let answers={};
+let current=0;
+let timeLeft=0;
+let clock;
+let candidate={};
+
+
+// START EXAMINATION
+
+function startExam(){
+
+const required=[
+"fullName",
+"staffId",
+"regNo",
+"school",
+"lga",
+"grade",
+"promotionGrade",
+"gender"
+];
+
+for(let id of required){
+
+let value=document.getElementById(id).value.trim();
+
+if(!value){
+alert("Please complete all required candidate information.");
+document.getElementById(id).focus();
+return;
+}
+
+candidate[id]=value;
+
+}
+
+candidate.dob=document.getElementById("dob").value;
+candidate.phone=document.getElementById("phone").value;
+candidate.department=document.getElementById("department").value;
+
+let category=document.getElementById("category").value;
+let number=parseInt(document.getElementById("number").value);
+
+let pool=[];
+
+if(category==="all"){
+
+Object.values(questions).forEach(section=>{
+pool.push(...section);
+});
+
+}else{
+
+pool=[...questions[category]];
+
+}
+
+pool.sort(()=>Math.random()-0.5);
+
+examQuestions=pool.slice(0,Math.min(number,pool.length));
+
+answers={};
+current=0;
+
+timeLeft=parseInt(document.getElementById("duration").value)*60;
+
+document.getElementById("home").classList.add("hidden");
+document.getElementById("exam").classList.remove("hidden");
+
+showQuestion();
+
+updateTimer();
+
+clock=setInterval(()=>{
+
+timeLeft--;
+
+updateTimer();
+
+if(timeLeft<=0){
+submitExam();
+}
+
+},1000);
+
+}
+
+
+// TIMER
+
+function updateTimer(){
+
+let mins=Math.floor(timeLeft/60);
+let secs=timeLeft%60;
+
+document.getElementById("timer").innerText=
+String(mins).padStart(2,"0")+":"+
+String(secs).padStart(2,"0");
+
+}
+
+
+// DISPLAY QUESTION
+
+function showQuestion(){
+
+let q=examQuestions[current];
+
+document.getElementById("progress").innerText=
+"Question "+(current+1)+" of "+examQuestions.length;
+
+document.getElementById("question").innerText=q.q;
+
+let html="";
+
+q.o.forEach((option,index)=>{
+
+html+=`
+
+<label class="option">
+
+<input type="radio"
+name="answer"
+value="${index}"
+${answers[current]===index?"checked":""}
+onchange="saveAnswer(${index})">
+
+<span>${String.fromCharCode(65+index)}. ${option}</span>
+
+</label>
+
+`;
+
+});
+
+document.getElementById("options").innerHTML=html;
+
+}
+
+
+// SAVE ANSWER
+
+function saveAnswer(value){
+
+answers[current]=value;
+
+}
+
+
+// NEXT
+
+function nextQuestion(){
+
+if(current<examQuestions.length-1){
+current++;
+showQuestion();
+}
+
+}
+
+
+// PREVIOUS
+
+function previousQuestion(){
+
+if(current>0){
+current--;
+showQuestion();
+}
+
+}
+
+
+// SUBMIT EXAM
+
+function submitExam(){
+
+if(!document.getElementById("exam").classList.contains("hidden")===false){
+return;
+}
+
+clearInterval(clock);
+
+let score=0;
+
+examQuestions.forEach((q,index)=>{
+
+if(answers[index]===q.a){
+score++;
+}
+
+});
+
+let percentage=Math.round((score/examQuestions.length)*100);
+
+document.getElementById("exam").classList.add("hidden");
+document.getElementById("result").classList.remove("hidden");
+
+document.getElementById("candidateDetails").innerHTML=`
+
+<strong>Candidate Name:</strong> ${escapeHTML(candidate.fullName)}<br>
+<strong>Staff ID:</strong> ${escapeHTML(candidate.staffId)}<br>
+<strong>Registration Number:</strong> ${escapeHTML(candidate.regNo)}<br>
+<strong>School:</strong> ${escapeHTML(candidate.school)}<br>
+<strong>LGA:</strong> ${escapeHTML(candidate.lga)}<br>
+<strong>Department:</strong> ${escapeHTML(candidate.department||"Not specified")}<br>
+<strong>Current Grade:</strong> ${escapeHTML(candidate.grade)}<br>
+<strong>Promotion Grade:</strong> ${escapeHTML(candidate.promotionGrade)}<br>
+<strong>Examination Date:</strong> ${new Date().toLocaleDateString()}
+
+`;
+
+document.getElementById("score").innerText=percentage+"%";
+
+document.getElementById("details").innerText=
+"Correct answers: "+score+
+" / "+examQuestions.length+
+" | Unanswered: "+
+(examQuestions.length-Object.keys(answers).length);
+
+let remark="";
+
+if(percentage>=80){
+remark="Excellent Performance!";
+}else if(percentage>=60){
+remark="Good Performance!";
+}else if(percentage>=50){
+remark="Fair Performance. Keep Practising.";
+}else{
+remark="More Practice Needed. Keep Learning!";
+}
+
+document.getElementById("remark").innerText=remark;
+
+}
+
+
+// SAFE HTML DISPLAY
+
+function escapeHTML(value){
+
+return String(value).replace(/[&<>"']/g,function(char){
+
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[char];
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

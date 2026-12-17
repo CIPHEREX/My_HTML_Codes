@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYPHER X OS 1.0</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--accent:#00eaff;--glass:rgba(10,18,35,.88)}
+body{font-family:Segoe UI,Arial,sans-serif;color:white;height:100vh;overflow:hidden;background:#07111f}
+#desktop{
+ height:100vh;width:100%;
+ background:radial-gradient(circle at 75% 25%,#173b65,transparent 35%),
+ linear-gradient(135deg,#07111f,#102b49,#080d1b);
+ position:relative;overflow:hidden
+}
+#desktop.purple{background:linear-gradient(135deg,#180d32,#42206d,#090b1d)}
+#desktop.green{background:linear-gradient(135deg,#031e20,#07504c,#06131b)}
+#desktop.light{background:linear-gradient(135deg,#9bd8e8,#d8f4ff,#8aa9d4);color:#102033}
+.desktop-icons{position:absolute;top:18px;left:15px;display:grid;gap:18px}
+.desk-icon{width:85px;text-align:center;padding:9px 4px;border-radius:9px;cursor:pointer;font-size:12px}
+.desk-icon:hover{background:#ffffff22}
+.desk-icon span{display:block;font-size:32px;margin-bottom:6px}
+#taskbar{
+ position:absolute;bottom:0;left:0;width:100%;height:58px;
+ background:rgba(4,10,22,.88);backdrop-filter:blur(18px);
+ border-top:1px solid #ffffff22;display:flex;align-items:center;
+ padding:0 14px;gap:12px;z-index:1000
+}
+.task-btn{border:0;background:#ffffff12;color:white;padding:10px 13px;border-radius:9px;cursor:pointer;font-size:14px}
+.task-btn:hover{background:#00d9ff33}
+#clock{margin-left:auto;text-align:right;font-size:12px;line-height:18px}
+#startMenu{
+ display:none;position:absolute;bottom:66px;left:12px;width:290px;
+ padding:18px;background:rgba(8,17,34,.97);border:1px solid #ffffff22;
+ border-radius:15px;z-index:1100;box-shadow:0 15px 45px #0008
+}
+#startMenu h3{color:var(--accent);margin-bottom:15px}
+.start-app{padding:11px;border-radius:8px;cursor:pointer}
+.start-app:hover{background:#ffffff18}
+.window{
+ position:absolute;top:100px;left:150px;width:min(600px,90vw);
+ height:390px;max-height:75vh;background:var(--glass);
+ border:1px solid #ffffff35;border-radius:12px;
+ box-shadow:0 20px 60px #0008;overflow:hidden;display:flex;
+ flex-direction:column;resize:both;min-width:260px;min-height:180px
+}
+.window.maximized{top:0!important;left:0!important;width:100%!important;height:calc(100% - 58px)!important;resize:none}
+.titlebar{height:42px;min-height:42px;background:#ffffff12;display:flex;align-items:center;padding:0 12px;cursor:move;gap:10px}
+.titlebar strong{font-size:13px;flex:1}
+.win-controls{display:flex;gap:7px}
+.win-controls button{width:23px;height:23px;border:0;border-radius:6px;color:white;background:#ffffff22;cursor:pointer}
+.win-controls button:last-child{background:#d94458}
+.win-body{padding:15px;overflow:auto;flex:1;font-size:14px}
+.hidden{display:none!important}
+.file{display:inline-flex;flex-direction:column;align-items:center;padding:15px;min-width:90px;cursor:pointer;border-radius:8px}
+.file:hover{background:#ffffff18}
+.file span{font-size:30px;margin-bottom:7px}
+.terminal{background:#02060c;color:#8affb0;font-family:Consolas,monospace;height:100%;padding:12px;overflow:auto}
+#terminalOutput{white-space:pre-wrap;line-height:1.6}
+#terminalInput{width:100%;background:transparent;color:#8affb0;border:0;outline:0;font:inherit;margin-top:8px}
+input,textarea,select{font:inherit}
+.note-area{width:100%;height:100%;background:#101827;color:white;border:1px solid #ffffff22;border-radius:8px;padding:12px;resize:none;outline:none}
+.calc{max-width:300px;margin:auto}
+.calc-display{width:100%;height:55px;background:#07111f;color:white;border:1px solid #ffffff33;border-radius:8px;text-align:right;padding:10px;font-size:23px;margin-bottom:10px}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.calc-grid button{padding:15px;border:0;border-radius:8px;background:#ffffff18;color:white;font-size:17px;cursor:pointer}
+.calc-grid button:hover{background:#00d9ff55}
+.setting-btn{padding:12px;margin:6px;border:1px solid #ffffff33;border-radius:8px;background:#ffffff12;color:white;cursor:pointer}
+.info{color:#b8c8dc;line-height:1.8}
+</style>
+</head>
+<body>
+<div id="desktop">
+ <div class="desktop-icons">
+  <div class="desk-icon" onclick="openApp('files')"><span>📁</span>My Files</div>
+  <div class="desk-icon" onclick="openApp('terminal')"><span>⌨️</span>Terminal</div>
+  <div class="desk-icon" onclick="openApp('notes')"><span>📝</span>Notes</div>
+  <div class="desk-icon" onclick="openApp('calculator')"><span>🧮</span>Calculator</div>
+  <div class="desk-icon" onclick="openApp('settings')"><span>⚙️</span>Settings</div>
+  <div class="desk-icon" onclick="openApp('about')"><span>💻</span>About PC</div>
+ </div>
+
+ <div id="startMenu">
+  <h3>◈ CYPHER X OS</h3>
+  <div class="start-app" onclick="openApp('files')">📁 &nbsp; File Manager</div>
+  <div class="start-app" onclick="openApp('terminal')">⌨️ &nbsp; Terminal</div>
+  <div class="start-app" onclick="openApp('notes')">📝 &nbsp; Notes</div>
+  <div class="start-app" onclick="openApp('calculator')">🧮 &nbsp; Calculator</div>
+  <div class="start-app" onclick="openApp('settings')">⚙️ &nbsp; Settings</div>
+  <div class="start-app" onclick="openApp('about')">💻 &nbsp; System Information</div>
+ </div>
+
+ <div id="windows"></div>
+
+ <div id="taskbar">
+  <button class="task-btn" onclick="toggleStart()">◈ Start</button>
+  <button class="task-btn" onclick="openApp('files')">📁</button>
+  <button class="task-btn" onclick="openApp('terminal')">⌨️</button>
+  <button class="task-btn" onclick="openApp('notes')">📝</button>
+  <button class="task-btn" onclick="openApp('calculator')">🧮</button>
+  <div id="clock"></div>
+ </div>
+</div>
+
+<script>
+const desktop=document.getElementById("desktop");
+const windows=document.getElementById("windows");
+let z=10,windowCount=0;
+
+const apps={
+ files:{title:"File Manager",icon:"📁",html:`
+ <h3>📁 This PC</h3><p class="info">Your simulated computer storage</p><br>
+ <div class="file" onclick="showFile('Documents')"><span>📂</span>Documents</div>
+ <div class="file" onclick="showFile('Downloads')"><span>📥</span>Downloads</div>
+ <div class="file" onclick="showFile('Pictures')"><span>🖼️</span>Pictures</div>
+ <div class="file" onclick="showFile('Projects')"><span>💻</span>Projects</div>
+ <div id="fileInfo" class="info" style="margin-top:20px">Select a folder to view its contents.</div>`},
+ terminal:{title:"Terminal",icon:"⌨️",html:`
+ <div class="terminal" onclick="document.getElementById('terminalInput').focus()">
+ <div id="terminalOutput">CYPHER X OS TERMINAL v1.0
+Type "help" to see available commands.
+-----------------------------------</div>
+ <div style="display:flex"><span>user@CYPHER Xos:~$&nbsp;</span>
+ <input id="terminalInput" autocomplete="off" spellcheck="false"></div>
+ </div>`},
+ notes:{title:"Notes",icon:"📝",html:`
+ <h3>📝 Notepad</h3><p class="info">Your notes stay in this browser session.</p><br>
+ <textarea class="note-area" id="noteText" placeholder="Start typing..."></textarea>`},
+ calculator:{title:"Calculator",icon:"🧮",html:`
+ <div class="calc"><input class="calc-display" id="calcDisplay" readonly value="0">
+ <div class="calc-grid">
+ ${["7","8","9","/","4","5","6","*","1","2","3","-","C","0","=","+"].map(x=>`<button onclick="calc('${x}')">${x}</button>`).join("")}
+ </div></div>`},
+ settings:{title:"Settings",icon:"⚙️",html:`
+ <h3>⚙️ Personalization</h3><p class="info">Choose your desktop theme.</p><br>
+ <button class="setting-btn" onclick="setTheme('default')">🌌 Blue</button>
+ <button class="setting-btn" onclick="setTheme('purple')">🟣 Purple</button>
+ <button class="setting-btn" onclick="setTheme('green')">🟢 Green</button>
+ <button class="setting-btn" onclick="setTheme('light')">☀️ Light</button>
+ <hr style="margin:20px 0;border-color:#ffffff22">
+ <h3>System</h3><p class="info">CYPHER X OS Version 1.0<br>Interface: Browser Simulation<br>Storage: Local Session</p>`},
+ about:{title:"About This PC",icon:"💻",html:`
+ <h2 style="color:var(--accent)">◈ CYPHER X OS</h2><p class="info">A fictional operating system built with HTML, CSS and JavaScript.</p><br>
+ <p class="info">Device name: CYPHER X-USER<br>Operating system: CYPHER X OS 1.0<br>Architecture: Browser-based<br>Developer: CYPHER X<br>System status: Running</p>`}
+};
+
+function toggleStart(){
+ const menu=document.getElementById("startMenu");
+ menu.style.display=menu.style.display==="block"?"none":"block";
+}
+function openApp(name){
+ document.getElementById("startMenu").style.display="none";
+ const app=apps[name];if(!app)return;
+ let id="win"+(++windowCount);
+ let win=document.createElement("div");
+ win.className="window";win.id=id;win.style.zIndex=++z;
+ win.style.top=(75+(windowCount%5)*28)+"px";
+ win.style.left=(100+(windowCount%5)*35)+"px";
+ win.innerHTML=`
+ <div class="titlebar" onmousedown="dragStart(event,'${id}')">
+ <strong>${app.icon} ${app.title}</strong>
+ <div class="win-controls">
+ <button onclick="minimize('${id}')">−</button>
+ <button onclick="maximize('${id}')">□</button>
+ <button onclick="closeWin('${id}')">×</button>
+ </div></div><div class="win-body">${app.html}</div>`;
+ windows.appendChild(win);
+ win.addEventListener("mousedown",()=>win.style.zIndex=++z);
+ if(name==="terminal")setupTerminal();
+}
+function closeWin(id){document.getElementById(id)?.remove()}
+function minimize(id){document.getElementById(id).classList.add("hidden")}
+function maximize(id){document.getElementById(id).classList.toggle("maximized")}
+function dragStart(e,id){
+ if(e.target.tagName==="BUTTON")return;
+ const win=document.getElementById(id);
+ if(win.classList.contains("maximized"))return;
+ const x=e.clientX-win.offsetLeft,y=e.clientY-win.offsetTop;
+ function move(ev){win.style.left=(ev.clientX-x)+"px";win.style.top=(ev.clientY-y)+"px"}
+ function stop(){document.removeEventListener("mousemove",move);document.removeEventListener("mouseup",stop)}
+ document.addEventListener("mousemove",move);document.addEventListener("mouseup",stop);
+}
+function showFile(folder){
+ const contents={
+ Documents:"📄 Welcome.txt<br>📄 My Notes.txt",
+ Downloads:"📦 No downloaded files yet.",
+ Pictures:"🖼️ Sample Image.jpg",
+ Projects:"💻 CYPHER X OS<br>💻 My First Website"
+ };
+ document.getElementById("fileInfo").innerHTML="<b>"+folder+"</b><br>"+contents[folder];
+}
+function setTheme(theme){
+ desktop.className=theme==="default"?"":theme;
+}
+function setupTerminal(){
+ const input=document.getElementById("terminalInput");
+ if(!input)return;
+ input.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){
+   const cmd=input.value.trim().toLowerCase();
+   const output=document.getElementById("terminalOutput");
+   const responses={
+    help:"Commands: help, about, date, time, whoami, ls, clear, echo [text], sysinfo",
+    about:"CYPHER X OS 1.0 - Browser simulation by CYPHER X.",
+    whoami:"user",
+    ls:"Documents  Downloads  Pictures  Projects",
+    sysinfo:"System: CYPHER X OS\nEnvironment: Browser simulation\nStatus: Online",
+    clear:""
+   };
+   let result=responses[cmd];
+   if(cmd==="date")result=new Date().toDateString();
+   if(cmd==="time")result=new Date().toLocaleTimeString();
+   if(cmd.startsWith("echo "))result=cmd.slice(5);
+   if(cmd==="clear"){output.textContent="";input.value="";return}
+   if(result===undefined)result="Command not found. Type help.";
+   output.textContent+="\nuser@CYPHER Xos:~$ "+input.value+"\n"+result;
+   input.value="";
+   output.parentElement.scrollTop=output.parentElement.scrollHeight;
+  }
+ });
+}
+let expression="";
+function calc(value){
+ const display=document.getElementById("calcDisplay");
+ if(!display)return;
+ if(value==="C"){expression="";display.value="0";return}
+ if(value==="="){
+  try{
+   if(!/^[0-9+\-*/.() ]+$/.test(expression))throw Error();
+   const result=Function('"use strict";return ('+expression+')')();
+   if(!Number.isFinite(result))throw Error();
+   display.value=result;expression=String(result);
+  }catch{display.value="Error";expression=""}
+  return;
+ }
+ expression+=value;display.value=expression;
+}
+function updateClock(){
+ const now=new Date();
+ document.getElementById("clock").innerHTML=
+ now.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+
+ "<br>"+now.toLocaleDateString();
+}
+updateClock();setInterval(updateClock,1000);
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")document.getElementById("startMenu").style.display="none";
+});
+</script>
+</body>
+</html>

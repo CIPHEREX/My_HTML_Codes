@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DREY | CYPHER X Web Solutions</title>
+<meta name="description" content="DREY, founder of CYPHER X Web Solutions. Modern, responsive websites for businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04060a;--bg2:#080c13;--card:#0a0f17;--line:#16202e;--cyan:#22d3ee;--cyan2:#0ea5e9;--purple:#8b5cf6;--text:#f3f7fb;--mut:#92a0b3;
+--head:'Sora','Segoe UI',system-ui,sans-serif;--body:'Inter','Segoe UI',system-ui,sans-serif;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.7 var(--body);overflow-x:hidden}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.12;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+section{padding:104px 0}
+.sec-head{max-width:620px;margin-bottom:52px}
+.sec-head h2{font-size:clamp(28px,4vw,44px)}
+.sec-head p{color:var(--mut);margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:12px;font:600 15px var(--body);border:1px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s,background .25s}
+.btn.pri{background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:#03121a}
+.btn.pri:hover{transform:translateY(-3px);box-shadow:0 12px 34px -8px rgba(34,211,238,.55)}
+.btn.sec{border-color:#243349;background:rgba(255,255,255,.02)}
+.btn.sec:hover{border-color:var(--cyan);transform:translateY(-3px)}
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.s{background:rgba(4,6,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font:800 19px var(--head);letter-spacing:.02em}
+.logo b{color:var(--cyan)}
+.links{display:flex;gap:30px;align-items:center}
+.links a{font-size:14.5px;color:var(--mut);transition:color .2s}
+.links a:hover{color:var(--text)}
+.links .btn{padding:10px 20px;color:#03121a}
+.links .btn:hover{color:#03121a}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);width:44px;height:44px;border-radius:10px;font-size:20px;cursor:pointer}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:130px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:620px;height:620px;right:-160px;top:6%;background:radial-gradient(circle,rgba(34,211,238,.16),transparent 65%);pointer-events:none}
+.hero::after{content:"";position:absolute;width:480px;height:480px;left:-180px;bottom:-120px;background:radial-gradient(circle,rgba(139,92,246,.14),transparent 65%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,5.4vw,66px);font-weight:800}
+.hero h1 span{background:linear-gradient(100deg,var(--cyan),#7dd3fc 55%,var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:18px;max-width:540px;margin:24px 0 36px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.tag{margin-top:40px;color:var(--mut);font-size:14px;display:flex;align-items:center;gap:12px}
+.tag i{width:36px;height:1px;background:var(--cyan)}
+/* hero visual */
+.vis{position:relative;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.win{background:var(--card);border:1px solid #1c2a3d;border-radius:16px;box-shadow:0 40px 90px -30px rgba(34,211,238,.28),0 0 0 1px rgba(255,255,255,.02);overflow:hidden}
+.bar{display:flex;gap:7px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:#070b12}
+.bar i{width:10px;height:10px;border-radius:50%;background:#1f2b3d}
+.bar em{margin-left:12px;flex:1;height:20px;border-radius:6px;background:#0f1724;font:500 11px/20px var(--body);color:var(--mut);text-align:center;font-style:normal}
+.code{padding:22px;font:13px/1.9 Consolas,'Courier New',monospace;color:#9fb0c5;min-height:250px}
+.code .c{color:var(--cyan)}.code .p{color:#b79bff}.code .g{color:#5b6b80}
+.chip{position:absolute;background:rgba(10,15,23,.92);border:1px solid #1f2d42;border-radius:14px;padding:12px 16px;font:600 13px var(--head);backdrop-filter:blur(8px);box-shadow:0 20px 40px -20px #000}
+.chip small{display:block;font:400 11.5px var(--body);color:var(--mut)}
+.chip.a{left:-34px;bottom:34px}.chip.b{right:-14px;top:-22px}
+.chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-right:8px;box-shadow:0 0 10px var(--cyan)}
+/* about */
+.about{background:var(--bg2);border-block:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.avatar{aspect-ratio:1;max-width:380px;border-radius:24px;position:relative;background:linear-gradient(145deg,#0b1422,#0a0f17);border:1px solid #1c2a3d;display:grid;place-items:center;overflow:hidden}
+.avatar::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(34,211,238,.25),transparent 40%,rgba(139,92,246,.22),transparent);animation:spin 14s linear infinite}
+.avatar::after{content:"";position:absolute;inset:2px;border-radius:22px;background:var(--card)}
+.avatar span{position:relative;z-index:1;font:800 clamp(64px,9vw,104px)/1 var(--head);background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about p{color:var(--mut);margin:0 0 18px;font-size:17px}
+.about p strong{color:var(--text);font-weight:600}
+.stats{display:flex;gap:40px;margin-top:30px;flex-wrap:wrap}
+.stats div b{display:block;font:700 30px var(--head);color:var(--cyan)}
+.stats div span{font-size:13.5px;color:var(--mut)}
+/* services */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.45);box-shadow:0 24px 50px -28px rgba(34,211,238,.4)}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.25);margin-bottom:20px}
+.ico svg{width:22px;height:22px;stroke:var(--cyan);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+/* projects */
+.work{background:var(--bg2);border-block:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s;display:flex;flex-direction:column}
+.proj:hover{transform:translateY(-8px);border-color:rgba(34,211,238,.45);box-shadow:0 30px 60px -30px rgba(34,211,238,.35)}
+.shot{aspect-ratio:16/10;overflow:hidden;position:relative;border-bottom:1px solid var(--line)}
+.shot>img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.proj:hover .shot>*{transform:scale(1.04)}
+.mock{width:100%;height:100%;transition:transform .6s;display:flex;flex-direction:column}
+.mock .mb{display:flex;gap:5px;padding:9px 12px;background:rgba(0,0,0,.55)}
+.mock .mb i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25)}
+.mock .mh{flex:1;padding:8% 9%;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.mock .mh b{font:800 clamp(18px,2.6vw,28px)/1.1 var(--head);max-width:70%}
+.mock .mh s{display:block;height:6px;border-radius:4px;background:rgba(255,255,255,.22);width:55%;text-decoration:none}
+.mock .mh s+s{width:38%}
+.mock .mh u{display:inline-block;margin-top:6px;width:84px;height:24px;border-radius:6px;text-decoration:none}
+.mock .mf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 9% 7%}
+.mock .mf i{height:34px;border-radius:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.08)}
+.pbody{padding:26px 28px 30px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pbody small{color:var(--cyan);font:600 12.5px var(--body)}
+.pbody h3{font-size:22px}
+.pbody p{margin:0 0 10px;color:var(--mut);font-size:15px;flex:1}
+.pbody .btn{align-self:flex-start;padding:11px 20px;font-size:14px}
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.why div{padding:34px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .3s}
+.why div:nth-child(3n){border-right:0}
+.why div:nth-child(n+4){border-bottom:0}
+.why div:hover{background:rgba(34,211,238,.04)}
+.why h3{font-size:18px;margin-bottom:8px}
+.why p{margin:0;color:var(--mut);font-size:15px}
+/* contact */
+.contact{background:var(--bg2);border-top:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.contact h2{font-size:clamp(30px,4.4vw,50px)}
+.contact .lead{color:var(--mut);margin:18px 0 30px;max-width:460px}
+.clinks{display:flex;flex-direction:column;gap:12px;max-width:380px}
+.clinks a{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:border-color .25s,transform .25s;font-weight:500}
+.clinks a:hover{border-color:var(--cyan);transform:translateX(5px)}
+.clinks a.wa{background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:#03121a;border-color:transparent;font-weight:600}
+.clinks svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;display:grid;gap:16px}
+label{font-size:13.5px;color:var(--mut);display:grid;gap:7px}
+input,textarea{font:inherit;color:var(--text);background:#060a11;border:1px solid #1b283a;border-radius:11px;padding:13px 15px;width:100%;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:0;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.14)}
+textarea{min-height:130px;resize:vertical}
+.note{font-size:13px;color:var(--cyan);min-height:18px;margin:0}
+/* footer */
+footer{padding:44px 0 36px;border-top:1px solid var(--line);text-align:center}
+footer .logo{font-size:20px;margin-bottom:6px}
+footer p{margin:4px 0;color:var(--mut);font-size:14.5px}
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:980px){
+ .hero-grid,.about-grid,.cgrid{grid-template-columns:1fr}
+ .vis{max-width:520px;margin:20px auto 0}
+ .grid3{grid-template-columns:repeat(2,1fr)}
+ .why{grid-template-columns:repeat(2,1fr)}
+ .why div,.why div:nth-child(3n){border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+ .why div:nth-child(2n){border-right:0}.why div:nth-child(n+5){border-bottom:0}
+ .why div:nth-child(4){border-bottom:1px solid var(--line)}
+}
+@media(max-width:720px){
+ section{padding:76px 0}
+ .burger{display:block}
+ .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(4,6,10,.97);border-bottom:1px solid var(--line);padding:8px 20px 20px;display:none}
+ .links.open{display:flex}
+ .links a{padding:14px 4px;font-size:16px}
+ .links .btn{margin-top:8px}
+ .grid3,.pgrid,.why{grid-template-columns:1fr}
+ .why div,.why div:nth-child(n){border-right:0;border-bottom:1px solid var(--line)}
+ .why div:last-child{border-bottom:0}
+ .chip.a{left:-6px}.chip.b{right:-4px}
+ .cta .btn{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap nav">
+ <a href="#top" class="logo">CYPHER <b>X</b></a>
+ <button class="burger" id="bg" aria-label="Open menu" aria-expanded="false">☰</button>
+ <nav class="links" id="lk">
+  <a href="#about">About</a><a href="#services">Services</a><a href="#work">Projects</a><a href="#why">Why us</a>
+  <a href="#contact" class="btn pri">Let’s talk</a>
+ </nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap hero-grid">
+ <div>
+  <h1>We build digital experiences that <span>make businesses stand out.</span></h1>
+  <p>We design and develop modern, responsive websites that help businesses establish their online presence, showcase their services and connect with more customers.</p>
+  <div class="cta"><a href="#work" class="btn pri">Explore Our Work</a><a href="#contact" class="btn sec">Let’s Work Together</a></div>
+  <div class="tag"><i></i>Turning Ideas Into Digital Experiences.</div>
+ </div>
+ <div class="vis" aria-hidden="true">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><em>cypherx.studio</em></div>
+<div class="code"><span class="g">&lt;!-- your brand, online --&gt;</span><br>
+<span class="p">const</span> <span class="c">business</span> = {<br>
+&nbsp;&nbsp;design: <span class="c">"premium"</span>,<br>
+&nbsp;&nbsp;devices: [<span class="c">"mobile"</span>, <span class="c">"tablet"</span>, <span class="c">"desktop"</span>],<br>
+&nbsp;&nbsp;speed: <span class="c">"fast"</span>,<br>
+&nbsp;&nbsp;goal: <span class="c">"more customers"</span><br>
+};<br><br>
+<span class="p">launch</span>(<span class="c">business</span>);</div></div>
+  <div class="chip a"><span class="dot"></span>Responsive<small>Looks right on every screen</small></div>
+  <div class="chip b">Live in days<small>Not months</small></div>
+ </div>
+</div></section>
+
+<section class="about" id="about"><div class="wrap about-grid">
+ <div class="avatar rv"><span>D</span></div>
+ <div class="rv">
+  <h2 style="font-size:clamp(28px,4vw,44px);margin-bottom:22px">Meet DREY, the creative mind behind CYPHER X.</h2>
+  <p><strong>I’m DREY, a web designer and developer</strong> and the founder of CYPHER X Web Solutions. I build websites that look beautiful, feel effortless to use and do a real job for the business behind them.</p>
+  <p>Every project starts with a simple question: what problem does this business need solved? A restaurant needs hungry visitors to see the menu fast. A barber needs bookings. A clinic needs trust. I design around those goals, not around trends.</p>
+  <div class="stats"><div><b>5+</b><span>Business websites launched</span></div><div><b>100%</b><span>Mobile-first builds</span></div><div><b>24h</b><span>Typical reply time</span></div></div>
+ </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+ <div class="sec-head rv"><h2>Services built around your business.</h2><p>From a first website to a full redesign, everything is crafted by hand and tuned for speed.</p></div>
+ <div class="grid3" id="svc"></div>
+</div></section>
+
+<section class="work" id="work"><div class="wrap">
+ <div class="sec-head rv"><h2>Selected projects.</h2><p>Real businesses, real websites. Each one is designed around what that customer needs to do.</p></div>
+ <div class="pgrid" id="pg"></div>
+</div></section>
+
+<section id="why"><div class="wrap">
+ <div class="sec-head rv"><h2>Why businesses choose CYPHER X.</h2></div>
+ <div class="why rv" id="wy"></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap cgrid">
+ <div class="rv">
+  <h2>Let’s Build Something Amazing Together.</h2>
+  <p class="lead">Tell me about your business and what you need. You’ll get a clear reply, a fair quote and a plan.</p>
+  <div class="clinks">
+   <a class="wa" id="cwa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Chat on WhatsApp</a>
+   <a id="cem"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span id="cemt"></span></a>
+   <a id="cig" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg><span id="cigt"></span></a>
+  </div>
+ </div>
+ <form id="fm" class="rv">
+  <label>Your name<input id="fn" required autocomplete="name"></label>
+  <label>Email<input id="fe" type="email" required autocomplete="email"></label>
+  <label>Project details<textarea id="fd" required placeholder="What do you need built?"></textarea></label>
+  <button class="btn pri" type="submit">Send message</button>
+  <p class="note" id="nt" role="status"></p>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="logo">CYPHER <b>X</b> Web Solutions</div>
+ <p>DREY — Turning Ideas Into Digital Experiences.</p>
+ <p>© <span id="yr"></span> CYPHER X Web Solutions. All rights reserved.</p>
+</div></footer>
+
+<script>
+/* ===== EDIT THIS BLOCK: your contact details ===== */
+const CONTACT={whatsapp:"2340000000000",email:"hello@cypherx.com",instagram:"https://instagram.com/yourhandle",igLabel:"@yourhandle"};
+
+/* ===== EDIT THIS LIST: add screenshot + live link per project =====
+   image: path or URL of a screenshot (e.g. "img/milans-kitchen.jpg"). Leave "" to show the generated preview.
+   url: the live website link. */
+const PROJECTS=[
+ {name:"Milan’s Kitchen",type:"Restaurant Website",desc:"A warm, appetising site with a clear menu, opening hours and one-tap ordering.",image:"",url:"#",c1:"#7f1d1d",c2:"#f59e0b",line:"Taste the difference."},
+ {name:"Bare Fairy",type:"Beauty & Makeup Website",desc:"A soft, elegant showcase for a makeup artist with a gallery and easy booking.",image:"",url:"#",c1:"#9d174d",c2:"#f9a8d4",line:"Beauty, beautifully done."},
+ {name:"Lumi Signature Cutz",type:"Barber Website",desc:"A sharp, confident site that shows the work and gets clients into the chair.",image:"",url:"#",c1:"#1c1917",c2:"#d4a24c",line:"Fresh cuts. Clean lines."},
+ {name:"Apex Auto Clinic",type:"Automotive Website",desc:"A cinematic, bold website that builds trust with car owners and drives enquiries.",image:"",url:"#",c1:"#111111",c2:"#f97316",line:"Precision car care."},
+ {name:"Fammis Place",type:"Hospitality Website",desc:"A calm, inviting hospitality site presenting rooms, dining and contact details.",image:"",url:"#",c1:"#064e3b",c2:"#2dd4bf",line:"Your home away from home."}
+];
+const SERVICES=[
+ ["Business Website Design","A professional website that explains what you do and earns trust at first glance.","M3 4h18v12H3zM8 20h8M12 16v4"],
+ ["Restaurant & Hotel Websites","Menus, rooms, galleries and booking details presented to make people want to visit.","M6 3v8a3 3 0 0 0 3 3v7M9 3v6M18 3c-2 2-3 5-3 8h3v10"],
+ ["Landing Page Development","Focused single pages built to turn visitors into enquiries and sales.","M12 2 4 14h6l-1 8 8-12h-6z"],
+ ["Responsive Website Development","Fast, clean code that works on phones, tablets and desktops.","M7 2h10v20H7zM11 18h2"],
+ ["Website Redesign","Give an outdated site a fresh, modern look without losing what works.","M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"],
+ ["Digital Menus & Online Ordering","Easy-to-use menu interfaces that let customers browse and order in seconds.","M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6"]
+];
+const WHY=[
+ ["Modern, professional design","Clean layouts and refined typography that make your business look established."],
+ ["Mobile-friendly websites","Most of your customers are on their phones, so every site is built mobile-first."],
+ ["Attention to detail","Spacing, speed and small interactions are checked before anything goes live."],
+ ["Business-focused solutions","Every page is designed to help you get calls, bookings and orders."],
+ ["Reliable communication","Clear updates, honest timelines and quick replies from start to launch."],
+ ["Creative problem-solving","Practical ideas that fit your brand, your budget and your customers."]
+];
+const $=s=>document.querySelector(s);
+$("#svc").innerHTML=SERVICES.map(s=>`<div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="${s[2]}"/></svg></div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+$("#wy").innerHTML=WHY.map(w=>`<div><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join("");
+$("#pg").innerHTML=PROJECTS.map(p=>{
+ const vis=p.image?`<img src="${p.image}" alt="${p.name} website preview" loading="lazy">`:
+ `<div class="mock" style="background:linear-gradient(135deg,${p.c1},#050505 120%)"><div class="mb"><i></i><i></i><i></i></div><div class="mh"><b>${p.line}</b><s></s><s></s><u style="background:${p.c2}"></u></div><div class="mf"><i></i><i></i><i></i></div></div>`;
+ const live=p.url&&p.url!=="#"?`<a class="btn pri" href="${p.url}" target="_blank" rel="noopener">View live website</a>`:`<a class="btn sec" href="#contact">Live link coming soon</a>`;
+ return `<article class="proj rv"><div class="shot">${vis}</div><div class="pbody"><small>${p.type}</small><h3>${p.name}</h3><p>${p.desc}</p>${live}</div></article>`}).join("");
+$("#cwa").href="https://wa.me/"+CONTACT.whatsapp+"?text="+encodeURIComponent("Hi DREY, I’d like to talk about a website.");
+$("#cem").href="mailto:"+CONTACT.email;$("#cemt").textContent=CONTACT.email;
+$("#cig").href=CONTACT.instagram;$("#cigt").textContent=CONTACT.igLabel;
+$("#yr").textContent=new Date().getFullYear();
+$("#fm").addEventListener("submit",e=>{e.preventDefault();
+ const b=`Name: ${$("#fn").value}\nEmail: ${$("#fe").value}\n\n${$("#fd").value}`;
+ location.href=`mailto:${CONTACT.email}?subject=${encodeURIComponent("Website enquiry from "+$("#fn").value)}&body=${encodeURIComponent(b)}`;
+ $("#nt").textContent="Opening your email app to send the message…"});
+const hd=$("#hd"),lk=$("#lk"),bg=$("#bg");
+addEventListener("scroll",()=>hd.classList.toggle("s",scrollY>20),{passive:true});
+bg.onclick=()=>{const o=lk.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
+lk.querySelectorAll("a").forEach(a=>a.onclick=()=>{lk.classList.remove("open");bg.setAttribute("aria-expanded","false")});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+"ms";io.observe(el)});
+</script>
+</body>
+</html>

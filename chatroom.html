@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYPHER X // Private Chat</title>
+<style>
+  :root { --neon: #00e5ff; --dim: #0a7d8c; --bg: #000; --panel: #05121a; --text: #d8f8ff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; height: 100vh; display: flex; flex-direction: column; }
+  h1 { font-size: 1.1rem; letter-spacing: 3px; color: var(--neon); text-shadow: 0 0 10px var(--neon); }
+  .screen { display: none; flex: 1; flex-direction: column; }
+  .screen.active { display: flex; }
+
+  /* Lobby */
+  #lobby { align-items: center; justify-content: center; gap: 14px; padding: 20px; }
+  #lobby .tag { color: var(--dim); font-size: .8rem; letter-spacing: 2px; }
+  input { background: var(--panel); border: 1px solid var(--dim); color: var(--text); padding: 12px 14px; border-radius: 8px; width: 260px; outline: none; font-size: 1rem; }
+  input:focus { border-color: var(--neon); box-shadow: 0 0 10px rgba(0,229,255,.4); }
+  button { background: transparent; border: 1px solid var(--neon); color: var(--neon); padding: 11px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; letter-spacing: 1px; transition: .2s; }
+  button:hover { background: var(--neon); color: #000; box-shadow: 0 0 14px var(--neon); }
+
+  /* Chat */
+  header { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--dim); background: var(--panel); }
+  #roomLabel { font-size: .8rem; color: var(--dim); }
+  #messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 75%; padding: 10px 14px; border-radius: 10px; background: var(--panel); border: 1px solid rgba(0,229,255,.2); }
+  .msg.me { align-self: flex-end; border-color: var(--neon); box-shadow: 0 0 8px rgba(0,229,255,.25); }
+  .msg .who { font-size: .72rem; color: var(--neon); margin-bottom: 4px; }
+  .msg .time { font-size: .65rem; color: var(--dim); margin-top: 4px; text-align: right; }
+  .system { align-self: center; font-size: .75rem; color: var(--dim); }
+  form { display: flex; gap: 10px; padding: 14px; border-top: 1px solid var(--dim); background: var(--panel); }
+  form input { flex: 1; width: auto; }
+</style>
+</head>
+<body>
+
+<section id="lobby" class="screen active">
+  <h1>CYPHER X</h1>
+  <div class="tag">PRIVATE ROOM // TECH • CODE • INNOVATION</div>
+  <input id="name" placeholder="Your name" maxlength="20">
+  <input id="code" placeholder="Room code (e.g. crew-7)" maxlength="30">
+  <button id="joinBtn">ENTER ROOM</button>
+</section>
+
+<section id="chat" class="screen">
+  <header>
+    <div>
+      <h1>CYPHER X</h1>
+      <div id="roomLabel"></div>
+    </div>
+    <button id="leaveBtn">LEAVE</button>
+  </header>
+  <div id="messages"></div>
+  <form id="sendForm">
+    <input id="msgInput" placeholder="Type a message..." autocomplete="off" maxlength="500">
+    <button type="submit">SEND</button>
+  </form>
+</section>
+
+<script>
+  const $ = id => document.getElementById(id);
+  let channel = null, me = null, room = null;
+
+  function enterRoom() {
+    const name = $('name').value.trim();
+    const code = $('code').value.trim().toLowerCase().replace(/\s+/g, '-');
+    if (!name || !code) return alert('Enter a name and a room code.');
+    me = name; room = code;
+    $('roomLabel').textContent = 'ROOM: ' + code.toUpperCase();
+    $('lobby').classList.remove('active');
+    $('chat').classList.add('active');
+    $('messages').innerHTML = '';
+
+    // Syncs across tabs in the same browser. See note below for real multi-device chat.
+    channel = new BroadcastChannel('cypherx-' + code);
+    channel.onmessage = e => render(e.data);
+    publish({ type: 'system', text: name + ' joined the room' });
+    render({ type: 'system', text: 'Welcome to the room, ' + name + '.' });
+  }
+
+  function publish(data) {
+    const payload = { ...data, from: me, time: Date.now() };
+    channel.postMessage(payload);
+    render(payload);
+  }
+
+  function render(m) {
+    const box = $('messages');
+    const el = document.createElement('div');
+    if (m.type === 'system') {
+      el.className = 'system';
+      el.textContent = m.text;
+    } else {
+      el.className = 'msg' + (m.from === me ? ' me' : '');
+      const time = new Date(m.time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      el.innerHTML = `<div class="who"></div><div class="body"></div><div class="time">${time}</div>`;
+      el.querySelector('.who').textContent = m.from;
+      el.querySelector('.body').textContent = m.text;
+    }
+    box.appendChild(el);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  $('joinBtn').onclick = enterRoom;
+  $('code').addEventListener('keydown', e => e.key === 'Enter' && enterRoom());
+
+  $('sendForm').onsubmit = e => {
+    e.preventDefault();
+    const text = $('msgInput').value.trim();
+    if (!text) return;
+    publish({ type: 'chat', text });
+    $('msgInput').value = '';
+  };
+
+  $('leaveBtn').onclick = () => {
+    if (channel) {
+      publish({ type: 'system', text: me + ' left the room' });
+      channel.close();
+    }
+    $('chat').classList.remove('active');
+    $('lobby').classList.add('active');
+  };
+</script>
+</body>
+</html>
